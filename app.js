@@ -2,7 +2,7 @@
 const MZ = "https://www.managerzone.com";
 const VIEWS = ["start", "resultat", "truppen", "statistik"];
 const TITLES = { resultat: "Resultat", truppen: "Truppen", statistik: "Statistik" };
-const state = { players: [], sortKey: "shirtNo", sortDir: 1, query: "", currency: "", team: {}, charts: null };
+const state = { players: [], sortKey: "shirtNo", sortDir: 1, mode: "kontrakt", skills: new Map(), query: "", currency: "", team: {}, charts: null };
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -181,112 +181,113 @@ const SKILLS = ["Snabbhet", "Kondition", "Speluppfattning", "Passning", "Skott",
   "Teknik", "Tackling", "Inlägg", "Fasta situationer", "Rutin", "Form"];
 const NEVER_MAX = new Set(["Rutin", "Form"]);
 
+// Läser data/spelare.txt (inklistrat från MZ:s spelarlista). En stjärna efter ett värde (t.ex. "4*")
+// betyder att färdigheten kan tränas. Saknas stjärnor helt i filen vet vi inte vad som är maxat.
 function parseSkills(text) {
   const out = new Map();
+  const hasStars = /\d\*/.test(text);
   const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   for (let i = 0; i < lines.length; i++) {
     const pid = lines[i].match(/pid=(\d+)/);
     if (!pid) continue;
-    const name = (lines[i].match(/\[([^\]]+)\]/) ?? [])[1] ?? null;
-    const shirt = i > 0 && /^\d+$/.test(lines[i - 1]) ? Number(lines[i - 1]) : null;
     const nums = [];
     for (let j = i + 1; j < lines.length && nums.length < 17 && !/pid=/.test(lines[j]); j++) {
       if (/SEK|EUR|USD|kr/i.test(lines[j]) || /^\d{1,3}( \d{3})+$/.test(lines[j])) { nums.push({ money: Number(lines[j].replace(/\D/g, "")) }); continue; }
       for (const [, v, star] of lines[j].matchAll(/(\d+)(\*?)/g)) nums.push({ v: Number(v), star: !!star });
     }
-    const money = nums.filter((n) => "money" in n);
     const vals = nums.filter((n) => "v" in n);
     if (vals.length < 15) continue;
-    out.set(Number(pid[1]), {
-      name, shirt,
-      value: money[0]?.money ?? null, salary: money[1]?.money ?? null,
-      age: vals[0].v, birthSeason: vals[1].v,
-      skills: SKILLS.map((label, k) => {
-        const n = vals[2 + k];
-        return { label, value: Math.min(10, n.v), max: !NEVER_MAX.has(label) && !n.star };
-      }),
+    const skills = SKILLS.map((label, k) => {
+      const n = vals[2 + k];
+      return { label, value: Math.min(10, n.v), max: hasStars && !NEVER_MAX.has(label) ? !n.star : null };
     });
+    out.set(Number(pid[1]), { skills, total: skills.filter((k) => !NEVER_MAX.has(k.label)).reduce((a, k) => a + k.value, 0) });
   }
   return out;
 }
 
-const SHORT = { Speluppfattning: "Speluppf.", "Fasta situationer": "Fasta sit." };
-const BALL = (cls) => `<svg viewBox="0 0 16 16" class="ball ${cls}"><circle cx="8" cy="8" r="6.6"/><path d="M8 5.2 10.7 7.1 9.7 10.2H6.3L5.3 7.1Z"/></svg>`;
+/* ---------- Truppen ---------- */
+const SHORT = ["Sna", "Kon", "Spu", "Pas", "Sko", "Nic", "Mål", "Tek", "Tac", "Inl", "Fas", "Rut", "Frm"];
+const COLUMNS = {
+  kontrakt: [
+    { key: "shirtNo", label: "#", num: true },
+    { key: "name", label: "Namn" },
+    { key: "age", label: "Ålder", num: true },
+    { key: "country", label: "Land" },
+    { key: "value", label: "Värde", num: true },
+    { key: "salary", label: "Lön", num: true },
+  ],
+  fardigheter: [
+    { key: "shirtNo", label: "#", num: true },
+    { key: "name", label: "Namn" },
+    { key: "age", label: "Ålder", num: true },
+    ...SKILLS.map((label, i) => ({ key: `sk${i}`, label: SHORT[i], title: label, skill: i })),
+    { key: "total", label: "Σ", title: "Summa färdigheter (utan Rutin och Form)", num: true },
+  ],
+};
+const TEXT_KEYS = ["name", "country", "shirtNo"];
 
-function renderCard(p) {
-  const s = state.skills?.get(p.id);
-  const age = s?.age ?? p.age;
-  const rows = [
-    ["Värde", money(s?.value ?? p.value)],
-    ["Lön", money(s?.salary ?? p.salary)],
-    ["ID", p.id],
-  ];
-  const skills = s
-    ? s.skills.map((k) => {
-        const kind = NEVER_MAX.has(k.label) ? "neutral" : k.max ? "max" : "open";
-        const balls = Array.from({ length: 10 }, (_, i) => BALL(i < k.value ? `on ${kind}` : "")).join("");
-        return `<div class="skill" title="${esc(`${k.label}: ${k.value}${kind === "max" ? " (maxat)" : kind === "open" ? " (kan tränas)" : ""}`)}">
-          <span class="sk-name">${esc(SHORT[k.label] ?? k.label)}</span><span class="balls">${balls}</span></div>`;
-      }).join("") + `<div class="skill total"><span class="sk-name">Färdighetsbollar</span><b>${
-        s.skills.filter((k) => !NEVER_MAX.has(k.label)).reduce((a, k) => a + k.value, 0)}</b></div>`
-    : '<p class="sk-missing">Attribut saknas för den här spelaren.</p>';
-  return `<div class="pcard">
-    <div class="pcard-head">
-      <div class="pcard-title">${esc(p.shirtNo ?? "")}. ${esc(p.name)}${age != null ? ` (${esc(age)})` : ""} ${esc(flag(p.country).split(" ")[0])}</div>
-      <dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-      <div class="jersey"><img src="assets/troja.png" alt=""><span>${esc(p.shirtNo ?? "")}</span></div>
-    </div>
-    <div class="pcard-skills">${skills}</div>
-  </div>`;
+function sortValue(p, key) {
+  const s = state.skills.get(p.id);
+  if (key === "total") return s?.total;
+  if (key.startsWith("sk")) return s?.skills[Number(key.slice(2))].value;
+  return p[key];
 }
 
-/* ---------- Truppen ---------- */
+function cell(p, col) {
+  if (col.skill == null) {
+    const v = { name: null, country: flag(p.country), value: money(p.value), salary: money(p.salary) }[col.key] ?? p[col.key] ?? "–";
+    if (col.key === "name") return `<td><a href="${MZ}/?p=players&pid=${esc(p.id)}" target="_blank" rel="noopener">${esc(p.name)}</a>${
+      p.injuryWeeks > 0 ? `<span class="ptag">Skadad ${esc(p.injuryWeeks)} v</span>` : ""}</td>`;
+    if (col.key === "total") { const t = state.skills.get(p.id)?.total; return `<td class="num total">${t ?? "–"}</td>`; }
+    return `<td class="${col.num ? "num" : ""}${col.key === "shirtNo" ? " shirt" : ""}">${esc(v)}</td>`;
+  }
+  const k = state.skills.get(p.id)?.skills[col.skill];
+  if (!k) return `<td class="sk none">–</td>`;
+  const cls = ["sk", NEVER_MAX.has(k.label) ? "extra" : "", k.max ? "maxed" : ""].filter(Boolean).join(" ");
+  const tip = `${k.label}: ${k.value}${k.max === true ? " (maxad)" : k.max === false ? " (kan tränas)" : ""}`;
+  return `<td class="${cls}" style="--v:${k.value}" title="${esc(tip)}">${k.value}</td>`;
+}
+
 function renderPlayers() {
+  const cols = COLUMNS[state.mode];
+  $("#players").className = state.mode;
+  $("#players thead").innerHTML = `<tr>${cols.map((c) =>
+    `<th data-key="${c.key}" class="${c.num ? "num" : ""}${c.skill != null ? " sk" : ""}"${c.title ? ` title="${esc(c.title)}"` : ""} aria-sort="${
+      c.key === state.sortKey ? (state.sortDir > 0 ? "ascending" : "descending") : "none"}">${esc(c.label)}</th>`).join("")}</tr>`;
   const q = state.query.toLowerCase();
   const rows = state.players
     .filter((p) => !q || p.name.toLowerCase().includes(q) || (p.country ?? "").toLowerCase().includes(q))
     .sort((a, b) => {
-      const x = a[state.sortKey], y = b[state.sortKey];
+      const x = sortValue(a, state.sortKey), y = sortValue(b, state.sortKey);
       if (x == null) return 1;
       if (y == null) return -1;
-      return (typeof x === "string" ? x.localeCompare(y, "sv") : x - y) * state.sortDir;
+      return (typeof x === "string" ? x.localeCompare(y, "sv") : x - y) * state.sortDir || a.shirtNo - b.shirtNo;
     });
-  $("#players tbody").innerHTML = rows.map((p) => {
-    const open = state.open === p.id;
-    return `
-    <tr class="${open ? "is-open" : ""}">
-      <td class="num shirt">${esc(p.shirtNo ?? "")}</td>
-      <td><button class="pname" data-pid="${esc(p.id)}" aria-expanded="${open}">${esc(p.name)}</button>${
-        p.injuryWeeks > 0 ? `<span class="ptag">Skadad ${esc(p.injuryWeeks)} v</span>` : ""}</td>
-      <td class="num">${esc(p.age ?? "–")}</td>
-      <td>${esc(flag(p.country))}</td>
-      <td class="num">${esc(money(p.value))}</td>
-      <td class="num">${esc(money(p.salary))}</td>
-    </tr>${open ? `<tr class="card-row"><td colspan="6">${renderCard(p)}</td></tr>` : ""}`;
-  }).join("");
+  $("#players tbody").innerHTML = rows.map((p) => `<tr>${cols.map((c) => cell(p, c)).join("")}</tr>`).join("");
   $("#player-count").textContent = rows.length === state.players.length ? `${rows.length} spelare` : `${rows.length} av ${state.players.length} spelare`;
-  document.querySelectorAll("#players th").forEach((th) => {
-    th.setAttribute("aria-sort", th.dataset.key === state.sortKey ? (state.sortDir > 0 ? "ascending" : "descending") : "none");
-  });
+  const anyMax = [...state.skills.values()].some((s) => s.skills.some((k) => k.max != null));
+  $("#skill-legend").hidden = state.mode !== "fardigheter";
+  $("#skill-legend .maxed-key").hidden = !anyMax;
+  document.querySelectorAll("#squad-mode button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === state.mode));
 }
 
 function setupTable() {
-  document.querySelectorAll("#players th").forEach((th) =>
-    th.addEventListener("click", () => {
-      const k = th.dataset.key;
-      state.sortDir = state.sortKey === k ? -state.sortDir : (["name", "country", "shirtNo"].includes(k) ? 1 : -1);
-      state.sortKey = k;
-      renderPlayers();
-    }));
-  $("#search").addEventListener("input", (e) => { state.query = e.target.value; renderPlayers(); });
-  $("#players tbody").addEventListener("click", (e) => {
-    const btn = e.target.closest(".pname");
-    if (!btn) return;
-    const pid = Number(btn.dataset.pid);
-    state.open = state.open === pid ? null : pid;
+  $("#players thead").addEventListener("click", (e) => {
+    const k = e.target.closest("th")?.dataset.key;
+    if (!k) return;
+    state.sortDir = state.sortKey === k ? -state.sortDir : (TEXT_KEYS.includes(k) ? 1 : -1);
+    state.sortKey = k;
     renderPlayers();
-    if (state.open) document.querySelector(`.pname[data-pid="${pid}"]`)?.focus();
   });
+  $("#squad-mode").addEventListener("click", (e) => {
+    const mode = e.target.closest("button")?.dataset.mode;
+    if (!mode || mode === state.mode) return;
+    state.mode = mode;
+    if (!COLUMNS[mode].some((c) => c.key === state.sortKey)) { state.sortKey = "shirtNo"; state.sortDir = 1; }
+    renderPlayers();
+  });
+  $("#search").addEventListener("input", (e) => { state.query = e.target.value; renderPlayers(); });
 }
 
 /* ---------- Navigering (#start, #resultat, #truppen, #statistik) ---------- */

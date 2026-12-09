@@ -1,5 +1,90 @@
+1	
+[Staffan Eckegren](https://www.managerzone.com/?p=players&pid=219768846&tid=46272)
+13 669 677 SEK
+156 570 SEK
+35	65	4	5	9	7	6	6	10	9	8	8	6	10	9	
 2	
 [Gong Lin Yin](https://www.managerzone.com/?p=players&pid=220252708&tid=46272)
 13 030 416 SEK
 203 351 SEK
-34	66	4	8	9	10	10	7	4*	8	9	10	6*	10	9	
+34	66	4	8	9	10	10	7	4	8	9	10	6	10	9	
+3	
+[Yerko Rey](https://www.managerzone.com/?p=players&pid=222816777&tid=46272)
+13 685 314 SEK
+191 569 SEK
+31	69	8	8	9	8	7	8	6	6	10	10	8	10	9	
+4	
+[Loris Pier](https://www.managerzone.com/?p=players&pid=221843208&tid=46272)
+13 251 843 SEK
+194 984 SEK
+32	68	6	8	10	8	6	8	6	8	10	10	6	10	9	
+5	
+[Malcolm Lindström](https://www.managerzone.com/?p=players&pid=220551061&tid=46272)
+12 760 200 SEK
+156 325 SEK
+34	66	7	5	10	9	9	6	6	8	6	6	9	10	9	
+6	
+[Lamine Jamal](https://www.managerzone.com/?p=players&pid=223554749&tid=46272)
+13 590 864 SEK
+388 317 SEK
+31	69	8	8	10	10	6	6	5	9	9	9	7	10	9	
+7	
+[Jakob Lundin](https://www.managerzone.com/?p=players&pid=221543044&tid=46272)
+14 109 403 SEK
+174 629 SEK
+33	67	7	6	9	8	10	7	6	10	7	7	6	10	9	
+8	
+[Patrik Wahlström](https://www.managerzone.com/?p=players&pid=222515483&tid=46272)
+17 514 000 SEK
+262 761 SEK
+32	68	8	6	8	9	10	9	8	10	9	6	8	10	9	
+9	
+[Rune Fredriksson](https://www.managerzone.com/?p=players&pid=220629548&tid=46272)
+13 573 350 SEK
+154 346 SEK
+34	66	8	6	10	7	8	4	7	9	7	10	4	10	9	
+10	
+[Juan Manuel Vargas](https://www.managerzone.com/?p=players&pid=220846339&tid=46272)
+15 351 646 SEK
+172 431 SEK
+34	66	8	5	8	9	8	4	8	9	7	10	7	10	9	
+11	
+[Sten Wennersten](https://www.managerzone.com/?p=players&pid=220662381&tid=46272)
+13 933 012 SEK
+166 892 SEK
+34	66	8	5	8	7	6	7	8	7	9	10	8	10	9	
+12	
+[Markus Wallman](https://www.managerzone.com/?p=players&pid=221505297&tid=46272)
+12 189 744 SEK
+161 272 SEK
+33	67	4	7	8	9	6	7	5	9	9	10	6	10	9	
+13	
+[Kristján Kipper](https://www.managerzone.com/?p=players&pid=223428176&tid=46272)
+13 140 504 SEK
+223 465 SEK
+31	69	7	7	10	7	10	10	5	8	6	10	1	10	9	
+14	
+[Osvald Ennegren](https://www.managerzone.com/?p=players&pid=220604168&tid=46272)
+15 202 152 SEK
+177 597 SEK
+34	66	7	6	8	10	8	10	7	9	10	8	2	10	9	
+15	
+[Ryszard Rawa](https://www.managerzone.com/?p=players&pid=226869245&tid=46272)
+11 468 542 SEK
+251 963 SEK
+27	73	9	9	6	8	6	8	3	9	9	9	9	10	9	
+20	
+[Christoffer Axelsson](https://www.managerzone.com/?p=players&pid=220821661&tid=46272)
+14 181 336 SEK
+171 870 SEK
+34	66	5	7	8	7	9	6	5	9	10	10	6	10	9	
+22	
+[Angel Lehoi](https://www.managerzone.com/?p=players&pid=220126883&tid=46272)
+12 680 761 SEK
+163 710 SEK
+34	66	7	7	9	8	9	9	5	9	7	4	8	10	9	
+24	
+[Wen Bing Yue](https://www.managerzone.com/?p=players&pid=220945963&tid=46272)
+14 037 471 SEK
+196 635 SEK
+33	67	6	7	6	10	9	6	5	10	8	9	10	10	9	
