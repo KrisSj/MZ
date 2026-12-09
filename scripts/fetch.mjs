@@ -87,14 +87,15 @@ function parsePlayers(xml) {
   return { currency, players };
 }
 
-function parseMatches(xml) {
+function parseMatches(xml, upcoming = false) {
   const doc = parser.parse(xml);
   return findAll(doc, "Match").map((m) => {
     const teams = m.Team ?? [];
     const us = teams.find((t) => String(t.teamId) === String(team_id)) ?? teams[0] ?? {};
     const them = teams.find((t) => t !== us) ?? {};
     const home = teams.find((t) => t.field === "home") ?? teams[0] ?? {};
-    const gf = num(us.goals), ga = num(them.goals);
+    // Ospelade matcher har goals="0" i MZ:s XML, så de får inget resultat.
+    const gf = upcoming ? null : num(us.goals), ga = upcoming ? null : num(them.goals);
     let result = null;
     if (gf !== null && ga !== null) result = gf > ga ? "V" : gf < ga ? "F" : "O";
     return {
@@ -124,7 +125,7 @@ await mkdir(path("data/"), { recursive: true });
 const team = parseTeam(await load("manager"));
 const { currency, players } = parsePlayers(await load("players"));
 const played = parseMatches(await load("played")).sort(byDate(-1));
-const upcoming = parseMatches(await load("upcoming")).sort(byDate(1));
+const upcoming = parseMatches(await load("upcoming"), true).sort(byDate(1));
 
 // Exempeldata ska inte blandas med riktig data.
 const prevTeam = await readJSON("data/team.json", {});
