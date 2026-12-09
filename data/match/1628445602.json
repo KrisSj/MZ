@@ -1,0 +1,200 @@
+{
+  "Team": [
+    {
+      "Player": [
+        {
+          "id": "222351195",
+          "name": "Hans-Werner Probst",
+          "shirtno": "3"
+        },
+        {
+          "id": "221152132",
+          "name": "Xabier 赵云",
+          "shirtno": "13"
+        },
+        {
+          "id": "222320252",
+          "name": "André Ooijer",
+          "shirtno": "6"
+        },
+        {
+          "Cards": {
+            "yellow": "1",
+            "red": "0"
+          },
+          "id": "221473283",
+          "name": "Hao Ke Xuan",
+          "shirtno": "4"
+        },
+        {
+          "id": "224559595",
+          "name": "Giovanni Morris",
+          "shirtno": "5"
+        },
+        {
+          "id": "222562556",
+          "name": "Lukas Falkrans",
+          "shirtno": "14"
+        },
+        {
+          "id": "223757295",
+          "name": "Sebastian Liane",
+          "shirtno": "10"
+        },
+        {
+          "id": "223392295",
+          "name": "Tayyip Talha",
+          "shirtno": "2"
+        },
+        {
+          "id": "223389260",
+          "name": "Juan Abarca",
+          "shirtno": "8"
+        },
+        {
+          "id": "222389628",
+          "name": "Tomas Vibjörnsson",
+          "shirtno": "15"
+        },
+        {
+          "id": "226346085",
+          "name": "Ronald Waterreus",
+          "shirtno": "1"
+        },
+        {
+          "id": "228338961",
+          "name": "Kenneth Grönberg",
+          "shirtno": "12"
+        },
+        {
+          "id": "221698044",
+          "name": "Naim Nizam",
+          "shirtno": "7"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "222329027",
+          "name": "Dave Pierucci",
+          "shirtno": "9"
+        },
+        {
+          "id": "221990997",
+          "name": "Iago Xerifão",
+          "shirtno": "11"
+        }
+      ],
+      "id": "45779",
+      "name": "Älta BK",
+      "shortname": "ÄBK",
+      "country": "SE",
+      "field": "home",
+      "goals": "1"
+    },
+    {
+      "Player": [
+        {
+          "id": "220252708",
+          "name": "Gong Lin Yin",
+          "shirtno": "2"
+        },
+        {
+          "id": "223554749",
+          "name": "Lamine Jamal",
+          "shirtno": "6"
+        },
+        {
+          "id": "221843208",
+          "name": "Loris Pier",
+          "shirtno": "4"
+        },
+        {
+          "id": "220945963",
+          "name": "Wen Bing Yue",
+          "shirtno": "24"
+        },
+        {
+          "id": "222515483",
+          "name": "Patrik Wahlström",
+          "shirtno": "8"
+        },
+        {
+          "id": "220846339",
+          "name": "Juan Manuel Vargas",
+          "shirtno": "10"
+        },
+        {
+          "id": "220821661",
+          "name": "Christoffer Axelsson",
+          "shirtno": "20"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "223428176",
+          "name": "Kristján Kipper",
+          "shirtno": "13"
+        },
+        {
+          "id": "222816777",
+          "name": "Yerko Rey",
+          "shirtno": "3"
+        },
+        {
+          "id": "221505297",
+          "name": "Markus Wallman",
+          "shirtno": "12"
+        },
+        {
+          "id": "219768846",
+          "name": "Staffan Eckegren",
+          "shirtno": "1"
+        },
+        {
+          "id": "220662381",
+          "name": "Sten Wennersten",
+          "shirtno": "11"
+        },
+        {
+          "id": "220604168",
+          "name": "Osvald Ennegren",
+          "shirtno": "14"
+        },
+        {
+          "id": "220629548",
+          "name": "Rune Fredriksson",
+          "shirtno": "9"
+        },
+        {
+          "id": "221543044",
+          "name": "Jakob Lundin",
+          "shirtno": "7"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "220126883",
+          "name": "Angel Lehoi",
+          "shirtno": "22"
+        }
+      ],
+      "id": "46272",
+      "name": "ʱᵒᶰᶹᶰᶢ ᶳᵏ",
+      "shortname": "HN",
+      "country": "SE",
+      "field": "away",
+      "goals": "2"
+    }
+  ],
+  "id": "1628445602",
+  "date": "2026-11-25 14:15:00",
+  "type": "1",
+  "sport": "soccer",
+  "spectators": "10895"
+}

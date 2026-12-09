@@ -1,0 +1,176 @@
+{
+  "Team": [
+    {
+      "Player": [
+        {
+          "id": "234941203",
+          "name": "Jonathan Karlberg",
+          "shirtno": "125"
+        },
+        {
+          "id": "235510074",
+          "name": "Oliver Bruse",
+          "shirtno": "88"
+        },
+        {
+          "id": "235584006",
+          "name": "Karl Nord",
+          "shirtno": "89"
+        },
+        {
+          "id": "235672095",
+          "name": "Henric Dahlqvist",
+          "shirtno": "83"
+        },
+        {
+          "id": "235720501",
+          "name": "Mikael Grönlund",
+          "shirtno": "106"
+        },
+        {
+          "id": "235895457",
+          "name": "Åke Fernström",
+          "shirtno": "132"
+        },
+        {
+          "id": "236316709",
+          "name": "Arne Hamberg",
+          "shirtno": "131"
+        },
+        {
+          "id": "236481353",
+          "name": "Eskil Hellqvist",
+          "shirtno": "135"
+        },
+        {
+          "id": "237286873",
+          "name": "Kenneth Apelquist",
+          "shirtno": "137"
+        },
+        {
+          "id": "237286874",
+          "name": "Sven-Arne Viklund",
+          "shirtno": "138"
+        },
+        {
+          "id": "237286876",
+          "name": "Egil Fogel",
+          "shirtno": "140"
+        }
+      ],
+      "id": "36316",
+      "name": "UÅ Mästerbotten",
+      "shortname": "UÅ",
+      "country": "SE",
+      "field": "home",
+      "goals": "0"
+    },
+    {
+      "Player": [
+        {
+          "id": "223554749",
+          "name": "Lamine Jamal",
+          "shirtno": "6"
+        },
+        {
+          "id": "221543044",
+          "name": "Jakob Lundin",
+          "shirtno": "7"
+        },
+        {
+          "id": "220252708",
+          "name": "Gong Lin Yin",
+          "shirtno": "2"
+        },
+        {
+          "id": "221843208",
+          "name": "Loris Pier",
+          "shirtno": "4"
+        },
+        {
+          "id": "220945963",
+          "name": "Wen Bing Yue",
+          "shirtno": "24"
+        },
+        {
+          "id": "220821661",
+          "name": "Christoffer Axelsson",
+          "shirtno": "20"
+        },
+        {
+          "Goals": {
+            "pro": "15",
+            "own": "0"
+          },
+          "id": "223428176",
+          "name": "Kristján Kipper",
+          "shirtno": "13"
+        },
+        {
+          "id": "220846339",
+          "name": "Juan Manuel Vargas",
+          "shirtno": "10"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "222816777",
+          "name": "Yerko Rey",
+          "shirtno": "3"
+        },
+        {
+          "id": "221505297",
+          "name": "Markus Wallman",
+          "shirtno": "12"
+        },
+        {
+          "id": "219768846",
+          "name": "Staffan Eckegren",
+          "shirtno": "1"
+        },
+        {
+          "id": "220551061",
+          "name": "Malcolm Lindström",
+          "shirtno": "5"
+        },
+        {
+          "id": "220604168",
+          "name": "Osvald Ennegren",
+          "shirtno": "14"
+        },
+        {
+          "id": "222515483",
+          "name": "Patrik Wahlström",
+          "shirtno": "8"
+        },
+        {
+          "Goals": {
+            "pro": "4",
+            "own": "0"
+          },
+          "id": "220126883",
+          "name": "Angel Lehoi",
+          "shirtno": "22"
+        },
+        {
+          "id": "220629548",
+          "name": "Rune Fredriksson",
+          "shirtno": "9"
+        }
+      ],
+      "id": "46272",
+      "name": "ʱᵒᶰᶹᶰᶢ ᶳᵏ",
+      "shortname": "HN",
+      "country": "SE",
+      "field": "away",
+      "goals": "20"
+    }
+  ],
+  "id": "1628445518",
+  "date": "2026-10-07 15:15:00",
+  "type": "1",
+  "sport": "soccer",
+  "spectators": "10879"
+}

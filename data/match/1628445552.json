@@ -1,0 +1,209 @@
+{
+  "Team": [
+    {
+      "Player": [
+        {
+          "id": "220945963",
+          "name": "Wen Bing Yue",
+          "shirtno": "24"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "222515483",
+          "name": "Patrik Wahlström",
+          "shirtno": "8"
+        },
+        {
+          "id": "220846339",
+          "name": "Juan Manuel Vargas",
+          "shirtno": "10"
+        },
+        {
+          "id": "220821661",
+          "name": "Christoffer Axelsson",
+          "shirtno": "20"
+        },
+        {
+          "Goals": {
+            "pro": "2",
+            "own": "0"
+          },
+          "id": "223428176",
+          "name": "Kristján Kipper",
+          "shirtno": "13"
+        },
+        {
+          "id": "222816777",
+          "name": "Yerko Rey",
+          "shirtno": "3"
+        },
+        {
+          "id": "221505297",
+          "name": "Markus Wallman",
+          "shirtno": "12"
+        },
+        {
+          "id": "220252708",
+          "name": "Gong Lin Yin",
+          "shirtno": "2"
+        },
+        {
+          "id": "223554749",
+          "name": "Lamine Jamal",
+          "shirtno": "6"
+        },
+        {
+          "id": "221843208",
+          "name": "Loris Pier",
+          "shirtno": "4"
+        },
+        {
+          "id": "219768846",
+          "name": "Staffan Eckegren",
+          "shirtno": "1"
+        },
+        {
+          "id": "220662381",
+          "name": "Sten Wennersten",
+          "shirtno": "11"
+        },
+        {
+          "id": "220604168",
+          "name": "Osvald Ennegren",
+          "shirtno": "14"
+        },
+        {
+          "id": "220629548",
+          "name": "Rune Fredriksson",
+          "shirtno": "9"
+        },
+        {
+          "id": "221543044",
+          "name": "Jakob Lundin",
+          "shirtno": "7"
+        },
+        {
+          "id": "220126883",
+          "name": "Angel Lehoi",
+          "shirtno": "22"
+        }
+      ],
+      "id": "46272",
+      "name": "ʱᵒᶰᶹᶰᶢ ᶳᵏ",
+      "shortname": "HN",
+      "country": "SE",
+      "field": "home",
+      "goals": "3"
+    },
+    {
+      "Player": [
+        {
+          "id": "219213225",
+          "name": "Liu Bin Jie",
+          "shirtno": "7"
+        },
+        {
+          "id": "223255737",
+          "name": "Bennvar Bennebjerg",
+          "shirtno": "12"
+        },
+        {
+          "id": "219048321",
+          "name": "Ignazio Corrales",
+          "shirtno": "3"
+        },
+        {
+          "id": "217064840",
+          "name": "Joakim Forss",
+          "shirtno": "20"
+        },
+        {
+          "id": "223702478",
+          "name": "Mark Täman",
+          "shirtno": "8"
+        },
+        {
+          "id": "220530000",
+          "name": "Vintilă Lipoveanu",
+          "shirtno": "4"
+        },
+        {
+          "id": "218968361",
+          "name": "Dan Preuveneer",
+          "shirtno": "2"
+        },
+        {
+          "id": "223868045",
+          "name": "Juan Cristóbal Koffidis",
+          "shirtno": "10"
+        },
+        {
+          "Cards": {
+            "yellow": "1",
+            "red": "0"
+          },
+          "id": "222222513",
+          "name": "Robert Wells",
+          "shirtno": "15"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "227090847",
+          "name": "Ivan Turina",
+          "shirtno": "19"
+        },
+        {
+          "id": "223407816",
+          "name": "Gösta Andreasson",
+          "shirtno": "1"
+        },
+        {
+          "id": "232051908",
+          "name": "Viggo Julin",
+          "shirtno": "11"
+        },
+        {
+          "id": "220333942",
+          "name": "Alberigo Mancini",
+          "shirtno": "5"
+        },
+        {
+          "id": "219609290",
+          "name": "Ingemar Flink",
+          "shirtno": "9"
+        },
+        {
+          "id": "230132101",
+          "name": "George Bank",
+          "shirtno": "17"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "222507447",
+          "name": "Marian Axinte",
+          "shirtno": "18"
+        }
+      ],
+      "id": "71128",
+      "name": "Ivan Turina´s ☆ Väddö AIK",
+      "shortname": "VAIK",
+      "country": "SE",
+      "field": "away",
+      "goals": "2"
+    }
+  ],
+  "id": "1628445552",
+  "date": "2026-10-28 10:45:00",
+  "type": "1",
+  "sport": "soccer",
+  "spectators": "10842"
+}

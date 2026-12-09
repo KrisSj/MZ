@@ -1,0 +1,211 @@
+{
+  "Team": [
+    {
+      "Player": [
+        {
+          "id": "225381541",
+          "name": "Esen Baysungur",
+          "shirtno": "3"
+        },
+        {
+          "id": "223370911",
+          "name": "Mariusz Falke",
+          "shirtno": "8"
+        },
+        {
+          "id": "225162947",
+          "name": "Bruno Van Bombergen",
+          "shirtno": "2"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "224670707",
+          "name": "김 석",
+          "shirtno": "9"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "224345120",
+          "name": "Joar Melin",
+          "shirtno": "10"
+        },
+        {
+          "id": "224042359",
+          "name": "Stanislaw Modliszewski",
+          "shirtno": "5"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "218868977",
+          "name": "Eusebio Micael",
+          "shirtno": "7"
+        },
+        {
+          "id": "224114217",
+          "name": "Esbjörn Karlsson",
+          "shirtno": "6"
+        },
+        {
+          "id": "223865087",
+          "name": "Nurlan Salmanov",
+          "shirtno": "11"
+        },
+        {
+          "id": "223065717",
+          "name": "Ben Kolbe",
+          "shirtno": "4"
+        },
+        {
+          "id": "228163644",
+          "name": "Fredric Jansson",
+          "shirtno": "1"
+        },
+        {
+          "id": "233476844",
+          "name": "Casper Winström",
+          "shirtno": "70"
+        },
+        {
+          "id": "223649176",
+          "name": "Edgar Stenman",
+          "shirtno": "14"
+        },
+        {
+          "id": "220071911",
+          "name": "Gigel Horhoianu",
+          "shirtno": "13"
+        }
+      ],
+      "id": "2403",
+      "name": "Robíño Football Club",
+      "shortname": "RoB",
+      "country": "SE",
+      "field": "home",
+      "goals": "3"
+    },
+    {
+      "Player": [
+        {
+          "id": "220846339",
+          "name": "Juan Manuel Vargas",
+          "shirtno": "10"
+        },
+        {
+          "Goals": {
+            "pro": "5",
+            "own": "0"
+          },
+          "id": "223428176",
+          "name": "Kristján Kipper",
+          "shirtno": "13"
+        },
+        {
+          "id": "221505297",
+          "name": "Markus Wallman",
+          "shirtno": "12"
+        },
+        {
+          "id": "222816777",
+          "name": "Yerko Rey",
+          "shirtno": "3"
+        },
+        {
+          "id": "220629548",
+          "name": "Rune Fredriksson",
+          "shirtno": "9"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "220252708",
+          "name": "Gong Lin Yin",
+          "shirtno": "2"
+        },
+        {
+          "id": "223554749",
+          "name": "Lamine Jamal",
+          "shirtno": "6"
+        },
+        {
+          "Cards": {
+            "yellow": "1",
+            "red": "0"
+          },
+          "id": "220821661",
+          "name": "Christoffer Axelsson",
+          "shirtno": "20"
+        },
+        {
+          "id": "220945963",
+          "name": "Wen Bing Yue",
+          "shirtno": "24"
+        },
+        {
+          "id": "221843208",
+          "name": "Loris Pier",
+          "shirtno": "4"
+        },
+        {
+          "id": "219768846",
+          "name": "Staffan Eckegren",
+          "shirtno": "1"
+        },
+        {
+          "id": "220662381",
+          "name": "Sten Wennersten",
+          "shirtno": "11"
+        },
+        {
+          "id": "220604168",
+          "name": "Osvald Ennegren",
+          "shirtno": "14"
+        },
+        {
+          "Goals": {
+            "pro": "2",
+            "own": "0"
+          },
+          "id": "220551061",
+          "name": "Malcolm Lindström",
+          "shirtno": "5"
+        },
+        {
+          "id": "221543044",
+          "name": "Jakob Lundin",
+          "shirtno": "7"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "220126883",
+          "name": "Angel Lehoi",
+          "shirtno": "22"
+        }
+      ],
+      "id": "46272",
+      "name": "ʱᵒᶰᶹᶰᶢ ᶳᵏ",
+      "shortname": "HN",
+      "country": "SE",
+      "field": "away",
+      "goals": "9"
+    }
+  ],
+  "id": "1628445501",
+  "date": "2026-09-30 13:30:00",
+  "type": "1",
+  "sport": "soccer",
+  "spectators": "10849"
+}

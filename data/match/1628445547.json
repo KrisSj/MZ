@@ -1,0 +1,201 @@
+{
+  "Team": [
+    {
+      "Player": [
+        {
+          "Goals": {
+            "pro": "4",
+            "own": "0"
+          },
+          "id": "224550022",
+          "name": "Baba Yaban",
+          "shirtno": "11"
+        },
+        {
+          "id": "224095506",
+          "name": "Cristinel Turbatu",
+          "shirtno": "5"
+        },
+        {
+          "id": "224379760",
+          "name": "Benny Bennis",
+          "shirtno": "7"
+        },
+        {
+          "id": "224102977",
+          "name": "김 남",
+          "shirtno": "8"
+        },
+        {
+          "id": "223737189",
+          "name": "Vassilis Kopsokefalos",
+          "shirtno": "3"
+        },
+        {
+          "id": "224441384",
+          "name": "Gunnar Sundling",
+          "shirtno": "4"
+        },
+        {
+          "id": "224410950",
+          "name": "Birger Söderqwist",
+          "shirtno": "2"
+        },
+        {
+          "id": "224170901",
+          "name": "Alphan Özdoğan",
+          "shirtno": "9"
+        },
+        {
+          "id": "224438753",
+          "name": "Lucas Sterling",
+          "shirtno": "10"
+        },
+        {
+          "id": "224031277",
+          "name": "Frits Andriessen",
+          "shirtno": "6"
+        },
+        {
+          "id": "223765115",
+          "name": "Ulf Skoog",
+          "shirtno": "1"
+        },
+        {
+          "id": "231197859",
+          "name": "John Zuccotti",
+          "shirtno": "16"
+        },
+        {
+          "id": "224122836",
+          "name": "Vilgot Söderqvist",
+          "shirtno": "13"
+        },
+        {
+          "id": "224145185",
+          "name": "Rocky Thunderbolt",
+          "shirtno": "14"
+        },
+        {
+          "id": "224002373",
+          "name": "Attila Kádár",
+          "shirtno": "15"
+        },
+        {
+          "id": "230705417",
+          "name": "Golo Kepa",
+          "shirtno": "12"
+        }
+      ],
+      "id": "66660",
+      "name": "Stardust Unicorns XI",
+      "shortname": "☆☆☆☆",
+      "country": "SE",
+      "field": "home",
+      "goals": "4"
+    },
+    {
+      "Player": [
+        {
+          "id": "221505297",
+          "name": "Markus Wallman",
+          "shirtno": "12"
+        },
+        {
+          "id": "222816777",
+          "name": "Yerko Rey",
+          "shirtno": "3"
+        },
+        {
+          "Goals": {
+            "pro": "2",
+            "own": "0"
+          },
+          "id": "223428176",
+          "name": "Kristján Kipper",
+          "shirtno": "13"
+        },
+        {
+          "id": "223554749",
+          "name": "Lamine Jamal",
+          "shirtno": "6"
+        },
+        {
+          "id": "220629548",
+          "name": "Rune Fredriksson",
+          "shirtno": "9"
+        },
+        {
+          "id": "220821661",
+          "name": "Christoffer Axelsson",
+          "shirtno": "20"
+        },
+        {
+          "id": "220252708",
+          "name": "Gong Lin Yin",
+          "shirtno": "2"
+        },
+        {
+          "id": "221843208",
+          "name": "Loris Pier",
+          "shirtno": "4"
+        },
+        {
+          "id": "220945963",
+          "name": "Wen Bing Yue",
+          "shirtno": "24"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "222515483",
+          "name": "Patrik Wahlström",
+          "shirtno": "8"
+        },
+        {
+          "id": "219768846",
+          "name": "Staffan Eckegren",
+          "shirtno": "1"
+        },
+        {
+          "id": "220662381",
+          "name": "Sten Wennersten",
+          "shirtno": "11"
+        },
+        {
+          "id": "226869245",
+          "name": "Ryszard Rawa",
+          "shirtno": "15"
+        },
+        {
+          "id": "220604168",
+          "name": "Osvald Ennegren",
+          "shirtno": "14"
+        },
+        {
+          "id": "221543044",
+          "name": "Jakob Lundin",
+          "shirtno": "7"
+        },
+        {
+          "id": "220126883",
+          "name": "Angel Lehoi",
+          "shirtno": "22"
+        }
+      ],
+      "id": "46272",
+      "name": "ʱᵒᶰᶹᶰᶢ ᶳᵏ",
+      "shortname": "HN",
+      "country": "SE",
+      "field": "away",
+      "goals": "3"
+    }
+  ],
+  "id": "1628445547",
+  "date": "2026-10-25 14:45:00",
+  "type": "1",
+  "sport": "soccer",
+  "spectators": "9400"
+}
