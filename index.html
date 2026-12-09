@@ -7,10 +7,10 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
   <script>
-    // Tema: ?tema=namn i adressen, annars ljust/mörkt efter systemet (standard kan ändras i config.json).
+    // Tema: ?tema=namn i adressen för att testa andra teman, annars krämvit.
     (function () {
       var t = new URLSearchParams(location.search).get("tema");
-      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "natt" : "skog";
+      if (!t) t = "kramvit"; // sidans tema (ändra även theme_light/theme_dark i config.json)
       document.documentElement.dataset.theme = t;
     })();
   </script>
