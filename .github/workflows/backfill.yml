@@ -44,10 +44,11 @@ jobs:
         run: |
           if [ -n "$IDS" ]; then node scripts/backfill.mjs --ids "$IDS"
           else node scripts/backfill.mjs "$FROM_ID" "$TO_ID"; fi
+      - run: node scripts/match_details.mjs
       - name: Spara
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/league.json
+          git add data/league.json data/match
           if git diff --cached --quiet; then echo "Inget nytt."; else
             git commit -m "Hämta äldre ligamatcher" && git pull --rebase && git push; fi

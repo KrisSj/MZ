@@ -1,0 +1,209 @@
+{
+  "Team": [
+    {
+      "Player": [
+        {
+          "id": "224898554",
+          "name": "武锋奕",
+          "shirtno": "8"
+        },
+        {
+          "id": "223308921",
+          "name": "Tomás Firmin",
+          "shirtno": "136"
+        },
+        {
+          "id": "225391534",
+          "name": "Brandon Steinmetz",
+          "shirtno": "2"
+        },
+        {
+          "id": "225264963",
+          "name": "Candido Tano",
+          "shirtno": "15"
+        },
+        {
+          "Cards": {
+            "yellow": "0",
+            "red": "1"
+          },
+          "id": "225491088",
+          "name": "Djondo Djokodamono",
+          "shirtno": "6"
+        },
+        {
+          "id": "225521905",
+          "name": "Dofri Døffler",
+          "shirtno": "4"
+        },
+        {
+          "id": "224712527",
+          "name": "Faustino Cordaryal",
+          "shirtno": "10"
+        },
+        {
+          "id": "225488623",
+          "name": "Ciriaco Gregory",
+          "shirtno": "7"
+        },
+        {
+          "id": "224816671",
+          "name": "Kalidou Van Dijck",
+          "shirtno": "5"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "223764769",
+          "name": "Peter Lagerberg",
+          "shirtno": "9"
+        },
+        {
+          "id": "225198923",
+          "name": "Kasper Dalman",
+          "shirtno": "1"
+        },
+        {
+          "id": "225635709",
+          "name": "Stig-Arne Bäcklin",
+          "shirtno": "13"
+        },
+        {
+          "id": "229312791",
+          "name": "Benjamin Josefsson",
+          "shirtno": "3"
+        },
+        {
+          "id": "225491072",
+          "name": "Karl-Johan Hammarström",
+          "shirtno": "12"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "225304282",
+          "name": "Klas Ahlström",
+          "shirtno": "18"
+        },
+        {
+          "id": "225323377",
+          "name": "Mao Bin Jun",
+          "shirtno": "11"
+        }
+      ],
+      "id": "39142",
+      "name": "Billesholm",
+      "shortname": "BIM",
+      "country": "SE",
+      "field": "home",
+      "goals": "2"
+    },
+    {
+      "Player": [
+        {
+          "id": "222515483",
+          "name": "Patrik Wahlström",
+          "shirtno": "8"
+        },
+        {
+          "id": "220551061",
+          "name": "Malcolm Lindström",
+          "shirtno": "5"
+        },
+        {
+          "id": "220252708",
+          "name": "Gong Lin Yin",
+          "shirtno": "2"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "220126883",
+          "name": "Angel Lehoi",
+          "shirtno": "22"
+        },
+        {
+          "id": "220821661",
+          "name": "Christoffer Axelsson",
+          "shirtno": "20"
+        },
+        {
+          "id": "221843208",
+          "name": "Loris Pier",
+          "shirtno": "4"
+        },
+        {
+          "id": "223554749",
+          "name": "Lamine Jamal",
+          "shirtno": "6"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "221505297",
+          "name": "Markus Wallman",
+          "shirtno": "12"
+        },
+        {
+          "id": "222816777",
+          "name": "Yerko Rey",
+          "shirtno": "3"
+        },
+        {
+          "id": "226869245",
+          "name": "Ryszard Rawa",
+          "shirtno": "15"
+        },
+        {
+          "id": "219768846",
+          "name": "Staffan Eckegren",
+          "shirtno": "1"
+        },
+        {
+          "id": "220945963",
+          "name": "Wen Bing Yue",
+          "shirtno": "24"
+        },
+        {
+          "id": "220604168",
+          "name": "Osvald Ennegren",
+          "shirtno": "14"
+        },
+        {
+          "id": "220629548",
+          "name": "Rune Fredriksson",
+          "shirtno": "9"
+        },
+        {
+          "id": "220846339",
+          "name": "Juan Manuel Vargas",
+          "shirtno": "10"
+        },
+        {
+          "id": "223428176",
+          "name": "Kristján Kipper",
+          "shirtno": "13"
+        }
+      ],
+      "id": "46272",
+      "name": "ʱᵒᶰᶹᶰᶢ ᶳᵏ",
+      "shortname": "HN",
+      "country": "SE",
+      "field": "away",
+      "goals": "2"
+    }
+  ],
+  "id": "1628445527",
+  "date": "2026-10-14 13:15:00",
+  "type": "1",
+  "sport": "soccer",
+  "spectators": "10932"
+}

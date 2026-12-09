@@ -1,0 +1,203 @@
+{
+  "Team": [
+    {
+      "Player": [
+        {
+          "id": "222816777",
+          "name": "Yerko Rey",
+          "shirtno": "3"
+        },
+        {
+          "id": "221505297",
+          "name": "Markus Wallman",
+          "shirtno": "12"
+        },
+        {
+          "Cards": {
+            "yellow": "1",
+            "red": "0"
+          },
+          "id": "220252708",
+          "name": "Gong Lin Yin",
+          "shirtno": "2"
+        },
+        {
+          "id": "223554749",
+          "name": "Lamine Jamal",
+          "shirtno": "6"
+        },
+        {
+          "id": "221843208",
+          "name": "Loris Pier",
+          "shirtno": "4"
+        },
+        {
+          "id": "220945963",
+          "name": "Wen Bing Yue",
+          "shirtno": "24"
+        },
+        {
+          "Goals": {
+            "pro": "2",
+            "own": "0"
+          },
+          "id": "222515483",
+          "name": "Patrik Wahlström",
+          "shirtno": "8"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "223428176",
+          "name": "Kristján Kipper",
+          "shirtno": "13"
+        },
+        {
+          "id": "220846339",
+          "name": "Juan Manuel Vargas",
+          "shirtno": "10"
+        },
+        {
+          "id": "220821661",
+          "name": "Christoffer Axelsson",
+          "shirtno": "20"
+        },
+        {
+          "id": "219768846",
+          "name": "Staffan Eckegren",
+          "shirtno": "1"
+        },
+        {
+          "id": "220662381",
+          "name": "Sten Wennersten",
+          "shirtno": "11"
+        },
+        {
+          "id": "220604168",
+          "name": "Osvald Ennegren",
+          "shirtno": "14"
+        },
+        {
+          "id": "220629548",
+          "name": "Rune Fredriksson",
+          "shirtno": "9"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "221543044",
+          "name": "Jakob Lundin",
+          "shirtno": "7"
+        },
+        {
+          "id": "220126883",
+          "name": "Angel Lehoi",
+          "shirtno": "22"
+        }
+      ],
+      "id": "46272",
+      "name": "ʱᵒᶰᶹᶰᶢ ᶳᵏ",
+      "shortname": "HN",
+      "country": "SE",
+      "field": "home",
+      "goals": "4"
+    },
+    {
+      "Player": [
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "227155309",
+          "name": "Enzo Tavares",
+          "shirtno": "13"
+        },
+        {
+          "id": "225635507",
+          "name": "Victor Malmberg",
+          "shirtno": "8"
+        },
+        {
+          "id": "227196579",
+          "name": "Yan Wei Sha",
+          "shirtno": "10"
+        },
+        {
+          "id": "227116001",
+          "name": "Yiğit Baser",
+          "shirtno": "7"
+        },
+        {
+          "id": "224579808",
+          "name": "Zinedine Zidan",
+          "shirtno": "5"
+        },
+        {
+          "id": "226148430",
+          "name": "CJ De Bruyne",
+          "shirtno": "6"
+        },
+        {
+          "id": "227285537",
+          "name": "Marcelo van Beek",
+          "shirtno": "3"
+        },
+        {
+          "id": "228203686",
+          "name": "Stephen Curry",
+          "shirtno": "2"
+        },
+        {
+          "id": "227143645",
+          "name": "Diego Reynaud",
+          "shirtno": "4"
+        },
+        {
+          "id": "228095284",
+          "name": "Matthias Tunström",
+          "shirtno": "9"
+        },
+        {
+          "id": "227200018",
+          "name": "Medin Kolaci",
+          "shirtno": "1"
+        },
+        {
+          "id": "224263947",
+          "name": "Zikri Eygül",
+          "shirtno": "14"
+        },
+        {
+          "Goals": {
+            "pro": "1",
+            "own": "0"
+          },
+          "id": "226972507",
+          "name": "Kristian Ronaldo",
+          "shirtno": "12"
+        },
+        {
+          "id": "226273003",
+          "name": "Patrick Hansson",
+          "shirtno": "11"
+        }
+      ],
+      "id": "47539",
+      "name": "Sundens BK",
+      "shortname": "SBK",
+      "country": "SE",
+      "field": "away",
+      "goals": "2"
+    }
+  ],
+  "id": "1628445576",
+  "date": "2026-11-11 11:30:00",
+  "type": "1",
+  "sport": "soccer",
+  "spectators": "10946"
+}

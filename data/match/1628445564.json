@@ -1,0 +1,197 @@
+{
+  "Team": [
+    {
+      "Player": [
+        {
+          "id": "223731613",
+          "name": "김 복",
+          "shirtno": "7"
+        },
+        {
+          "id": "224509525",
+          "name": "Thomas Corredor",
+          "shirtno": "14"
+        },
+        {
+          "id": "225348263",
+          "name": "Michal Kaczynski",
+          "shirtno": "10"
+        },
+        {
+          "Cards": {
+            "yellow": "1",
+            "red": "0"
+          },
+          "id": "223727325",
+          "name": "盛世 Maldini",
+          "shirtno": "4"
+        },
+        {
+          "id": "226110393",
+          "name": "Blaise Alcaraz",
+          "shirtno": "8"
+        },
+        {
+          "id": "224687366",
+          "name": "Barış Usta",
+          "shirtno": "3"
+        },
+        {
+          "id": "223765717",
+          "name": "Jesper Svensson",
+          "shirtno": "16"
+        },
+        {
+          "id": "224426727",
+          "name": "Kong Zhou Li",
+          "shirtno": "9"
+        },
+        {
+          "id": "225282032",
+          "name": "A.J. Bufi",
+          "shirtno": "2"
+        },
+        {
+          "id": "224139866",
+          "name": "Karl-Henry Roos",
+          "shirtno": "5"
+        },
+        {
+          "id": "224209736",
+          "name": "Nicklas Smitt",
+          "shirtno": "1"
+        },
+        {
+          "id": "225379339",
+          "name": "Baal Baadegaard",
+          "shirtno": "6"
+        },
+        {
+          "id": "224704693",
+          "name": "Felix Arenius",
+          "shirtno": "12"
+        },
+        {
+          "id": "225068071",
+          "name": "Yngvi Malmsteen",
+          "shirtno": "13"
+        },
+        {
+          "id": "225197455",
+          "name": "Per Eliasson",
+          "shirtno": "15"
+        },
+        {
+          "id": "224524703",
+          "name": "Sataporn Snabl",
+          "shirtno": "11"
+        }
+      ],
+      "id": "53670",
+      "name": "KIA KAHA",
+      "shortname": "KK",
+      "country": "SE",
+      "field": "home",
+      "goals": "0"
+    },
+    {
+      "Player": [
+        {
+          "id": "220252708",
+          "name": "Gong Lin Yin",
+          "shirtno": "2"
+        },
+        {
+          "id": "223554749",
+          "name": "Lamine Jamal",
+          "shirtno": "6"
+        },
+        {
+          "id": "221843208",
+          "name": "Loris Pier",
+          "shirtno": "4"
+        },
+        {
+          "id": "220945963",
+          "name": "Wen Bing Yue",
+          "shirtno": "24"
+        },
+        {
+          "Goals": {
+            "pro": "2",
+            "own": "0"
+          },
+          "id": "223428176",
+          "name": "Kristján Kipper",
+          "shirtno": "13"
+        },
+        {
+          "id": "220846339",
+          "name": "Juan Manuel Vargas",
+          "shirtno": "10"
+        },
+        {
+          "id": "220821661",
+          "name": "Christoffer Axelsson",
+          "shirtno": "20"
+        },
+        {
+          "id": "226869245",
+          "name": "Ryszard Rawa",
+          "shirtno": "15"
+        },
+        {
+          "id": "222816777",
+          "name": "Yerko Rey",
+          "shirtno": "3"
+        },
+        {
+          "id": "221505297",
+          "name": "Markus Wallman",
+          "shirtno": "12"
+        },
+        {
+          "id": "219768846",
+          "name": "Staffan Eckegren",
+          "shirtno": "1"
+        },
+        {
+          "id": "221543044",
+          "name": "Jakob Lundin",
+          "shirtno": "7"
+        },
+        {
+          "id": "220604168",
+          "name": "Osvald Ennegren",
+          "shirtno": "14"
+        },
+        {
+          "id": "220126883",
+          "name": "Angel Lehoi",
+          "shirtno": "22"
+        },
+        {
+          "id": "222515483",
+          "name": "Patrik Wahlström",
+          "shirtno": "8"
+        },
+        {
+          "id": "220629548",
+          "name": "Rune Fredriksson",
+          "shirtno": "9"
+        }
+      ],
+      "id": "46272",
+      "name": "ʱᵒᶰᶹᶰᶢ ᶳᵏ",
+      "shortname": "HN",
+      "country": "SE",
+      "field": "away",
+      "goals": "2"
+    }
+  ],
+  "id": "1628445564",
+  "date": "2026-11-04 11:15:00",
+  "type": "1",
+  "sport": "soccer",
+  "spectators": "10910"
+}
