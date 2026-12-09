@@ -2,7 +2,7 @@
 // och sparar hela svaret (tolkat till JSON) i data/match/<id>.json.
 // Spelade matcher hämtas en gång. Kommande matcher hoppas över.
 // Användning: node scripts/match_details.mjs [--force]
-import { readFile, writeFile, mkdir, access } from "node:fs/promises";
+import { readFile, writeFile, mkdir, access, readdir } from "node:fs/promises";
 import { XMLParser } from "fast-xml-parser";
 
 const ROOT = new URL("..", import.meta.url);
@@ -39,4 +39,22 @@ for (const m of league) {
   console.log(`  ${m.id} ${m.date} ${m.opponent}: sparad`);
   await sleep(400);
 }
-console.log(`✔ Sparade detaljer för ${saved} matcher`);
+// Slå ihop till en kompakt fil som sidan läser: data/match_details.json
+const num = (v) => Number(v ?? 0) || 0;
+const compact = {};
+for (const f of (await readdir(path("data/match/"))).filter((f) => f.endsWith(".json"))) {
+  const m = JSON.parse(await readFile(path(`data/match/${f}`), "utf8"));
+  compact[m.id] = {
+    date: m.date, spectators: num(m.spectators),
+    teams: (m.Team ?? []).map((t) => ({
+      id: num(t.id), name: t.name, short: t.shortname ?? null, field: t.field, goals: num(t.goals),
+      players: (t.Player ?? []).map((p) => ({
+        id: num(p.id), name: p.name, shirt: num(p.shirtno),
+        goals: num(p.Goals?.pro), own: num(p.Goals?.own),
+        yellow: num(p.Cards?.yellow), red: num(p.Cards?.red),
+      })),
+    })),
+  };
+}
+await writeFile(path("data/match_details.json"), JSON.stringify(compact) + "\n");
+console.log(`✔ Sparade detaljer för ${saved} matcher (totalt ${Object.keys(compact).length} i match_details.json)`);

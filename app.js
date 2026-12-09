@@ -42,6 +42,7 @@ async function main() {
     getJSON("league.json", null),
     getJSON("history.json", []),
   ]);
+  state.details = await getJSON("match_details.json", {});
   state.skills = parseSkills(await getText("spelare.txt"));
   setupTheme(config);
   const minAge = config.min_age ?? 0;
@@ -61,11 +62,13 @@ async function main() {
   upcoming.forEach((m, i) => (m.round = playedAsc.length + i + 1));
 
   Object.assign(state, { players, currency: team.currency ?? "", team, minAge });
+  state.season = seasonPlayers(playedAsc, team.teamId ?? config.team_id);
   const data = { team, players, playedAsc, upcoming, history };
 
   renderChrome(team);
   renderStart(data);
   renderResults(data);
+  setupMatchToggles(() => { renderStart(data); renderResults(data); });
   renderPlayers();
   setupTable();
   setupNav(() => renderStats(data));
@@ -125,16 +128,88 @@ function seasonStats(played) {
 }
 
 /* ---------- Matchrad (som en artikel i listan) ---------- */
-function matchItem(m, upcoming = false) {
+function matchItem(m, upcoming = false, ctx = "") {
   const right = upcoming
     ? `<span class="tag">${m.home ? "Hemma" : "Borta"}</span>`
     : `${esc(m.goalsFor)}–${esc(m.goalsAgainst)} <span class="tag ${esc(m.result)}">${esc(RESULT_TEXT[m.result] ?? "")}</span>`;
-  return `<li class="${upcoming ? "next" : esc(m.result)}"><a href="${matchUrl(m)}" target="_blank" rel="noopener">
+  const hasDetail = !upcoming && state.details?.[m.id];
+  const open = hasDetail && state.openMatch === `${ctx}${m.id}`;
+  const inner = `
     <span class="round">Omg<b>${esc(m.round ?? "")}</b></span>
     <span><span class="opp">${m.home ? "" : "@ "}${esc(m.opponent)}</span><br>
       <span class="sub">${esc(fmtDate(m.date))}${upcoming ? "" : ` · ${m.home ? "Hemma" : "Borta"}`}</span></span>
-    <span class="score">${right}</span></a></li>`;
+    <span class="score">${right}</span>`;
+  const row = hasDetail
+    ? `<button class="mrow" data-mid="${esc(m.id)}" data-ctx="${esc(ctx)}" aria-expanded="${open}">${inner}</button>`
+    : `<div class="mrow static">${inner}</div>`;
+  return `<li class="${upcoming ? "next" : esc(m.result)}${open ? " is-open" : ""}">${row}${open ? renderMatchDetail(m) : ""}</li>`;
 }
+
+/* ---------- Matchdetaljer (från match_info.php) ---------- */
+const GOAL_ICON = '<svg viewBox="0 0 16 16" class="ico-goal" aria-label="mål"><circle cx="8" cy="8" r="6.6"/><path d="M8 5.2 10.7 7.1 9.7 10.2H6.3L5.3 7.1Z"/></svg>';
+const card = (c) => `<span class="ico-card ${c}" aria-label="${c === "red" ? "rött kort" : "gult kort"}"></span>`;
+
+function renderMatchDetail(m) {
+  const d = state.details[m.id];
+  const ourId = state.team.teamId;
+  const teams = [...d.teams].sort((a, b) => (a.field === "home" ? -1 : 1) - (b.field === "home" ? -1 : 1));
+  const [home, away] = teams;
+  // Mål: egna mål räknas för motståndaren.
+  const scorers = (t, other) => [
+    ...t.players.filter((p) => p.goals).map((p) => ({ name: p.name, n: p.goals, own: false })),
+    ...other.players.filter((p) => p.own).map((p) => ({ name: p.name, n: p.own, own: true })),
+  ];
+  const goalList = (t, other) => scorers(t, other).map((g) =>
+    `<li>${GOAL_ICON}${esc(g.name)}${g.n > 1 ? ` <b>×${g.n}</b>` : ""}${g.own ? ' <span class="muted">(självmål)</span>' : ""}</li>`).join("")
+    || '<li class="muted">Inga mål</li>';
+  const lineup = (t) => [...t.players].sort((a, b) => a.shirt - b.shirt).map((p) => `
+    <li><span class="no">${esc(p.shirt)}</span><span class="nm">${esc(p.name)}</span><span class="ic">${
+      GOAL_ICON.repeat(p.goals)}${p.yellow ? card("yellow").repeat(p.yellow) : ""}${p.red ? card("red") : ""}</span></li>`).join("");
+  const col = (t, other) => `
+    <div class="mcol${t.id === ourId ? " ours" : ""}">
+      <h4>${esc(t.name)} <span class="muted">${t.field === "home" ? "hemma" : "borta"}</span></h4>
+      <ul class="goals">${goalList(t, other)}</ul>
+      <ul class="lineup">${lineup(t)}</ul>
+    </div>`;
+  return `<div class="mdetail">
+    <div class="mhead">
+      <span class="mteam">${esc(home.name)}</span>
+      <span class="mscore">${home.goals}–${away.goals}</span>
+      <span class="mteam">${esc(away.name)}</span>
+    </div>
+    <p class="msub">${esc(fmtDate(m.date))} · ${nf.format(d.spectators)} åskådare · <a href="${matchUrl(m)}" target="_blank" rel="noopener">Öppna på ManagerZone</a></p>
+    <div class="mcols">${col(home, away)}${col(away, home)}</div>
+  </div>`;
+}
+
+function setupMatchToggles(rerender) {
+  for (const sel of ["#results-played", "#last-match"]) {
+    $(sel).addEventListener("click", (e) => {
+      const btn = e.target.closest(".mrow[data-mid]");
+      if (!btn) return;
+      const key = `${btn.dataset.ctx}${btn.dataset.mid}`;
+      state.openMatch = state.openMatch === key ? null : key;
+      rerender();
+    });
+  }
+}
+
+/* ---------- Säsongen per spelare (vårt lag) ---------- */
+function seasonPlayers(played, ourId) {
+  const map = new Map();
+  for (const m of played) {
+    const d = state.details?.[m.id];
+    const us = d?.teams.find((t) => t.id === Number(ourId));
+    if (!us) continue;
+    for (const p of us.players) {
+      const r = map.get(p.id) ?? { id: p.id, name: p.name, shirt: p.shirt, apps: 0, goals: 0, yellow: 0, red: 0 };
+      r.apps++; r.goals += p.goals; r.yellow += p.yellow; r.red += p.red;
+      map.set(p.id, r);
+    }
+  }
+  return map;
+}
+
 const empty = (t) => `<li class="empty">${esc(t)}</li>`;
 
 /* ---------- Start ---------- */
@@ -149,7 +224,7 @@ function renderStart({ players, playedAsc, upcoming }) {
   $("#summary").innerHTML = stats.map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
 
   const last = playedAsc.at(-1);
-  $("#last-match").innerHTML = last ? matchItem(last) : empty("Inga spelade seriematcher än.");
+  $("#last-match").innerHTML = last ? matchItem(last, false, "s") : empty("Inga spelade seriematcher än.");
   $("#next-match").innerHTML = upcoming[0] ? matchItem(upcoming[0], true) : empty("Ingen kommande seriematch i listan.");
 
   const form = playedAsc.slice(-5);
@@ -213,6 +288,13 @@ function parseSkills(text) {
 const SHORT = { Speluppfattning: "Speluppf.", "Fasta situationer": "Fasta sit." };
 const BALL = (cls) => `<svg viewBox="0 0 16 16" class="ball ${cls}"><circle cx="8" cy="8" r="6.6"/><path d="M8 5.2 10.7 7.1 9.7 10.2H6.3L5.3 7.1Z"/></svg>`;
 
+function seasonLine(p) {
+  const r = state.season?.get(p.id);
+  if (!r) return "";
+  return `<div class="pcard-season"><span>Allsvenskan</span>
+    <b>${r.apps}</b> matcher · <b>${r.goals}</b> mål${r.yellow ? ` · ${card("yellow")}${r.yellow}` : ""}${r.red ? ` · ${card("red")}${r.red}` : ""}</div>`;
+}
+
 function renderCard(p) {
   const s = state.skills?.get(p.id);
   const age = s?.age ?? p.age;
@@ -237,6 +319,7 @@ function renderCard(p) {
       <div class="jersey"><img src="assets/troja.png" alt=""><span>${esc(p.shirtNo ?? "")}</span></div>
     </div>
     <div class="pcard-skills">${skills}</div>
+    ${seasonLine(p)}
   </div>`;
 }
 
@@ -317,6 +400,17 @@ function renderStats({ players, playedAsc, history }) {
   ];
   $("#facts").innerHTML = facts.map(([v, l]) => `<div class="fact"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
 
+  const rows = [...(state.season?.values() ?? [])];
+  const top = (key, n = 8) => rows.filter((r) => r[key] > 0).sort((a, b) => b[key] - a[key] || b.apps - a.apps || a.shirt - b.shirt).slice(0, n);
+  const board = (title, list, val) => `<div class="board"><h3>${esc(title)}</h3><ol>${
+    list.map((r) => `<li><span class="no">${esc(r.shirt)}</span><span class="nm">${esc(r.name)}</span><b>${val(r)}</b></li>`).join("")
+    || '<li class="muted">Ingen data än.</li>'}</ol></div>`;
+  const cardsList = rows.filter((r) => r.yellow || r.red).sort((a, b) => (b.red * 3 + b.yellow) - (a.red * 3 + a.yellow)).slice(0, 8);
+  $("#boards").innerHTML =
+    board("Skytteliga", top("goals"), (r) => r.goals) +
+    board("Flest matcher", top("apps"), (r) => r.apps) +
+    board("Kort", cardsList, (r) => `${r.yellow ? card("yellow") + r.yellow : ""}${r.red ? " " + card("red") + r.red : ""}`);
+
   const css = getComputedStyle(document.documentElement);
   const c = (v) => css.getPropertyValue(v).trim();
   Chart.defaults.color = c("--muted");
@@ -338,7 +432,7 @@ function renderStats({ players, playedAsc, history }) {
     },
   });
 
-  const last = playedAsc.slice(-12);
+  const last = playedAsc;
   new Chart($("#chart-form"), {
     type: "bar",
     data: {
