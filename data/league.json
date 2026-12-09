@@ -1,5 +1,17 @@
 [
   {
+    "id": 1628445627,
+    "date": "2026-12-13 16:15",
+    "type": "league",
+    "typeName": "Allsvenskan",
+    "home": true,
+    "opponent": "Robíño Football Club",
+    "opponentId": 2403,
+    "goalsFor": 0,
+    "goalsAgainst": 0,
+    "result": "O"
+  },
+  {
     "id": 1628445621,
     "date": "2026-12-09 14:00",
     "type": "league",
@@ -7,6 +19,30 @@
     "home": false,
     "opponent": "IFK Viksjö",
     "opponentId": 28461,
+    "goalsFor": 2,
+    "goalsAgainst": 1,
+    "result": "V"
+  },
+  {
+    "id": 1628445620,
+    "date": "2026-12-06 16:30",
+    "type": "league",
+    "typeName": "Allsvenskan",
+    "home": true,
+    "opponent": "UÅ Mästerbotten",
+    "opponentId": 36316,
+    "goalsFor": 18,
+    "goalsAgainst": 0,
+    "result": "V"
+  },
+  {
+    "id": 1628445609,
+    "date": "2026-12-02 11:00",
+    "type": "league",
+    "typeName": "Allsvenskan",
+    "home": false,
+    "opponent": "Sannegården BK",
+    "opponentId": 37265,
     "goalsFor": 2,
     "goalsAgainst": 1,
     "result": "V"
