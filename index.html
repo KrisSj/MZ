@@ -10,80 +10,117 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <div class="brand">
-        <img class="logo" src="assets/logo.png" alt="Lagets logotyp" width="112" height="112">
-        <div>
-          <p class="eyebrow" id="meta">ManagerZone · Fotboll</p>
-          <h1 id="team-name">Laddar…</h1>
-        </div>
-      </div>
-      <div class="kpis" id="kpis"></div>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="side-logo" href="#start" aria-label="Till startsidan">
+        <img src="assets/logo.png" alt="Lagets logotyp" width="72" height="72">
+      </a>
+      <nav class="nav" aria-label="Sidor">
+        <a href="#start" data-view="start">
+          <span class="tile"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span>
+          <span class="label">Start</span>
+        </a>
+        <a href="#resultat" data-view="resultat">
+          <span class="tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m12 7.5 3.8 2.8-1.5 4.4H9.7l-1.5-4.4z"/></svg></span>
+          <span class="label">Resultat</span>
+        </a>
+        <a href="#truppen" data-view="truppen">
+          <span class="tile"><svg viewBox="0 0 24 24"><path d="M8.5 4 4 6.5l1.8 4L8 9.6V20h8V9.6l2.2.9 1.8-4L15.5 4a3.5 3.5 0 0 1-7 0z"/></svg></span>
+          <span class="label">Truppen</span>
+        </a>
+        <a href="#statistik" data-view="statistik">
+          <span class="tile"><svg viewBox="0 0 24 24"><path d="M5 20V12"/><path d="M12 20V5"/><path d="M19 20v-9"/></svg></span>
+          <span class="label">Statistik</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="page-head">
+        <span class="dot"></span>
+        <h1 id="team-name">Laddar…</h1>
+        <span class="head-meta" id="head-meta"></span>
+      </header>
       <p class="notice" id="notice" hidden></p>
-    </div>
-  </header>
 
-  <nav class="tabs wrap" role="tablist">
-    <button role="tab" aria-selected="true" data-tab="trupp">Trupp</button>
-    <button role="tab" aria-selected="false" data-tab="matcher">Matcher</button>
-    <button role="tab" aria-selected="false" data-tab="statistik">Statistik</button>
-  </nav>
+      <!-- START -->
+      <section class="view" id="view-start">
+        <div class="summary" id="summary"></div>
 
-  <main class="wrap">
-    <section id="trupp" class="panel">
-      <div class="toolbar">
-        <input type="search" id="search" placeholder="Sök spelare…" aria-label="Sök spelare">
-        <span class="muted" id="player-count"></span>
-      </div>
-      <div class="table-wrap">
-        <table id="players">
-          <thead>
-            <tr>
-              <th data-key="shirtNo" class="num">#</th>
-              <th data-key="name">Namn</th>
-              <th data-key="age" class="num">Ålder</th>
-              <th data-key="country">Land</th>
-              <th data-key="value" class="num">Värde</th>
-              <th data-key="salary" class="num">Lön</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="matcher" class="panel" hidden>
-      <div class="grid2">
-        <div>
-          <h2 id="played-title">Spelade ligamatcher</h2>
-          <ul class="matches" id="played"></ul>
+        <div class="grid2">
+          <div>
+            <h2>Senaste matchen</h2>
+            <ul class="list" id="last-match"></ul>
+          </div>
+          <div>
+            <h2>Nästa match</h2>
+            <ul class="list" id="next-match"></ul>
+          </div>
         </div>
-        <div>
-          <h2 id="upcoming-title">Kommande ligamatcher</h2>
-          <ul class="matches" id="upcoming"></ul>
+
+        <h2>Form <span class="count">senaste 5 i serien</span></h2>
+        <div class="form-row" id="form-row"></div>
+
+        <h2>Truppen</h2>
+        <p class="lead" id="squad-line"></p>
+        <a class="more" href="#truppen">Visa hela truppen →</a>
+      </section>
+
+      <!-- RESULTAT -->
+      <section class="view" id="view-resultat" hidden>
+        <p class="count" id="results-count"></p>
+        <ul class="list" id="results-played"></ul>
+        <div id="upcoming-wrap">
+          <h2>Kommande</h2>
+          <ul class="list" id="results-upcoming"></ul>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="statistik" class="panel" hidden>
-      <div class="cards">
-        <figure class="card wide">
-          <figcaption>Seniortruppens värde över tid</figcaption>
-          <div class="chart"><canvas id="chart-value"></canvas></div>
-        </figure>
-        <figure class="card">
-          <figcaption>Åldersfördelning (seniortrupp)</figcaption>
-          <div class="chart"><canvas id="chart-age"></canvas></div>
-        </figure>
-        <figure class="card">
-          <figcaption>Form – senaste 10 ligamatcherna</figcaption>
-          <div class="chart"><canvas id="chart-form"></canvas></div>
-        </figure>
-      </div>
-    </section>
-  </main>
+      <!-- TRUPPEN -->
+      <section class="view" id="view-truppen" hidden>
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input type="search" id="search" placeholder="Sök i truppen" aria-label="Sök i truppen">
+        </div>
+        <p class="count" id="player-count"></p>
+        <div class="table-wrap">
+          <table id="players">
+            <thead>
+              <tr>
+                <th data-key="shirtNo" class="num">#</th>
+                <th data-key="name">Namn</th>
+                <th data-key="age" class="num">Ålder</th>
+                <th data-key="country">Land</th>
+                <th data-key="value" class="num">Värde</th>
+                <th data-key="salary" class="num">Lön</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
 
-  <footer class="wrap muted" id="footer"></footer>
+      <!-- STATISTIK -->
+      <section class="view" id="view-statistik" hidden>
+        <div class="facts" id="facts"></div>
+        <div class="charts">
+          <figure class="wide">
+            <figcaption>Seniortruppens värde över tid</figcaption>
+            <div class="chart"><canvas id="chart-value"></canvas></div>
+          </figure>
+          <figure>
+            <figcaption>Mål per match i serien</figcaption>
+            <div class="chart"><canvas id="chart-form"></canvas></div>
+          </figure>
+          <figure>
+            <figcaption>Åldersfördelning</figcaption>
+            <div class="chart"><canvas id="chart-age"></canvas></div>
+          </figure>
+        </div>
+      </section>
+
+      <footer class="footer" id="footer"></footer>
+    </main>
+  </div>
 </body>
 </html>
