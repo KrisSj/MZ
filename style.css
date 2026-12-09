@@ -246,6 +246,53 @@ td a:hover { text-decoration: underline; }
 tbody tr:hover { background: var(--hover); }
 .ptag { font-size: .72rem; padding: 1px 7px; border-radius: 999px; margin-left: 6px; background: var(--loss-tint); color: var(--loss); font-weight: 600; }
 
+/* ---------- Spelarkort (fälls ut i truppen) ---------- */
+.pname {
+  font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0;
+  cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.pname:hover, .pname[aria-expanded="true"] { text-decoration-color: var(--accent); }
+.pname:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+tr.is-open td { border-bottom-color: transparent; background: var(--hover); }
+tr.card-row > td { padding: 0 0 18px; background: var(--hover); white-space: normal; }
+tr.card-row:hover { background: none; }
+
+.pcard { margin: 0 10px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.pcard-head {
+  display: flex; justify-content: space-between; gap: 12px;
+  background: #e07b00; color: #fff; font-weight: 700; padding: 8px 14px;
+}
+.pcard-head .pid { font-weight: 400; opacity: .9; font-size: .85rem; }
+.pcard-body { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(300px, 1.3fr); gap: 8px 28px; padding: 16px 18px; }
+.pcard-info { display: flex; gap: 16px; align-items: flex-start; }
+.jersey { width: 84px; flex: none; }
+.jersey path { fill: var(--green); stroke: none; }
+.jersey text { fill: #fff; stroke: none; font: 700 34px system-ui, sans-serif; }
+.pcard dl { margin: 0; display: grid; gap: 6px; font-size: .9rem; }
+.pcard dl div { display: flex; gap: 8px; }
+.pcard dt { color: var(--muted); min-width: 108px; }
+.pcard dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.pcard-skills { display: grid; gap: 3px; }
+.skill { display: grid; grid-template-columns: 128px auto 28px; align-items: center; gap: 10px; font-size: .9rem; }
+.balls { display: flex; gap: 2px; }
+.ball { width: 15px; height: 15px; }
+.ball circle { fill: none; stroke: var(--line); stroke-width: 1.4; }
+.ball path { fill: none; stroke: none; }
+.ball.on circle { fill: var(--bg); stroke: var(--text); }
+.ball.on path { fill: var(--text); }
+.sk-val { text-align: right; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.sk-val.max { color: var(--loss); }
+
+@media (max-width: 760px) {
+  .pcard { margin: 0; width: calc(100vw - 32px); position: sticky; left: 0; }
+  .pcard-body { grid-template-columns: 1fr; padding: 14px; }
+  .jersey { width: 64px; }
+  .skill { grid-template-columns: 1fr auto 24px; gap: 6px; }
+  .ball { width: 13px; height: 13px; }
+}
+
 /* ---------- Statistik ---------- */
 .facts {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
