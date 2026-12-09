@@ -210,39 +210,33 @@ function parseSkills(text) {
   return out;
 }
 
-const BALL = '<svg viewBox="0 0 16 16" class="ball"><circle cx="8" cy="8" r="7"/><path d="M8 4.6 11.2 6.9 10 10.6H6L4.8 6.9Z"/></svg>';
-const SHIRT = (n) => `<svg viewBox="0 0 100 100" class="jersey" aria-hidden="true">
-  <path d="M34 10 12 22l8 20 10-5v53h40V37l10 5 8-20-22-12c-2 8-8 12-16 12s-14-4-16-12Z"/>
-  <text x="50" y="72" text-anchor="middle">${esc(n ?? "")}</text></svg>`;
+const SHORT = { Speluppfattning: "Speluppf.", "Fasta situationer": "Fasta sit." };
+const BALL = (cls) => `<svg viewBox="0 0 16 16" class="ball ${cls}"><circle cx="8" cy="8" r="6.6"/><path d="M8 5.2 10.7 7.1 9.7 10.2H6.3L5.3 7.1Z"/></svg>`;
 
 function renderCard(p) {
   const s = state.skills?.get(p.id);
-  const info = [
-    ["Ålder", s?.age ?? p.age],
-    ["Födelsesäsong", s?.birthSeason],
-    ["Nationalitet", flag(p.country)],
+  const age = s?.age ?? p.age;
+  const rows = [
     ["Värde", money(s?.value ?? p.value)],
     ["Lön", money(s?.salary ?? p.salary)],
-    ["Bollar totalt", s ? s.skills.filter((k) => !NEVER_MAX.has(k.label)).reduce((a, k) => a + k.value, 0) : null],
-  ].filter(([, v]) => v != null && v !== "");
+    ["ID", p.id],
+  ];
   const skills = s
-    ? s.skills.map((k) => `
-      <div class="skill">
-        <span class="sk-name">${esc(k.label)}</span>
-        <span class="balls" aria-label="${k.value} av 10">${Array.from({ length: 10 }, (_, i) =>
-          BALL.replace('class="ball"', `class="ball${i < k.value ? " on" : ""}"`)).join("")}</span>
-        <span class="sk-val${k.max ? " max" : ""}" title="${k.max ? "Maxat" : "Kan tränas vidare"}">${k.value}</span>
-      </div>`).join("")
-    : '<p class="muted">Attribut saknas för den här spelaren.</p>';
+    ? s.skills.map((k) => {
+        const kind = NEVER_MAX.has(k.label) ? "neutral" : k.max ? "max" : "open";
+        const balls = Array.from({ length: 10 }, (_, i) => BALL(i < k.value ? `on ${kind}` : "")).join("");
+        return `<div class="skill" title="${esc(`${k.label}: ${k.value}${kind === "max" ? " (maxat)" : kind === "open" ? " (kan tränas)" : ""}`)}">
+          <span class="sk-name">${esc(SHORT[k.label] ?? k.label)}</span><span class="balls">${balls}</span></div>`;
+      }).join("") + `<div class="skill total"><span class="sk-name">Färdighetsbollar</span><b>${
+        s.skills.filter((k) => !NEVER_MAX.has(k.label)).reduce((a, k) => a + k.value, 0)}</b></div>`
+    : '<p class="sk-missing">Attribut saknas för den här spelaren.</p>';
   return `<div class="pcard">
-    <div class="pcard-head"><span>${esc(p.shirtNo ?? "")}. ${esc(p.name)}</span><span class="pid">id: ${esc(p.id)}</span></div>
-    <div class="pcard-body">
-      <div class="pcard-info">
-        ${SHIRT(p.shirtNo)}
-        <dl>${info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-      </div>
-      <div class="pcard-skills">${skills}</div>
+    <div class="pcard-head">
+      <div class="pcard-title">${esc(p.shirtNo ?? "")}. ${esc(p.name)}${age != null ? ` (${esc(age)})` : ""} ${esc(flag(p.country).split(" ")[0])}</div>
+      <dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      <div class="jersey"><img src="assets/troja.png" alt=""><span>${esc(p.shirtNo ?? "")}</span></div>
     </div>
+    <div class="pcard-skills">${skills}</div>
   </div>`;
 }
 
