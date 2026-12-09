@@ -5,7 +5,7 @@
       <Team field="home" goals="2" teamId="46272" teamName="Exempel FF" countryShortname="SE"/>
       <Team field="away" goals="3" teamId="50000" teamName="Sandvikens AIK" countryShortname="SE"/>
     </Match>
-    <Match id="7000101" date="2026-11-26 20:00:00" status="played" type="series" typeName="Serie" typeId="1">
+    <Match id="7000101" date="2026-11-26 20:00:00" status="played" type="league" typeName="Allsvenskan" typeId="1">
       <Team field="home" goals="0" teamId="50001" teamName="Västra SK" countryShortname="SE"/>
       <Team field="away" goals="2" teamId="46272" teamName="Exempel FF" countryShortname="SE"/>
     </Match>
@@ -13,7 +13,7 @@
       <Team field="home" goals="2" teamId="46272" teamName="Exempel FF" countryShortname="SE"/>
       <Team field="away" goals="2" teamId="50002" teamName="Norrby BK" countryShortname="SE"/>
     </Match>
-    <Match id="7000103" date="2026-11-22 20:00:00" status="played" type="series" typeName="Serie" typeId="1">
+    <Match id="7000103" date="2026-11-22 20:00:00" status="played" type="league" typeName="Allsvenskan" typeId="1">
       <Team field="home" goals="1" teamId="50003" teamName="Norrby BK" countryShortname="SE"/>
       <Team field="away" goals="3" teamId="46272" teamName="Exempel FF" countryShortname="SE"/>
     </Match>
@@ -21,7 +21,7 @@
       <Team field="home" goals="1" teamId="46272" teamName="Exempel FF" countryShortname="SE"/>
       <Team field="away" goals="1" teamId="50004" teamName="Bergsjö IF" countryShortname="SE"/>
     </Match>
-    <Match id="7000105" date="2026-11-18 20:00:00" status="played" type="series" typeName="Serie" typeId="1">
+    <Match id="7000105" date="2026-11-18 20:00:00" status="played" type="league" typeName="Allsvenskan" typeId="1">
       <Team field="home" goals="1" teamId="46272" teamName="Exempel FF" countryShortname="SE"/>
       <Team field="away" goals="2" teamId="50005" teamName="Bergsjö IF" countryShortname="SE"/>
     </Match>
@@ -29,11 +29,11 @@
       <Team field="home" goals="3" teamId="50006" teamName="FC Östra" countryShortname="SE"/>
       <Team field="away" goals="2" teamId="46272" teamName="Exempel FF" countryShortname="SE"/>
     </Match>
-    <Match id="7000107" date="2026-11-14 20:00:00" status="played" type="series" typeName="Serie" typeId="1">
+    <Match id="7000107" date="2026-11-14 20:00:00" status="played" type="league" typeName="Allsvenskan" typeId="1">
       <Team field="home" goals="3" teamId="46272" teamName="Exempel FF" countryShortname="SE"/>
       <Team field="away" goals="3" teamId="50007" teamName="Västra SK" countryShortname="SE"/>
     </Match>
-    <Match id="7000108" date="2026-11-12 20:00:00" status="played" type="series" typeName="Serie" typeId="1">
+    <Match id="7000108" date="2026-11-12 20:00:00" status="played" type="league" typeName="Allsvenskan" typeId="1">
       <Team field="home" goals="3" teamId="46272" teamName="Exempel FF" countryShortname="SE"/>
       <Team field="away" goals="1" teamId="50008" teamName="Malmbacken FK" countryShortname="SE"/>
     </Match>

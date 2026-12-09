@@ -1,6 +1,6 @@
 // Läser JSON-filerna i data/ (skapade av scripts/fetch.mjs) och ritar upp sidan.
 const MZ = "https://www.managerzone.com";
-const state = { players: [], sortKey: "value", sortDir: -1, query: "", currency: "" };
+const state = { players: [], sortKey: "shirtNo", sortDir: 1, query: "", currency: "", subtitle: "" };
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -27,17 +27,39 @@ async function getJSON(name, fallback) {
 }
 
 async function main() {
-  const [team, players, matches, history] = await Promise.all([
+  const [config, team, allPlayers, allMatches, league, history] = await Promise.all([
+    getJSON("../config.json", {}),
     getJSON("team.json", {}),
     getJSON("players.json", []),
     getJSON("matches.json", { played: [], upcoming: [] }),
+    getJSON("league.json", null),
     getJSON("history.json", []),
   ]);
+  const minAge = config.min_age ?? 0;
+  const type = config.match_type ?? "league";
+  const seasonStart = config.season_start || "";
+
+  // Seniortrupp: bara spelare som är minst min_age år.
+  const players = allPlayers.filter((p) => (p.age ?? 0) >= minAge);
+
+  // Ligamatcher denna säsong: från arkivet (league.json), annars från senaste listan.
+  const pool = (league ?? [...allMatches.played, ...allMatches.upcoming])
+    .filter((m) => m.type === type && (!seasonStart || String(m.date) >= seasonStart));
+  const matches = {
+    played: pool.filter((m) => m.result).sort((a, b) => String(b.date).localeCompare(String(a.date))),
+    upcoming: pool.filter((m) => !m.result).sort((a, b) => String(a.date).localeCompare(String(b.date))),
+  };
+
   state.players = players;
   state.currency = team.currency ?? "";
+  state.subtitle = [minAge ? `Seniortrupp (${minAge}+ år)` : null, team.series].filter(Boolean).join(" · ");
 
   renderHeader(team, players, matches);
   renderPlayers();
+  if (team.series) {
+    $("#played-title").textContent = `${team.series} – spelade`;
+    $("#upcoming-title").textContent = `${team.series} – kommande`;
+  }
   renderMatches(matches);
   setupTabs(() => renderCharts(players, matches, history));
   setupTable();
@@ -46,7 +68,7 @@ async function main() {
 function renderHeader(team, players, matches) {
   document.title = `${team.name ?? "Mitt lag"} – ManagerZone`;
   $("#team-name").textContent = team.name ?? "Mitt lag";
-  $("#meta").textContent = ["ManagerZone · Fotboll", team.series && `Serie ${team.series}`, team.country && flag(team.country)]
+  $("#meta").textContent = ["ManagerZone · Fotboll", state.subtitle, team.country && flag(team.country)]
     .filter(Boolean).join(" · ");
 
   const total = players.reduce((s, p) => s + (p.value ?? 0), 0);
@@ -118,8 +140,8 @@ function matchItem(m, upcoming) {
 }
 
 function renderMatches({ played = [], upcoming = [] }) {
-  $("#played").innerHTML = played.slice(0, 15).map((m) => matchItem(m, false)).join("") || '<li class="muted">Inga spelade matcher.</li>';
-  $("#upcoming").innerHTML = upcoming.map((m) => matchItem(m, true)).join("") || '<li class="muted">Inga kommande matcher.</li>';
+  $("#played").innerHTML = played.map((m) => matchItem(m, false)).join("") || '<li class="muted">Inga spelade ligamatcher sparade än.</li>';
+  $("#upcoming").innerHTML = upcoming.map((m) => matchItem(m, true)).join("") || '<li class="muted">Inga kommande ligamatcher i listan.</li>';
 }
 
 function setupTabs(onStats) {
@@ -162,13 +184,13 @@ function renderCharts(players, matches, history) {
     },
   });
 
-  const buckets = ["≤18", "19–21", "22–24", "25–27", "28–30", "31+"];
-  const bucketOf = (a) => (a <= 18 ? 0 : a <= 21 ? 1 : a <= 24 ? 2 : a <= 27 ? 3 : a <= 30 ? 4 : 5);
-  const counts = buckets.map(() => 0);
-  players.forEach((p) => p.age != null && counts[bucketOf(p.age)]++);
+  const agesList = players.map((p) => p.age).filter((a) => a != null);
+  const minA = Math.min(...agesList), maxA = Math.max(...agesList);
+  const buckets = agesList.length ? Array.from({ length: maxA - minA + 1 }, (_, i) => String(minA + i)) : [];
+  const counts = buckets.map((a) => agesList.filter((x) => String(x) === a).length);
   new Chart($("#chart-age"), {
     type: "bar",
-    data: { labels: buckets, datasets: [{ label: "Spelare", data: counts, backgroundColor: accent, borderRadius: 4 }] },
+    data: { labels: buckets, datasets: [{ label: "Spelare", data: counts, backgroundColor: accent, borderRadius: 4, maxBarThickness: 48 }] },
     options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { precision: 0 } } } },
   });
 
@@ -178,8 +200,8 @@ function renderCharts(players, matches, history) {
     data: {
       labels: last.map((m) => m.opponent),
       datasets: [
-        { label: "Gjorda mål", data: last.map((m) => m.goalsFor), backgroundColor: c("--win"), borderRadius: 4 },
-        { label: "Insläppta mål", data: last.map((m) => -m.goalsAgainst), backgroundColor: c("--loss"), borderRadius: 4 },
+        { label: "Gjorda mål", data: last.map((m) => m.goalsFor), backgroundColor: c("--win"), borderRadius: 4, maxBarThickness: 48 },
+        { label: "Insläppta mål", data: last.map((m) => -m.goalsAgainst), backgroundColor: c("--loss"), borderRadius: 4, maxBarThickness: 48 },
       ],
     },
     options: {

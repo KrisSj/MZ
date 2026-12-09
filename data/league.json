@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1628445621,
+    "date": "2026-12-09 14:00",
+    "type": "league",
+    "typeName": "Allsvenskan",
+    "home": false,
+    "opponent": "IFK Viksjö",
+    "opponentId": 28461,
+    "goalsFor": 2,
+    "goalsAgainst": 1,
+    "result": "V"
+  }
+]

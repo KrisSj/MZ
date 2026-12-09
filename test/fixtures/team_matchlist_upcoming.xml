@@ -5,7 +5,7 @@
       <Team field="home" goals="" teamId="46272" teamName="Exempel FF" countryShortname="SE"/>
       <Team field="away" goals="" teamId="50000" teamName="Bergsjö IF" countryShortname="SE"/>
     </Match>
-    <Match id="7000201" date="2026-12-12 20:00:00" status="scheduled" type="series" typeName="Serie" typeId="1">
+    <Match id="7000201" date="2026-12-12 20:00:00" status="scheduled" type="league" typeName="Allsvenskan" typeId="1">
       <Team field="home" goals="" teamId="46272" teamName="Exempel FF" countryShortname="SE"/>
       <Team field="away" goals="" teamId="50001" teamName="Malmbacken FK" countryShortname="SE"/>
     </Match>

@@ -50,11 +50,11 @@
     <section id="matcher" class="panel" hidden>
       <div class="grid2">
         <div>
-          <h2>Senaste matcherna</h2>
+          <h2 id="played-title">Spelade ligamatcher</h2>
           <ul class="matches" id="played"></ul>
         </div>
         <div>
-          <h2>Kommande matcher</h2>
+          <h2 id="upcoming-title">Kommande ligamatcher</h2>
           <ul class="matches" id="upcoming"></ul>
         </div>
       </div>
@@ -63,15 +63,15 @@
     <section id="statistik" class="panel" hidden>
       <div class="cards">
         <figure class="card wide">
-          <figcaption>Truppvärde över tid</figcaption>
+          <figcaption>Seniortruppens värde över tid</figcaption>
           <div class="chart"><canvas id="chart-value"></canvas></div>
         </figure>
         <figure class="card">
-          <figcaption>Åldersfördelning</figcaption>
+          <figcaption>Åldersfördelning (seniortrupp)</figcaption>
           <div class="chart"><canvas id="chart-age"></canvas></div>
         </figure>
         <figure class="card">
-          <figcaption>Form – senaste 10 matcherna</figcaption>
+          <figcaption>Form – senaste 10 ligamatcherna</figcaption>
           <div class="chart"><canvas id="chart-form"></canvas></div>
         </figure>
       </div>

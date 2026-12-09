@@ -2,7 +2,7 @@ name: Uppdatera MZ-data
 
 on:
   schedule:
-    - cron: "17 */6 * * *"   # var 6:e timme
+    - cron: "17 */2 * * *"   # varannan timme (laget spelar många matcher per dag)
   workflow_dispatch:          # kör manuellt från fliken Actions
 
 permissions:

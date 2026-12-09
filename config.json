@@ -1,5 +1,8 @@
 {
   "sport_id": 1,
   "team_id": 46272,
-  "username": "nnybfu"
+  "username": "nnybfu",
+  "min_age": 25,
+  "match_type": "league",
+  "season_start": ""
 }

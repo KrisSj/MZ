@@ -8,14 +8,14 @@ const path = (p) => new URL(p, ROOT);
 const useFixtures = process.argv.includes("--fixtures");
 
 const config = JSON.parse(await readFile(path("config.json"), "utf8"));
-const { sport_id = 1, team_id, username } = config;
+const { sport_id = 1, team_id, username, min_age = 0, match_type = "league" } = config;
 const BASE = "https://www.managerzone.com/xml";
 
 const sources = {
   manager: [`${BASE}/manager_data.php?sport_id=${sport_id}&username=${encodeURIComponent(username)}`, "manager_data.xml"],
   players: [`${BASE}/team_playerlist.php?sport_id=${sport_id}&team_id=${team_id}`, "team_playerlist.xml"],
-  played: [`${BASE}/team_matchlist.php?sport_id=${sport_id}&team_id=${team_id}&match_status=1&limit=50`, "team_matchlist_played.xml"],
-  upcoming: [`${BASE}/team_matchlist.php?sport_id=${sport_id}&team_id=${team_id}&match_status=2&limit=20`, "team_matchlist_upcoming.xml"],
+  played: [`${BASE}/team_matchlist.php?sport_id=${sport_id}&team_id=${team_id}&match_status=1&limit=500`, "team_matchlist_played.xml"],
+  upcoming: [`${BASE}/team_matchlist.php?sport_id=${sport_id}&team_id=${team_id}&match_status=2&limit=500`, "team_matchlist_upcoming.xml"],
 };
 
 const parser = new XMLParser({
@@ -126,18 +126,27 @@ const { currency, players } = parsePlayers(await load("players"));
 const played = parseMatches(await load("played")).sort(byDate(-1));
 const upcoming = parseMatches(await load("upcoming")).sort(byDate(1));
 
-// Historik: en punkt per dag med truppvärde och snittålder.
-// Historik från exempeldata ska inte blandas med riktig data.
+// Exempeldata ska inte blandas med riktig data.
 const prevTeam = await readJSON("data/team.json", {});
-const history = !useFixtures && prevTeam.source === "fixtures" ? [] : await readJSON("data/history.json", []);
+const fresh = !useFixtures && prevTeam.source === "fixtures";
+
+// Ligaarkiv: laget spelar många matcher per dag, så ligamatcherna försvinner snabbt ur
+// MZ:s lista. Vi sparar dem i data/league.json mellan körningarna (nyckel = match-id).
+const league = new Map((fresh ? [] : await readJSON("data/league.json", [])).map((m) => [m.id, m]));
+for (const m of [...upcoming, ...played]) if (m.type === match_type) league.set(m.id, m); // spelad skriver över kommande
+const leagueList = [...league.values()].sort(byDate(-1));
+
+// Historik: en punkt per dag med seniortruppens värde och snittålder.
+const history = fresh ? [] : await readJSON("data/history.json", []);
 const today = now.slice(0, 10);
-const totalValue = players.reduce((s, p) => s + (p.value ?? 0), 0);
-const ages = players.map((p) => p.age).filter((a) => a !== null);
+const seniors = players.filter((p) => (p.age ?? 0) >= min_age);
+const totalValue = seniors.reduce((s, p) => s + (p.value ?? 0), 0);
+const ages = seniors.map((p) => p.age).filter((a) => a !== null);
 const snapshot = {
   date: today,
   totalValue,
   avgAge: ages.length ? +(ages.reduce((a, b) => a + b, 0) / ages.length).toFixed(1) : null,
-  players: players.length,
+  players: seniors.length,
 };
 const filtered = history.filter((h) => h.date !== today);
 filtered.push(snapshot);
@@ -148,5 +157,6 @@ await write("team.json", { ...team, currency, updated: now, source: useFixtures 
 await write("players.json", players);
 await write("matches.json", { played, upcoming });
 await write("history.json", filtered);
+await write("league.json", leagueList);
 
-console.log(`✔ ${team.name}: ${players.length} spelare, ${played.length} spelade, ${upcoming.length} kommande matcher`);
+console.log(`✔ ${team.name}: ${players.length} spelare, ${played.length} spelade, ${upcoming.length} kommande matcher, ${leagueList.length} ligamatcher i arkivet`);
