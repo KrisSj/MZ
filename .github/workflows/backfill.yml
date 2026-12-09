@@ -14,6 +14,10 @@ on:
         description: "Sista match-id att testa"
         required: true
         default: "1628445700"
+      ids:
+        description: "Eller: exakta match-id, kommaseparerade (då används inte intervallet)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -32,7 +36,14 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci || npm install
-      - run: node scripts/backfill.mjs "${{ inputs.from_id }}" "${{ inputs.to_id }}"
+      - name: Hämta matcher
+        env:
+          IDS: ${{ inputs.ids }}
+          FROM_ID: ${{ inputs.from_id }}
+          TO_ID: ${{ inputs.to_id }}
+        run: |
+          if [ -n "$IDS" ]; then node scripts/backfill.mjs --ids "$IDS"
+          else node scripts/backfill.mjs "$FROM_ID" "$TO_ID"; fi
       - name: Spara
         run: |
           git config user.name "github-actions[bot]"

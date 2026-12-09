@@ -1,6 +1,7 @@
 // Hämtar äldre ligamatcher via match_info.php genom att gå igenom ett intervall av match-id.
 // MZ:s matchlista räcker bara några veckor bakåt, men seriens matcher har id nära varandra.
 // Användning: node scripts/backfill.mjs <från-id> <till-id> [känt-liga-id]
+//          eller node scripts/backfill.mjs --ids 1628445123,1628445456,...  (exakta match-id, inget typfilter)
 import { readFile, writeFile } from "node:fs/promises";
 import { XMLParser } from "fast-xml-parser";
 
@@ -8,8 +9,11 @@ const ROOT = new URL("..", import.meta.url);
 const path = (p) => new URL(p, ROOT);
 const config = JSON.parse(await readFile(path("config.json"), "utf8"));
 const { sport_id = 1, team_id, season_start = "" } = config;
-const [from, to, knownId] = process.argv.slice(2).map(Number);
-if (!from || !to || to < from) throw new Error("Ange från-id och till-id");
+const argv = process.argv.slice(2);
+const idsArg = argv[0] === "--ids" ? argv[1] ?? "" : "";
+const idList = idsArg.split(/[\s,;]+/).map(Number).filter(Boolean);
+const [from, to, knownId] = idList.length ? [] : argv.map(Number);
+if (!idList.length && (!from || !to || to < from)) throw new Error("Ange från-id och till-id, eller --ids");
 
 const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "", isArray: (n) => n === "Team" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -32,21 +36,24 @@ async function matchInfo(id) {
 const league = JSON.parse(await readFile(path("data/league.json"), "utf8"));
 const refId = knownId || league.find((m) => m.result)?.id;
 const ref = refId ? await matchInfo(refId) : null;
-if (!ref) throw new Error("Kunde inte läsa referensmatchen " + refId);
-const leagueType = String(ref.type);
+if (!ref && !idList.length) throw new Error("Kunde inte läsa referensmatchen " + refId);
+const leagueType = ref ? String(ref.type) : null;
 const typeName = league.find((m) => m.id === refId)?.typeName ?? "Allsvenskan";
 console.log(`Referens ${refId}: type=${leagueType} (${typeName})`);
+const ids = idList.length ? idList : Array.from({ length: to - from + 1 }, (_, i) => from + i);
+console.log(idList.length ? `Läser ${ids.length} angivna id` : `Söker igenom ${from}–${to}`);
 
 const found = [];
 let checked = 0;
-for (let id = from; id <= to; id++) {
+for (const id of ids) {
   const m = await matchInfo(id);
   checked++;
   await sleep(250); // var snäll mot MZ
   if (!m) continue;
   const teams = m.Team ?? [];
   const us = teams.find((t) => String(t.id) === String(team_id));
-  if (!us || String(m.type) !== leagueType) continue;
+  if (!us) { if (idList.length) console.log(`  ${id}: laget är inte med i matchen, hoppar över`); continue; }
+  if (!idList.length && String(m.type) !== leagueType) continue;
   const date = String(m.date ?? "").slice(0, 16);
   if (season_start && date < season_start) continue;
   const them = teams.find((t) => t !== us) ?? {};
