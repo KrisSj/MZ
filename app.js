@@ -190,7 +190,7 @@ function renderCharts(players, matches, history) {
   const counts = buckets.map((a) => agesList.filter((x) => String(x) === a).length);
   new Chart($("#chart-age"), {
     type: "bar",
-    data: { labels: buckets, datasets: [{ label: "Spelare", data: counts, backgroundColor: accent, borderRadius: 4, maxBarThickness: 48 }] },
+    data: { labels: buckets, datasets: [{ label: "Spelare", data: counts, backgroundColor: c("--accent-2"), borderRadius: 4, maxBarThickness: 48 }] },
     options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { precision: 0 } } } },
   });
 
@@ -201,7 +201,7 @@ function renderCharts(players, matches, history) {
       labels: last.map((m) => m.opponent),
       datasets: [
         { label: "Gjorda mål", data: last.map((m) => m.goalsFor), backgroundColor: c("--win"), borderRadius: 4, maxBarThickness: 48 },
-        { label: "Insläppta mål", data: last.map((m) => -m.goalsAgainst), backgroundColor: c("--loss"), borderRadius: 4, maxBarThickness: 48 },
+        { label: "Insläppta mål", data: last.map((m) => -m.goalsAgainst), backgroundColor: c("--accent-2"), borderRadius: 4, maxBarThickness: 48 },
       ],
     },
     options: {
