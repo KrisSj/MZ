@@ -1,0 +1,42 @@
+name: Hämta äldre ligamatcher
+
+# Kör manuellt: Actions → Hämta äldre ligamatcher → Run workflow.
+# Går igenom ett intervall av match-id via match_info.php och sparar
+# lagets ligamatcher från säsongsstarten (config.json: season_start) i data/league.json.
+on:
+  workflow_dispatch:
+    inputs:
+      from_id:
+        description: "Första match-id att testa"
+        required: true
+        default: "1628445300"
+      to_id:
+        description: "Sista match-id att testa"
+        required: true
+        default: "1628445700"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci || npm install
+      - run: node scripts/backfill.mjs "${{ inputs.from_id }}" "${{ inputs.to_id }}"
+      - name: Spara
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/league.json
+          if git diff --cached --quiet; then echo "Inget nytt."; else
+            git commit -m "Hämta äldre ligamatcher" && git pull --rebase && git push; fi
