@@ -35,6 +35,7 @@ async function main() {
     getJSON("league.json", null),
     getJSON("history.json", []),
   ]);
+  setupTheme(config);
   const minAge = config.min_age ?? 0;
   const type = config.match_type ?? "league";
   const seasonStart = config.season_start || "";
@@ -60,6 +61,20 @@ async function main() {
   renderPlayers();
   setupTable();
   setupNav(() => renderStats(data));
+}
+
+/* ---------- Tema ---------- */
+const THEMES = ["skog", "gron-meny", "kramvit", "orange", "natt", "svart", "morkgron", "kol-orange"];
+function setupTheme(config) {
+  const forced = new URLSearchParams(location.search).get("tema");
+  if (forced && THEMES.includes(forced)) return; // satt av skriptet i <head>
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const apply = () => {
+    const t = dark.matches ? config.theme_dark ?? "natt" : config.theme_light ?? "skog";
+    document.documentElement.dataset.theme = THEMES.includes(t) ? t : dark.matches ? "natt" : "skog";
+  };
+  apply();
+  dark.addEventListener("change", () => { apply(); if (state.charts) location.reload(); });
 }
 
 /* ---------- Ram: rubrik, notis, sidfot ---------- */
@@ -198,7 +213,7 @@ function setupNav(onStats) {
       a.dataset.view === id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     document.querySelectorAll(".view").forEach((v) => (v.hidden = v.id !== `view-${id}`));
     setHead(id);
-    if (id === "statistik" && !drawn && window.Chart) { drawn = true; onStats(); }
+    if (id === "statistik" && !drawn && window.Chart) { drawn = state.charts = true; onStats(); }
     window.scrollTo(0, 0);
   };
   window.addEventListener("hashchange", show);

@@ -4,5 +4,7 @@
   "username": "nnybfu",
   "min_age": 25,
   "match_type": "league",
-  "season_start": ""
+  "season_start": "",
+  "theme_light": "skog",
+  "theme_dark": "natt"
 }

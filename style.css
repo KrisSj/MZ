@@ -1,40 +1,108 @@
+/* =========================================================
+   Färgteman. Väljs med data-theme på <html> (se app.js).
+   Lagets färger: grön #0b6e4f, orange #ff9100, svart #090909.
+   ========================================================= */
 :root {
-  /* Lagets färger */
   --green: #0b6e4f;
   --orange: #ff9100;
   --black: #090909;
-
-  --bg: #ffffff;
-  --side: #f2f4f3;
-  --text: #161a18;
-  --muted: #6b746f;
-  --line: #e4e8e6;
-  --tile: #ffffff;
-  --tile-line: #d5dbd8;
-  --green-tint: #e7f1ed;
-  --orange-ink: #c26e00;
-  --win: var(--green);
-  --draw: #9aa19d;
-  --loss: #b8322a;
-  --loss-tint: #f8eceb;
-  --draw-tint: #f1f2f1;
-  color-scheme: light dark;
+  --field-line: var(--tile-line);
 }
+
+/* ---- Ljusa ---- */
+:root, [data-theme="skog"] {
+  color-scheme: light;
+  --bg: #ffffff;        --text: #161a18;      --muted: #6b746f;     --line: #e4e8e6;   --hover: #f2f4f3;
+  --side: #f2f4f3;      --side-line: #e4e8e6; --side-ink: #6b746f;  --side-ink-active: #161a18;
+  --tile: #ffffff;      --tile-line: #d5dbd8; --tile-ink: var(--green);
+  --tile-active-bg: var(--green); --tile-active-ink: #ffffff; --tile-ring: var(--green);
+  --accent: var(--green); --shirt: #c26e00;   --next: var(--orange);
+  --win: var(--green);  --draw: #9aa19d;      --loss: #b8322a;
+  --green-tint: #e7f1ed; --loss-tint: #f8eceb; --draw-tint: #f1f2f1;
+}
+[data-theme="gron-meny"] {
+  color-scheme: light;
+  --field-line: #d5dbd8;
+  --bg: #ffffff;        --text: #161a18;      --muted: #6b746f;     --line: #e4e8e6;   --hover: #f3f6f5;
+  --side: #0b6e4f;      --side-line: #0b6e4f; --side-ink: rgba(255,255,255,.78); --side-ink-active: #ffffff;
+  --tile: rgba(255,255,255,.12); --tile-line: rgba(255,255,255,.22); --tile-ink: #ffffff;
+  --tile-active-bg: #ffffff; --tile-active-ink: var(--green); --tile-ring: var(--orange);
+  --accent: var(--green); --shirt: #c26e00;   --next: var(--orange);
+  --win: var(--green);  --draw: #9aa19d;      --loss: #b8322a;
+  --green-tint: #e7f1ed; --loss-tint: #f8eceb; --draw-tint: #f1f2f1;
+}
+[data-theme="kramvit"] {
+  color-scheme: light;
+  --bg: #fbf8f2;        --text: #201c16;      --muted: #776f62;     --line: #e9e2d4;   --hover: #f4eee2;
+  --side: #f2eadb;      --side-line: #e4d9c4; --side-ink: #776f62;  --side-ink-active: #201c16;
+  --tile: #fffdf8;      --tile-line: #dccfb6; --tile-ink: var(--green);
+  --tile-active-bg: var(--green); --tile-active-ink: #fffdf8; --tile-ring: var(--orange);
+  --accent: #e07b00;    --shirt: #c26300;     --next: var(--orange);
+  --win: var(--green);  --draw: #a39b8c;      --loss: #b8322a;
+  --green-tint: #e4eee6; --loss-tint: #f6e8e3; --draw-tint: #f1ece2;
+}
+[data-theme="orange"] {
+  color-scheme: light;
+  --bg: #ffffff;        --text: #111111;      --muted: #6e6e6e;     --line: #e8e8e8;   --hover: #fff6ea;
+  --side: #fafafa;      --side-line: #ececec; --side-ink: #6e6e6e;  --side-ink-active: #111111;
+  --tile: #ffffff;      --tile-line: #dddddd; --tile-ink: #111111;
+  --tile-active-bg: var(--orange); --tile-active-ink: #111111; --tile-ring: var(--orange);
+  --accent: #d97a00;    --shirt: var(--green); --next: var(--orange);
+  --win: var(--green);  --draw: #a0a0a0;      --loss: #b8322a;
+  --green-tint: #e7f1ed; --loss-tint: #f8eceb; --draw-tint: #f2f2f2;
+}
+
+/* ---- Mörka ---- */
+[data-theme="natt"] {
+  color-scheme: dark;
+  --bg: #141716;        --text: #e9ecea;      --muted: #9aa39e;     --line: #2b302d;   --hover: #1b1f1d;
+  --side: #1b1f1d;      --side-line: #2b302d; --side-ink: #9aa39e;  --side-ink-active: #e9ecea;
+  --tile: #222725;      --tile-line: #343a37; --tile-ink: #3fb68a;
+  --tile-active-bg: var(--green); --tile-active-ink: #ffffff; --tile-ring: var(--green);
+  --accent: #2f9c74;    --shirt: var(--orange); --next: var(--orange);
+  --win: #2f9c74;       --draw: #7d8580;      --loss: #e0675d;
+  --green-tint: #17302a; --loss-tint: #2e1f1e; --draw-tint: #212523;
+}
+[data-theme="svart"] {
+  color-scheme: dark;
+  --bg: #090909;        --text: #f2f2f2;      --muted: #9a9a9a;     --line: #222222;   --hover: #131313;
+  --side: #121212;      --side-line: #1f1f1f; --side-ink: #9a9a9a;  --side-ink-active: #ffffff;
+  --tile: #1a1a1a;      --tile-line: #2c2c2c; --tile-ink: #e6e6e6;
+  --tile-active-bg: var(--green); --tile-active-ink: #ffffff; --tile-ring: var(--green);
+  --accent: var(--orange); --shirt: var(--orange); --next: var(--orange);
+  --win: #1f9a6f;       --draw: #777777;      --loss: #e0675d;
+  --green-tint: #0f2a21; --loss-tint: #2c1716; --draw-tint: #1c1c1c;
+}
+[data-theme="morkgron"] {
+  color-scheme: dark;
+  --field-line: #2a4a3e;
+  --bg: #0c1f19;        --text: #f3eee2;      --muted: #9fb3aa;     --line: #1c3a30;   --hover: #11281f;
+  --side: #0b6e4f;      --side-line: #0b6e4f; --side-ink: rgba(255,255,255,.8); --side-ink-active: #ffffff;
+  --tile: rgba(255,255,255,.1); --tile-line: rgba(255,255,255,.2); --tile-ink: #ffffff;
+  --tile-active-bg: var(--orange); --tile-active-ink: #111111; --tile-ring: #f3eee2;
+  --accent: var(--orange); --shirt: var(--orange); --next: var(--orange);
+  --win: #2fb07f;       --draw: #7f948b;      --loss: #ec7a6e;
+  --green-tint: #14382b; --loss-tint: #35201c; --draw-tint: #15291f;
+}
+[data-theme="kol-orange"] {
+  color-scheme: dark;
+  --bg: #1b1b1b;        --text: #eeeeee;      --muted: #a3a3a3;     --line: #2f2f2f;   --hover: #232323;
+  --side: #232323;      --side-line: #2f2f2f; --side-ink: #a3a3a3;  --side-ink-active: #ffffff;
+  --tile: #2b2b2b;      --tile-line: #3a3a3a; --tile-ink: var(--orange);
+  --tile-active-bg: var(--orange); --tile-active-ink: #111111; --tile-ring: var(--orange);
+  --accent: var(--orange); --shirt: var(--orange); --next: var(--orange);
+  --win: #2f9c74;       --draw: #808080;      --loss: #e0675d;
+  --green-tint: #183026; --loss-tint: #331f1d; --draw-tint: #262626;
+}
+/* Utan JS: följ systemets mörka läge */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141716;
-    --side: #1b1f1d;
-    --text: #e9ecea;
-    --muted: #9aa39e;
-    --line: #2b302d;
-    --tile: #222725;
-    --tile-line: #343a37;
-    --green-tint: #17302a;
-    --orange-ink: var(--orange);
-    --win: #2f9c74;
-    --loss: #e0675d;
-    --loss-tint: #2e1f1e;
-    --draw-tint: #212523;
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #141716; --text: #e9ecea; --muted: #9aa39e; --line: #2b302d; --hover: #1b1f1d;
+    --side: #1b1f1d; --side-line: #2b302d; --side-ink: #9aa39e; --side-ink-active: #e9ecea;
+    --tile: #222725; --tile-line: #343a37; --tile-ink: #3fb68a;
+    --accent: #2f9c74; --shirt: var(--orange); --win: #2f9c74; --draw: #7d8580; --loss: #e0675d;
+    --green-tint: #17302a; --loss-tint: #2e1f1e; --draw-tint: #212523;
   }
 }
 
@@ -53,7 +121,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 
 .sidebar {
   background: var(--side);
-  border-right: 1px solid var(--line);
+  border-right: 1px solid var(--side-line);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -69,38 +137,38 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .nav { display: flex; flex-direction: column; gap: 14px; }
 .nav a {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
-  text-decoration: none; color: var(--muted); font-size: .82rem;
+  text-decoration: none; color: var(--side-ink); font-size: .82rem;
 }
 .tile {
   width: 60px; height: 60px; border-radius: 14px;
   display: grid; place-items: center;
   background: var(--tile);
   border: 1px solid var(--tile-line);
-  color: var(--green);
+  color: var(--tile-ink);
   transition: border-color .15s;
 }
 .tile svg { width: 26px; height: 26px; }
-.nav a:hover .tile { border-color: var(--green); }
-.nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
+.nav a:hover .tile { border-color: var(--tile-ring); }
+.nav a[aria-current="page"] { color: var(--side-ink-active); font-weight: 600; }
 .nav a[aria-current="page"] .tile {
-  background: var(--green);
-  border-color: var(--green);
-  color: #fff;
-  box-shadow: 0 0 0 3px var(--side), 0 0 0 5px var(--green);
+  background: var(--tile-active-bg);
+  border-color: var(--tile-active-bg);
+  color: var(--tile-active-ink);
+  box-shadow: 0 0 0 3px var(--side), 0 0 0 5px var(--tile-ring);
 }
 
 .content { padding: 28px 40px 40px; max-width: 980px; width: 100%; min-width: 0; }
 
 /* ---------- Rubrik ---------- */
 .page-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
-.dot { width: 16px; height: 16px; border-radius: 4px; background: var(--green); flex: none; }
+.dot { width: 16px; height: 16px; border-radius: 4px; background: var(--accent); flex: none; }
 h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
 .head-meta { color: var(--muted); font-size: .95rem; }
 h2 { font-size: 1rem; margin: 32px 0 10px; }
 .count { color: var(--muted); font-size: .85rem; font-weight: 400; margin: 0 0 8px; }
 h2 .count { margin-left: 6px; }
 .lead { margin: 0 0 6px; }
-.more { color: var(--green); font-weight: 600; text-decoration: none; font-size: .9rem; }
+.more { color: var(--accent); font-weight: 600; text-decoration: none; font-size: .9rem; }
 .more:hover { text-decoration: underline; }
 .notice {
   background: #fff6e8; color: #7a4a00; border: 1px solid #ffd9a3;
@@ -134,11 +202,11 @@ h2 .count { margin-left: 6px; }
   padding: 14px 16px 14px 14px; text-decoration: none;
   border-left: 4px solid transparent;
 }
-.list a:hover { background: var(--side); }
+.list a:hover { background: var(--hover); }
 .list .V a { border-left-color: var(--win); }
 .list .F a { border-left-color: var(--loss); }
 .list .O a { border-left-color: var(--draw); }
-.list .next a { border-left-color: var(--orange); }
+.list .next a { border-left-color: var(--next); }
 .round { color: var(--muted); font-size: .8rem; text-align: center; font-variant-numeric: tabular-nums; }
 .round b { display: block; color: var(--text); font-size: 1.05rem; }
 .opp { font-weight: 600; }
@@ -155,7 +223,7 @@ h2 .count { margin-left: 6px; }
 /* ---------- Truppen ---------- */
 .search {
   display: flex; align-items: center; gap: 10px;
-  border: 1px solid var(--tile-line); border-radius: 12px; padding: 0 14px; margin-bottom: 14px;
+  border: 1px solid var(--field-line); border-radius: 12px; padding: 0 14px; margin-bottom: 14px;
   background: var(--bg);
 }
 .search svg { width: 20px; height: 20px; color: var(--muted); flex: none; }
@@ -163,7 +231,7 @@ h2 .count { margin-left: 6px; }
   font: inherit; font-size: 1rem; border: 0; outline: 0; background: none; color: var(--text);
   padding: 13px 0; width: 100%;
 }
-.search:focus-within { border-color: var(--green); }
+.search:focus-within { border-color: var(--accent); }
 
 .table-wrap { overflow-x: auto; border-top: 1px solid var(--line); }
 table { border-collapse: collapse; width: 100%; }
@@ -172,10 +240,10 @@ th { font-size: .78rem; color: var(--muted); font-weight: 600; cursor: pointer; 
 th[aria-sort="ascending"]::after { content: " ↑"; }
 th[aria-sort="descending"]::after { content: " ↓"; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
-td.shirt { color: var(--orange-ink); font-weight: 700; font-size: 1.05rem; }
+td.shirt { color: var(--shirt); font-weight: 700; font-size: 1.05rem; }
 td a { text-decoration: none; font-weight: 600; }
 td a:hover { text-decoration: underline; }
-tbody tr:hover { background: var(--side); }
+tbody tr:hover { background: var(--hover); }
 .ptag { font-size: .72rem; padding: 1px 7px; border-radius: 999px; margin-left: 6px; background: var(--loss-tint); color: var(--loss); font-weight: 600; }
 
 /* ---------- Statistik ---------- */
@@ -200,7 +268,7 @@ figcaption { font-weight: 600; margin: 32px 0 10px; }
   .sidebar {
     position: fixed; top: auto; bottom: 0; left: 0; right: 0; height: auto; z-index: 10;
     flex-direction: row; justify-content: center; padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
-    border-right: 0; border-top: 1px solid var(--line);
+    border-right: 0; border-top: 1px solid var(--side-line);
   }
   .side-logo { display: none; }
   .nav { flex-direction: row; gap: 22px; }
