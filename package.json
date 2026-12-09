@@ -1,0 +1,12 @@
+{
+  "name": "mz-team-page",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "fetch:fixtures": "node scripts/fetch.mjs --fixtures"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.5.0"
+  }
+}

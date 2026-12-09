@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TeamPlayers teamId="46272" sport="soccer" teamCurrency="SEK">
+  <Player id="9000" name="Anders Olsson" shirtNo="1" age="24" birthSeason="66" countryShortname="DE" value="1000000" salary="25000" injuryWeeks="0" junior="0"/>
+  <Player id="9001" name="Lars Andersson" shirtNo="2" age="21" birthSeason="69" countryShortname="BR" value="300000" salary="7500" injuryWeeks="0" junior="0"/>
+  <Player id="9002" name="Johan Nilsson" shirtNo="3" age="34" birthSeason="56" countryShortname="FI" value="950000" salary="23750" injuryWeeks="0" junior="0"/>
+  <Player id="9003" name="Anders Eriksson" shirtNo="4" age="25" birthSeason="65" countryShortname="NO" value="600000" salary="15000" injuryWeeks="0" junior="0"/>
+  <Player id="9004" name="Emil Nilsson" shirtNo="5" age="17" birthSeason="73" countryShortname="SE" value="850000" salary="21250" injuryWeeks="0" junior="1"/>
+  <Player id="9005" name="Theo Larsson" shirtNo="6" age="26" birthSeason="64" countryShortname="SE" value="950000" salary="23750" injuryWeeks="1" junior="0"/>
+  <Player id="9006" name="Noah Nilsson" shirtNo="7" age="27" birthSeason="63" countryShortname="SE" value="1250000" salary="31250" injuryWeeks="0" junior="0"/>
+  <Player id="9007" name="Emil Johansson" shirtNo="8" age="24" birthSeason="66" countryShortname="DK" value="1550000" salary="38750" injuryWeeks="0" junior="0"/>
+  <Player id="9008" name="Lucas Eriksson" shirtNo="9" age="17" birthSeason="73" countryShortname="NO" value="950000" salary="23750" injuryWeeks="0" junior="1"/>
+  <Player id="9009" name="Isak Eriksson" shirtNo="10" age="30" birthSeason="60" countryShortname="BR" value="1400000" salary="35000" injuryWeeks="0" junior="0"/>
+  <Player id="9010" name="Viktor Eriksson" shirtNo="11" age="31" birthSeason="59" countryShortname="DK" value="550000" salary="13750" injuryWeeks="0" junior="0"/>
+  <Player id="9011" name="Johan Persson" shirtNo="12" age="18" birthSeason="72" countryShortname="DK" value="300000" salary="7500" injuryWeeks="0" junior="1"/>
+  <Player id="9012" name="Theo Persson" shirtNo="13" age="33" birthSeason="57" countryShortname="FI" value="1750000" salary="43750" injuryWeeks="0" junior="0"/>
+  <Player id="9013" name="Lars Olsson" shirtNo="14" age="21" birthSeason="69" countryShortname="NO" value="650000" salary="16250" injuryWeeks="0" junior="0"/>
+  <Player id="9014" name="Nils Larsson" shirtNo="15" age="31" birthSeason="59" countryShortname="BR" value="900000" salary="22500" injuryWeeks="0" junior="0"/>
+  <Player id="9015" name="Theo Svensson" shirtNo="16" age="35" birthSeason="55" countryShortname="NO" value="1050000" salary="26250" injuryWeeks="0" junior="0"/>
+  <Player id="9016" name="Johan Nilsson" shirtNo="17" age="27" birthSeason="63" countryShortname="DK" value="350000" salary="8750" injuryWeeks="0" junior="0"/>
+  <Player id="9017" name="Viktor Johansson" shirtNo="18" age="35" birthSeason="55" countryShortname="FI" value="2000000" salary="50000" injuryWeeks="0" junior="0"/>
+  <Player id="9018" name="Elias Andersson" shirtNo="19" age="22" birthSeason="68" countryShortname="SE" value="950000" salary="23750" injuryWeeks="0" junior="0"/>
+  <Player id="9019" name="Gustav Larsson" shirtNo="20" age="28" birthSeason="62" countryShortname="SE" value="300000" salary="7500" injuryWeeks="0" junior="0"/>
+  <Player id="9020" name="Axel Karlsson" shirtNo="21" age="27" birthSeason="63" countryShortname="BR" value="950000" salary="23750" injuryWeeks="0" junior="0"/>
+  <Player id="9021" name="Isak Nilsson" shirtNo="22" age="19" birthSeason="71" countryShortname="DE" value="950000" salary="23750" injuryWeeks="0" junior="0"/>
+</TeamPlayers>

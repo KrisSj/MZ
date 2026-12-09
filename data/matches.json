@@ -1,0 +1,198 @@
+{
+  "played": [
+    {
+      "id": 7000100,
+      "date": "2026-11-28 20:00:00",
+      "type": "friendly",
+      "typeName": "Vänskapsmatch",
+      "home": true,
+      "opponent": "Sandvikens AIK",
+      "opponentId": 50000,
+      "goalsFor": 2,
+      "goalsAgainst": 3,
+      "result": "F"
+    },
+    {
+      "id": 7000101,
+      "date": "2026-11-26 20:00:00",
+      "type": "series",
+      "typeName": "Serie",
+      "home": false,
+      "opponent": "Västra SK",
+      "opponentId": 50001,
+      "goalsFor": 2,
+      "goalsAgainst": 0,
+      "result": "V"
+    },
+    {
+      "id": 7000102,
+      "date": "2026-11-24 20:00:00",
+      "type": "friendly",
+      "typeName": "Vänskapsmatch",
+      "home": true,
+      "opponent": "Norrby BK",
+      "opponentId": 50002,
+      "goalsFor": 2,
+      "goalsAgainst": 2,
+      "result": "O"
+    },
+    {
+      "id": 7000103,
+      "date": "2026-11-22 20:00:00",
+      "type": "series",
+      "typeName": "Serie",
+      "home": false,
+      "opponent": "Norrby BK",
+      "opponentId": 50003,
+      "goalsFor": 3,
+      "goalsAgainst": 1,
+      "result": "V"
+    },
+    {
+      "id": 7000104,
+      "date": "2026-11-20 20:00:00",
+      "type": "cup",
+      "typeName": "Cup",
+      "home": true,
+      "opponent": "Bergsjö IF",
+      "opponentId": 50004,
+      "goalsFor": 1,
+      "goalsAgainst": 1,
+      "result": "O"
+    },
+    {
+      "id": 7000105,
+      "date": "2026-11-18 20:00:00",
+      "type": "series",
+      "typeName": "Serie",
+      "home": true,
+      "opponent": "Bergsjö IF",
+      "opponentId": 50005,
+      "goalsFor": 1,
+      "goalsAgainst": 2,
+      "result": "F"
+    },
+    {
+      "id": 7000106,
+      "date": "2026-11-16 20:00:00",
+      "type": "friendly",
+      "typeName": "Vänskapsmatch",
+      "home": false,
+      "opponent": "FC Östra",
+      "opponentId": 50006,
+      "goalsFor": 2,
+      "goalsAgainst": 3,
+      "result": "F"
+    },
+    {
+      "id": 7000107,
+      "date": "2026-11-14 20:00:00",
+      "type": "series",
+      "typeName": "Serie",
+      "home": true,
+      "opponent": "Västra SK",
+      "opponentId": 50007,
+      "goalsFor": 3,
+      "goalsAgainst": 3,
+      "result": "O"
+    },
+    {
+      "id": 7000108,
+      "date": "2026-11-12 20:00:00",
+      "type": "series",
+      "typeName": "Serie",
+      "home": true,
+      "opponent": "Malmbacken FK",
+      "opponentId": 50008,
+      "goalsFor": 3,
+      "goalsAgainst": 1,
+      "result": "V"
+    },
+    {
+      "id": 7000109,
+      "date": "2026-11-10 20:00:00",
+      "type": "friendly",
+      "typeName": "Vänskapsmatch",
+      "home": true,
+      "opponent": "Lövsta United",
+      "opponentId": 50009,
+      "goalsFor": 0,
+      "goalsAgainst": 0,
+      "result": "O"
+    },
+    {
+      "id": 7000110,
+      "date": "2026-11-08 20:00:00",
+      "type": "friendly",
+      "typeName": "Vänskapsmatch",
+      "home": true,
+      "opponent": "Malmbacken FK",
+      "opponentId": 50010,
+      "goalsFor": 1,
+      "goalsAgainst": 1,
+      "result": "O"
+    },
+    {
+      "id": 7000111,
+      "date": "2026-11-06 20:00:00",
+      "type": "cup",
+      "typeName": "Cup",
+      "home": true,
+      "opponent": "Norrby BK",
+      "opponentId": 50011,
+      "goalsFor": 0,
+      "goalsAgainst": 2,
+      "result": "F"
+    }
+  ],
+  "upcoming": [
+    {
+      "id": 7000200,
+      "date": "2026-12-10 20:00:00",
+      "type": "friendly",
+      "typeName": "Vänskapsmatch",
+      "home": true,
+      "opponent": "Bergsjö IF",
+      "opponentId": 50000,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 7000201,
+      "date": "2026-12-12 20:00:00",
+      "type": "series",
+      "typeName": "Serie",
+      "home": true,
+      "opponent": "Malmbacken FK",
+      "opponentId": 50001,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 7000202,
+      "date": "2026-12-14 20:00:00",
+      "type": "friendly",
+      "typeName": "Vänskapsmatch",
+      "home": false,
+      "opponent": "Sandvikens AIK",
+      "opponentId": 50002,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 7000203,
+      "date": "2026-12-16 20:00:00",
+      "type": "cup",
+      "typeName": "Cup",
+      "home": true,
+      "opponent": "Västra SK",
+      "opponentId": 50003,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mitt MZ-lag</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow" id="meta">ManagerZone · Fotboll</p>
+      <h1 id="team-name">Laddar…</h1>
+      <div class="kpis" id="kpis"></div>
+      <p class="notice" id="notice" hidden></p>
+    </div>
+  </header>
+
+  <nav class="tabs wrap" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="trupp">Trupp</button>
+    <button role="tab" aria-selected="false" data-tab="matcher">Matcher</button>
+    <button role="tab" aria-selected="false" data-tab="statistik">Statistik</button>
+  </nav>
+
+  <main class="wrap">
+    <section id="trupp" class="panel">
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Sök spelare…" aria-label="Sök spelare">
+        <span class="muted" id="player-count"></span>
+      </div>
+      <div class="table-wrap">
+        <table id="players">
+          <thead>
+            <tr>
+              <th data-key="shirtNo" class="num">#</th>
+              <th data-key="name">Namn</th>
+              <th data-key="age" class="num">Ålder</th>
+              <th data-key="country">Land</th>
+              <th data-key="value" class="num">Värde</th>
+              <th data-key="salary" class="num">Lön</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="matcher" class="panel" hidden>
+      <div class="grid2">
+        <div>
+          <h2>Senaste matcherna</h2>
+          <ul class="matches" id="played"></ul>
+        </div>
+        <div>
+          <h2>Kommande matcher</h2>
+          <ul class="matches" id="upcoming"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="statistik" class="panel" hidden>
+      <div class="cards">
+        <figure class="card wide">
+          <figcaption>Truppvärde över tid</figcaption>
+          <div class="chart"><canvas id="chart-value"></canvas></div>
+        </figure>
+        <figure class="card">
+          <figcaption>Åldersfördelning</figcaption>
+          <div class="chart"><canvas id="chart-age"></canvas></div>
+        </figure>
+        <figure class="card">
+          <figcaption>Form – senaste 10 matcherna</figcaption>
+          <div class="chart"><canvas id="chart-form"></canvas></div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap muted" id="footer"></footer>
+</body>
+</html>

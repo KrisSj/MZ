@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ManagerData>
+  <UserData userId="1001" username="nnybfu" countryShortname="SE"/>
+  <Team sport="soccer" teamId="46272" teamName="Exempel FF" teamShortName="EFF" countryShortname="SE" seriesId="123" seriesName="div2.3" rankPos="4" rankPoints="512"/>
+  <Team sport="hockey" teamId="999" teamName="Exempel HC" countryShortname="SE"/>
+</ManagerData>

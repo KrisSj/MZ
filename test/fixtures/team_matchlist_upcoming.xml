@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SportsManagerXML>
+  <Matches>
+    <Match id="7000200" date="2026-12-10 20:00:00" status="scheduled" type="friendly" typeName="Vänskapsmatch" typeId="1">
+      <Team field="home" goals="" teamId="46272" teamName="Exempel FF" countryShortname="SE"/>
+      <Team field="away" goals="" teamId="50000" teamName="Bergsjö IF" countryShortname="SE"/>
+    </Match>
+    <Match id="7000201" date="2026-12-12 20:00:00" status="scheduled" type="series" typeName="Serie" typeId="1">
+      <Team field="home" goals="" teamId="46272" teamName="Exempel FF" countryShortname="SE"/>
+      <Team field="away" goals="" teamId="50001" teamName="Malmbacken FK" countryShortname="SE"/>
+    </Match>
+    <Match id="7000202" date="2026-12-14 20:00:00" status="scheduled" type="friendly" typeName="Vänskapsmatch" typeId="1">
+      <Team field="home" goals="" teamId="50002" teamName="Sandvikens AIK" countryShortname="SE"/>
+      <Team field="away" goals="" teamId="46272" teamName="Exempel FF" countryShortname="SE"/>
+    </Match>
+    <Match id="7000203" date="2026-12-16 20:00:00" status="scheduled" type="cup" typeName="Cup" typeId="1">
+      <Team field="home" goals="" teamId="46272" teamName="Exempel FF" countryShortname="SE"/>
+      <Team field="away" goals="" teamId="50003" teamName="Västra SK" countryShortname="SE"/>
+    </Match>
+  </Matches>
+</SportsManagerXML>
