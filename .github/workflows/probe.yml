@@ -1,0 +1,25 @@
+name: Testa MZ-adresser (tillfällig)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testa adresser
+        run: |
+          probe () {
+            echo "=================== $1"
+            curl -sS -L -A "mz-team-page" -o /tmp/out -w "HTTP %{http_code}  %{size_download} bytes  %{content_type}\n" "$1" || true
+            head -c 1500 /tmp/out | tr -s ' \n' ' '; echo
+            grep -o '<Match ' /tmp/out | wc -l | sed 's/^/Match-taggar: /'
+            grep -o 'date="[^"]*"' /tmp/out | sort | head -1 | sed 's/^/Äldsta: /'
+          }
+          B=https://www.managerzone.com
+          probe "$B/xml/team_matchlist.php?sport_id=1&team_id=46272&match_status=1&limit=5000"
+          probe "$B/xml/team_matchlist.php?sport_id=1&team_id=46272&match_status=1&limit=500&offset=500"
+          probe "$B/xml/team_matchlist.php?sport_id=1&team_id=46272&match_status=1&limit=500&match_type=league"
+          probe "$B/xml/match_info.php?sport_id=1&match_id=1628445609"
+          probe "$B/xml/match_info.php?sport=soccer&match_id=1628445609"
+          probe "$B/?p=league&type=senior&tid=46272&sport=soccer&sub=schedule"
+          probe "$B/ajax.php?p=league&type=senior&tid=46272&sport=soccer&sub=schedule"
+          probe "$B/ajax.php?p=league&type=senior&tid=46272&sport=soccer&sub=table"
+          probe "$B/?p=match&sub=result&mid=1628445609"
