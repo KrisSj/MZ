@@ -154,30 +154,45 @@ function renderMatchDetail(m) {
   const ourId = state.team.teamId;
   const teams = [...d.teams].sort((a, b) => (a.field === "home" ? -1 : 1) - (b.field === "home" ? -1 : 1));
   const [home, away] = teams;
+  const RESULT = { V: "Vinst", O: "Oavgjort", F: "Förlust" };
   // Mål: egna mål räknas för motståndaren.
   const scorers = (t, other) => [
-    ...t.players.filter((p) => p.goals).map((p) => ({ name: p.name, n: p.goals, own: false })),
-    ...other.players.filter((p) => p.own).map((p) => ({ name: p.name, n: p.own, own: true })),
-  ];
-  const goalList = (t, other) => scorers(t, other).map((g) =>
-    `<li>${GOAL_ICON}${esc(g.name)}${g.n > 1 ? ` <b>×${g.n}</b>` : ""}${g.own ? ' <span class="muted">(självmål)</span>' : ""}</li>`).join("")
-    || '<li class="muted">Inga mål</li>';
+    ...t.players.filter((p) => p.goals).map((p) => ({ name: p.name, shirt: p.shirt, n: p.goals, own: false })),
+    ...other.players.filter((p) => p.own).map((p) => ({ name: p.name, shirt: p.shirt, n: p.own, own: true })),
+  ].sort((a, b) => b.n - a.n);
+  const goalList = (t, other) => scorers(t, other).map((g) => `
+    <li><span class="gballs">${GOAL_ICON.repeat(Math.min(g.n, 5))}</span>
+      <span class="gname">${esc(g.name)}${g.own ? ' <em>självmål</em>' : ""}</span>
+      ${g.n > 1 ? `<span class="gcount">${g.n}</span>` : ""}</li>`).join("")
+    || '<li class="nogoals">Inga mål</li>';
   const lineup = (t) => [...t.players].sort((a, b) => a.shirt - b.shirt).map((p) => `
-    <li><span class="no">${esc(p.shirt)}</span><span class="nm">${esc(p.name)}</span><span class="ic">${
-      GOAL_ICON.repeat(p.goals)}${p.yellow ? card("yellow").repeat(p.yellow) : ""}${p.red ? card("red") : ""}</span></li>`).join("");
+    <li class="${p.goals ? "scored" : ""}"><span class="no">${esc(p.shirt)}</span><span class="nm">${esc(p.name)}</span><span class="ic">${
+      p.goals > 3 ? `${GOAL_ICON}<b class="gx">×${p.goals}</b>` : GOAL_ICON.repeat(p.goals)}${p.yellow ? card("yellow").repeat(p.yellow) : ""}${p.red ? card("red") : ""}</span></li>`).join("");
   const col = (t, other) => `
     <div class="mcol${t.id === ourId ? " ours" : ""}">
-      <h4>${esc(t.name)} <span class="muted">${t.field === "home" ? "hemma" : "borta"}</span></h4>
-      <ul class="goals">${goalList(t, other)}</ul>
-      <ul class="lineup">${lineup(t)}</ul>
+      <div class="mcol-head"><span class="mcol-name">${esc(t.name)}</span><span class="mcol-field">${t.field === "home" ? "Hemma" : "Borta"}</span></div>
+      <div class="mcol-body">
+        <div class="mlabel">Målskyttar</div>
+        <ul class="goals">${goalList(t, other)}</ul>
+        <div class="mlabel">Spelare <span>${t.players.length}</span></div>
+        <ul class="lineup">${lineup(t)}</ul>
+      </div>
     </div>`;
+  const teamName = (t) => `<span class="mteam${t.id === ourId ? " ours" : ""}">${esc(t.name)}</span>`;
   return `<div class="mdetail">
-    <div class="mhead">
-      <span class="mteam">${esc(home.name)}</span>
-      <span class="mscore">${home.goals}–${away.goals}</span>
-      <span class="mteam">${esc(away.name)}</span>
+    <div class="mboard ${esc(m.result ?? "")}">
+      <div class="mboard-top"><span>Allsvenskan · Omgång ${esc(m.round ?? "")}</span>${m.result ? `<span class="mchip">${RESULT[m.result]}</span>` : ""}</div>
+      <div class="mhead">
+        ${teamName(home)}
+        <span class="mscore"><b>${home.goals}</b><i>–</i><b>${away.goals}</b></span>
+        ${teamName(away)}
+      </div>
+      <div class="msub">
+        <span>${esc(fmtDate(m.date))}</span>
+        <span>${nf.format(d.spectators)} åskådare</span>
+        <a href="${matchUrl(m)}" target="_blank" rel="noopener">Öppna på ManagerZone ↗</a>
+      </div>
     </div>
-    <p class="msub">${esc(fmtDate(m.date))} · ${nf.format(d.spectators)} åskådare · <a href="${matchUrl(m)}" target="_blank" rel="noopener">Öppna på ManagerZone</a></p>
     <div class="mcols">${col(home, away)}${col(away, home)}</div>
   </div>`;
 }
