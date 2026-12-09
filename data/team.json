@@ -1,14 +1,14 @@
 {
   "teamId": 46272,
-  "name": "Exempel FF",
-  "shortName": "EFF",
+  "name": "ʱᵒᶰᶹᶰᶢ ᶳᵏ",
+  "shortName": null,
   "country": "SE",
-  "series": "div2.3",
-  "seriesId": 123,
-  "rank": 4,
-  "rankPoints": 512,
+  "series": "Allsvenskan",
+  "seriesId": 43,
+  "rank": 62,
+  "rankPoints": 2555,
   "manager": "nnybfu",
-  "currency": "SEK",
-  "updated": "2026-12-09T18:03:30.979Z",
-  "source": "fixtures"
+  "currency": null,
+  "updated": "2026-12-09T18:16:18.543Z",
+  "source": "managerzone"
 }
