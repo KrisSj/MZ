@@ -57,7 +57,9 @@ for (let id = from; id <= to; id++) {
   if (m === undefined) { console.log(`  ${id}: kunde inte hämtas`); continue; }
   const t = m?.Team ?? [];
   const home = t.find((x) => x.field === "home"), away = t.find((x) => x.field === "away");
-  if (!home || !away || !teams.has(Number(home.id)) || !teams.has(Number(away.id))) { skip.add(id); continue; }
+  // Ospelade matcher saknar lag i match_info: fråga igen nästa gång i stället för att hoppa över dem.
+  if (!home || !away) continue;
+  if (!teams.has(Number(home.id)) || !teams.has(Number(away.id))) { skip.add(id); continue; }
   const played = isPlayed(m.date);
   store.matches[id] = {
     date: m.date, played,
