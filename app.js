@@ -37,15 +37,15 @@ async function getJSON(name, fallback) {
 }
 
 async function main() {
-  const [config, team, allPlayers, allMatches, league, history] = await Promise.all([
+  const [config, team, allPlayers, allMatches, league] = await Promise.all([
     getJSON("../config.json", {}),
     getJSON("team.json", {}),
     getJSON("players.json", []),
     getJSON("matches.json", { played: [], upcoming: [] }),
     getJSON("league.json", null),
-    getJSON("history.json", []),
   ]);
   state.details = await getJSON("match_details.json", {});
+  state.leagueAll = await getJSON("league_all.json", null);
   state.skills = parseSkills(await getText("spelare.txt"));
   setupTheme(config);
   const minAge = config.min_age ?? 0;
@@ -64,9 +64,9 @@ async function main() {
   const upcoming = pool.filter((m) => !m.result).sort(asc);
   upcoming.forEach((m, i) => (m.round = playedAsc.length + i + 1));
 
-  Object.assign(state, { players, currency: team.currency ?? "", team, minAge, positions: config.positions ?? {}, squadTitle: config.squad_title });
+  Object.assign(state, { players, currency: team.currency ?? "", team, minAge, positions: config.positions ?? {}, squadTitle: config.squad_title, seasonTitle: config.season_title });
   state.season = seasonPlayers(playedAsc, team.teamId ?? config.team_id);
-  const data = { team, players, playedAsc, upcoming, history };
+  const data = { team, players, playedAsc, upcoming };
 
   renderChrome(team);
   renderStart(data);
@@ -106,9 +106,8 @@ function renderChrome(team) {
 function setHead(view) {
   const name = state.team.name ?? "Mitt lag";
   $("#team-name").textContent = view === "start" ? name : TITLES[view];
-  $("#head-meta").textContent = view === "start" ? state.headMeta
-    : view === "truppen" ? state.squadTitle ?? ""
-    : state.team.series ?? "";
+  $("#head-meta").textContent = view === "truppen" ? state.squadTitle ?? ""
+    : state.seasonTitle ?? (view === "start" ? state.headMeta : state.team.series ?? "");
 }
 
 /* ---------- Säsongssiffror ---------- */
@@ -310,14 +309,13 @@ const BALL = '<img src="assets/ball.png" alt="" width="10" height="10">';
 
 function seasonLine(p) {
   const r = state.season?.get(p.id);
-  if (!r) return "";
-  return `<span>Allsvenskan <b>${r.apps}</b> matcher · <b>${r.goals}</b> mål${r.yellow ? ` · ${card("yellow")}${r.yellow}` : ""}${r.red ? ` · ${card("red")}${r.red}` : ""}</span>`;
+  return `<span>Allsvenskan <b>${r?.apps ?? 0}</b> matcher · <b>${r?.goals ?? 0}</b> mål</span>`;
 }
 
 function skillRows(s) {
   if (!s) return '<p class="sk-missing">Attribut saknas för den här spelaren.</p>';
   return s.skills.map((k) => `<div class="skill" title="${esc(`${k.label}: ${k.value}`)}">
-      <span class="sk-name">${esc(CARD_SHORT[k.label] ?? k.label)}</span><span class="balls" role="img" aria-label="${esc(`${k.label} ${k.value}`)}">${BALL.repeat(k.value)}</span></div>`).join("");
+      <span class="sk-name">${esc(CARD_SHORT[k.label] ?? k.label)}</span><span class="balls" role="img" aria-label="${esc(`${k.label} ${k.value}`)}">${BALL.repeat(k.value)}</span><span class="sk-val">${k.value}</span></div>`).join("");
 }
 
 function playerTile(p) {
@@ -327,8 +325,9 @@ function playerTile(p) {
     <header class="pt-head">
       <span class="pt-no">${esc(p.shirtNo ?? "")}</span>
       <div class="pt-name">
-        <b>${esc(p.name)}</b>${p.injuryWeeks > 0 ? `<span class="ptag">Skadad ${esc(p.injuryWeeks)} v</span>` : ""}
-        <small>${flagIcon(p.country)}${esc(p.age ?? "–")} år · ${esc(p.value != null ? compact(p.value) + cur : "–")}</small>
+        <b title="${esc(p.name)}">${esc(p.name)}</b>
+        <small>${flagIcon(p.country)}${esc(p.age ?? "–")} år · ${esc(p.value != null ? compact(p.value) + cur : "–")}${
+          p.injuryWeeks > 0 ? `<span class="ptag">Skadad ${esc(p.injuryWeeks)} v</span>` : ""}</small>
       </div>
       ${s ? `<span class="pt-total" title="Färdighetsbollar (utan Rutin och Form)">${s.total}</span>` : ""}
     </header>
@@ -368,7 +367,78 @@ function setupNav(onStats) {
 }
 
 /* ---------- Statistik ---------- */
-function renderStats({ players, playedAsc, history }) {
+// Tabellplacering per omgång för alla lag i serien (data/league_all.json, se scripts/league_table.mjs).
+// Omgång n = lagets n:te spelade match. Placering: poäng, målskillnad, gjorda mål, namn.
+function leaguePositions(all) {
+  const played = Object.values(all?.matches ?? {}).filter((m) => m.played)
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const teams = new Map();
+  const team = (t) => teams.get(t.id) ?? teams.set(t.id, { id: t.id, name: t.name, games: [] }).get(t.id);
+  for (const m of played) {
+    team(m.home).games.push({ gf: m.hg, ga: m.ag });
+    team(m.away).games.push({ gf: m.ag, ga: m.hg });
+  }
+  const list = [...teams.values()];
+  const rounds = list.length ? Math.min(...list.map((t) => t.games.length)) : 0;
+  list.forEach((t) => (t.pos = []));
+  for (let r = 1; r <= rounds; r++) {
+    const table = list.map((t) => {
+      const g = t.games.slice(0, r);
+      const gf = g.reduce((a, x) => a + x.gf, 0), ga = g.reduce((a, x) => a + x.ga, 0);
+      const pts = g.reduce((a, x) => a + (x.gf > x.ga ? 3 : x.gf === x.ga ? 1 : 0), 0);
+      return { t, pts, gd: gf - ga, gf };
+    }).sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || a.t.name.localeCompare(b.t.name, "sv"));
+    table.forEach((row, i) => row.t.pos.push({ pos: i + 1, pts: row.pts }));
+  }
+  // Sortera lagen efter senaste placering (som legenden i MZ).
+  return { rounds, teams: list.sort((a, b) => (a.pos.at(-1)?.pos ?? 99) - (b.pos.at(-1)?.pos ?? 99)) };
+}
+
+const TEAM_COLORS = ["#e2c33a", "#8b7cf6", "#f3a15b", "#ef5a6f", "#17866d", "#2f3440", "#7aaee0", "#8fe0d2",
+  "#4d7fd1", "#3b3b3b", "#e8334a", "#8ad86a", "#b07a3c", "#c06fd6"];
+
+function drawPositions(ownColor) {
+  const { rounds, teams } = leaguePositions(state.leagueAll);
+  const box = $("#chart-positions").parentElement;
+  if (rounds < 1) {
+    box.outerHTML = '<p class="empty">Tabellplaceringen hämtas vid nästa datauppdatering.</p>';
+    return;
+  }
+  const ownId = Number(state.team.teamId);
+  const n = teams.length;
+  new Chart($("#chart-positions"), {
+    type: "line",
+    data: {
+      labels: Array.from({ length: rounds }, (_, i) => i + 1),
+      datasets: teams.map((t, i) => {
+        const own = t.id === ownId;
+        const color = own ? ownColor : TEAM_COLORS[i % TEAM_COLORS.length];
+        return {
+          label: t.name, data: t.pos.map((p) => p.pos), pts: t.pos.map((p) => p.pts),
+          borderColor: color, backgroundColor: color, borderWidth: own ? 4 : 2,
+          pointRadius: own ? 3.5 : 2.5, pointHoverRadius: 6, tension: 0, order: own ? 0 : 1,
+        };
+      }),
+    },
+    options: {
+      maintainAspectRatio: false,
+      interaction: { mode: "nearest", intersect: true },
+      scales: {
+        x: { title: { display: true, text: "Omgång" }, grid: { display: false } },
+        y: { reverse: true, min: 1, max: n, ticks: { stepSize: 1, precision: 0 } },
+      },
+      plugins: {
+        legend: { position: window.innerWidth < 760 ? "bottom" : "right", labels: { boxWidth: 12, usePointStyle: true } },
+        tooltip: { callbacks: {
+          title: (i) => `Omgång ${i[0].label}`,
+          label: (x) => `${x.parsed.y}. ${x.dataset.label} (${x.dataset.pts[x.dataIndex]} p)`,
+        } },
+      },
+    },
+  });
+}
+
+function renderStats({ players, playedAsc }) {
   const s = seasonStats(playedAsc);
   const facts = [
     [s.best ? `${s.best.goalsFor}–${s.best.goalsAgainst}` : "–", s.best ? `Största vinst, mot ${s.best.opponent}` : "Största vinst"],
@@ -397,19 +467,7 @@ function renderStats({ players, playedAsc, history }) {
   Chart.defaults.font.family = "system-ui, sans-serif";
   const green = c("--win"), orange = c("--orange");
 
-  new Chart($("#chart-value"), {
-    type: "line",
-    data: {
-      labels: history.map((h) => h.date),
-      datasets: [{ data: history.map((h) => h.totalValue), borderColor: green, backgroundColor: green,
-        tension: .25, pointRadius: history.length > 30 ? 0 : 3 }],
-    },
-    options: {
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (x) => money(x.parsed.y) } } },
-      scales: { y: { ticks: { callback: (v) => compact(v) } } },
-    },
-  });
+  drawPositions(green);
 
   const last = playedAsc;
   new Chart($("#chart-form"), {

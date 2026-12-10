@@ -24,6 +24,7 @@ jobs:
       - run: npm ci || npm install
       - run: node scripts/fetch.mjs
       - run: node scripts/match_details.mjs
+      - run: node scripts/league_table.mjs
       - name: Spara ny data
         run: |
           git config user.name "github-actions[bot]"
