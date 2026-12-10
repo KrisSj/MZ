@@ -375,11 +375,15 @@ function leagueTable(all) {
 function leagueBoard(table) {
   const own = Number(state.team.teamId);
   const sign = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
-  const rows = table.map((r, i) => `<li class="${r.id === own ? "own" : ""}"><span class="no">${i + 1}</span>
+  // Zoner (index från 0): 1 guld, 2–3 cupplats, 8–9 kval, 10–12 nedflyttning.
+  // "line-*" ritar gränslinjen under raden.
+  const zone = (i) => (i === 0 ? "z-gold line-gold" : i === 1 ? "z-cup" : i === 2 ? "z-cup line-cup"
+    : i === 6 ? "line-kval" : i === 7 ? "z-kval" : i === 8 ? "z-kval line-down" : i >= 9 ? "z-down" : "");
+  const rows = table.map((r, i) => `<li class="${r.id === own ? "own " : ""}${zone(i)}"><span class="no">${i + 1}</span>
     <span class="nm" title="${esc(r.name)}">${esc(r.name)}</span><span>${r.played}</span><span>${sign(r.gd)}</span><b>${r.pts}</b></li>`).join("");
   return `<div class="board league"><h3>Serietabell</h3><ol>${table.length
     ? `<li class="lhead"><span></span><span></span><span>S</span><span>+/−</span><span>P</span></li>${rows}`
-    : '<li class="muted">Tabellen hämtas vid nästa datauppdatering.</li>'}</ol></div>`;
+    : '<li class="muted">Tabellen hämtas vid nästa datauppdatering.</li>'}</ol>${table.length ? `<div class="zlegend"><span class="z-gold">Guld</span><span class="z-cup">Cupplats</span><span class="z-kval">Kval</span><span class="z-down">Nedflyttning</span></div>` : ""}</div>`;
 }
 
 function renderStats({ players, playedAsc }) {
