@@ -351,7 +351,12 @@ h2 .count { margin-left: 6px; }
 .ptiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
 .ptile {
   border: 1px solid var(--line); border-radius: 12px; background: var(--bg); overflow: hidden;
-  display: flex; flex-direction: column;
+  position: relative; display: flex; flex-direction: column;
+}
+.pt-retire {
+  position: absolute; top: -1px; left: 16px; width: 18px; height: 17px; line-height: 17px;
+  background: #9b3d36; color: #fff; font-size: .68rem; font-weight: 800; text-align: center;
+  border-radius: 0 0 5px 5px; cursor: default;
 }
 .pt-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px 8px; }
 .pt-no { font-size: 1.5rem; font-weight: 800; color: var(--shirt); min-width: 30px; text-align: center; font-variant-numeric: tabular-nums; }

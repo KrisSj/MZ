@@ -10,6 +10,7 @@
   "season_title": "Allsvenskan säsong 100",
   "squad_title": "Honungs trupp säsong 100",
   "sm_gold": 0,
+  "retiring": [1, 2, 8, 10, 12, 14, 20, 22],
   "positions": {
     "gk": [1],
     "def": [3, 4, 6, 11, 14, 15, 20],

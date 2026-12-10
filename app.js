@@ -64,7 +64,7 @@ async function main() {
   const upcoming = pool.filter((m) => !m.result).sort(asc);
   upcoming.forEach((m, i) => (m.round = playedAsc.length + i + 1));
 
-  Object.assign(state, { players, currency: team.currency ?? "", team, minAge, positions: config.positions ?? {}, squadTitle: config.squad_title, smGold: config.sm_gold ?? 0, seasonTitle: config.season_title });
+  Object.assign(state, { players, currency: team.currency ?? "", team, minAge, positions: config.positions ?? {}, squadTitle: config.squad_title, smGold: config.sm_gold ?? 0, retiring: config.retiring ?? [], seasonTitle: config.season_title });
   state.season = seasonPlayers(playedAsc, team.teamId ?? config.team_id);
   const data = { team, players, playedAsc, upcoming };
 
@@ -319,7 +319,10 @@ function skillRows(s) {
 function playerTile(p) {
   const s = state.skills.get(p.id);
   const cur = state.currency ? " " + state.currency : "";
-  return `<article class="ptile">
+  // Pensioneras efter säsongen (config.json "retiring", tröjnummer): liten röd flik ovanför numret.
+  const retiring = state.retiring.includes(p.shirtNo)
+    ? '<span class="pt-retire" title="Pensioneras efter säsongen" aria-label="Pensioneras efter säsongen">P</span>' : "";
+  return `<article class="ptile">${retiring}
     <header class="pt-head">
       <span class="pt-no">${esc(p.shirtNo ?? "")}</span>
       <div class="pt-name">
