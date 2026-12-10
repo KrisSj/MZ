@@ -292,6 +292,7 @@ h2 .count { margin-left: 6px; }
 .lineup .no { display: inline-grid; place-items: center; min-width: 24px; padding: 0 3px; box-sizing: border-box; height: 20px; border-radius: 5px; background: #5e574c; color: #fff; font-weight: 700; font-size: .74rem; font-variant-numeric: tabular-nums; }
 .mcol.ours .lineup .no { background: var(--green); }
 .lineup .gx { font-size: .78rem; margin-left: 2px; }
+.board .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .board .no { color: var(--shirt); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .lineup .ic { display: flex; gap: 2px; align-items: center; }
 .ico-goal { width: 13px; height: 13px; flex: none; }
@@ -306,13 +307,13 @@ h2 .count { margin-left: 6px; }
 .board { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
 .board h3 { margin: 0 0 8px; font-size: .95rem; }
 .board ol { list-style: none; margin: 0; padding: 0; }
-.board li { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.board li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; padding: 4px 0; line-height: 1.4; border-bottom: 1px solid var(--line); font-size: .9rem; }
 .board li:last-child { border-bottom: 0; }
 .board b { font-variant-numeric: tabular-nums; }
-.board.league li { grid-template-columns: 22px minmax(0, 1fr) 24px 40px 28px; gap: 6px; font-size: .86rem; padding: 3px 4px; }
+.board.league li { grid-template-columns: 22px minmax(0, 1fr) 24px 40px 28px; gap: 6px; padding: 4px; }
 .board.league li > span:nth-child(n+3), .board.league li > b { text-align: right; font-variant-numeric: tabular-nums; }
-.board.league .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.board.league .lhead { color: var(--muted); font-size: .72rem; font-weight: 600; padding-top: 0; }
+.board li.lhead { color: var(--muted); font-size: .72rem; font-weight: 600; padding-top: 0; line-height: 1.2; }
+.board .lhead > span:last-child { text-align: right; }
 .board.league .own { background: var(--green-tint); border-radius: 6px; font-weight: 700; }
 
 @media (max-width: 760px) {

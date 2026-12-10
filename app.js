@@ -404,14 +404,16 @@ function renderStats({ players, playedAsc }) {
 
   const rows = [...(state.season?.values() ?? [])];
   const top = (key, n = 8) => rows.filter((r) => r[key] > 0).sort((a, b) => b[key] - a[key] || b.apps - a.apps || a.shirt - b.shirt).slice(0, n);
-  const board = (title, list, val) => `<div class="board"><h3>${esc(title)}</h3><ol>${
+  // Rubrikraden gör att första spelarraden hamnar i höjd med serietabellens första lag.
+  const board = (title, head, list, val) => `<div class="board"><h3>${esc(title)}</h3><ol>${
+    list.length ? `<li class="lhead"><span></span><span></span><span>${head}</span></li>` : ""}${
     list.map((r) => `<li><span class="no">${esc(r.shirt)}</span><span class="nm">${esc(r.name)}</span><b>${val(r)}</b></li>`).join("")
     || '<li class="muted">Ingen data än.</li>'}</ol></div>`;
   const cardsList = rows.filter((r) => r.yellow || r.red).sort((a, b) => (b.red * 3 + b.yellow) - (a.red * 3 + a.yellow)).slice(0, 8);
   $("#boards").innerHTML =
-    board("Skytteliga", top("goals"), (r) => r.goals) +
+    board("Skytteliga", "Mål", top("goals"), (r) => r.goals) +
     leagueBoard(leagueTable(state.leagueAll)) +
-    board("Kort", cardsList, (r) => `${r.yellow ? card("yellow") + r.yellow : ""}${r.red ? " " + card("red") + r.red : ""}`);
+    board("Kort", "Kort", cardsList, (r) => `${r.yellow ? card("yellow") + r.yellow : ""}${r.red ? " " + card("red") + r.red : ""}`);
 
   const css = getComputedStyle(document.documentElement);
   const c = (v) => css.getPropertyValue(v).trim();
