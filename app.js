@@ -74,6 +74,7 @@ async function main() {
   setupMatchToggles(() => { renderStart(data); renderResults(data); });
   renderPlayers();
   setupNav(() => renderStats(data));
+  setupBee();
 }
 
 /* ---------- Tema ---------- */
@@ -351,6 +352,17 @@ function renderPlayers() {
 
 
 /* ---------- Navigering (#start, #resultat, #truppen, #statistik) ---------- */
+// Klick på biet i sidomenyn: det vänder sig mot besökaren en stund.
+function setupBee() {
+  const bee = document.querySelector(".side-deco .bee");
+  if (!bee) return;
+  bee.addEventListener("click", () => {
+    if (bee.classList.contains("look")) return;
+    bee.classList.add("look");
+    setTimeout(() => bee.classList.remove("look"), 2000);
+  });
+}
+
 function setupNav(onStats) {
   let drawn = false;
   const show = () => {
