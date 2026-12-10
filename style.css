@@ -279,19 +279,16 @@ h2 .count { margin-left: 6px; }
 .mlabel { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; color: var(--accent); margin: 2px 0 6px; }
 .mlabel span { color: var(--muted); font-weight: 600; }
 .mcol ul { list-style: none; margin: 0; padding: 0; }
-.mcol .goals { margin-bottom: 12px; }
-.mcol .goals li { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
-.gballs { display: inline-flex; gap: 1px; min-width: 14px; }
-.gname { font-weight: 700; font-size: .92rem; }
-.gname em { font-weight: 500; font-style: italic; color: var(--muted); font-size: .8rem; }
-.gcount { margin-left: auto; background: var(--orange); color: #1b1408; font-weight: 800; font-size: .75rem; border-radius: 999px; padding: 1px 8px; }
-.nogoals { color: var(--muted); font-style: italic; font-size: .86rem; }
 .lineup li { display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; align-items: center; font-size: .86rem; padding: 3px 6px; border-radius: 6px; }
 .lineup li:nth-child(odd) { background: var(--hover); }
 .lineup li.scored .nm { font-weight: 700; }
+.lineup li.scored, .lineup li.scored:nth-child(odd) { background: color-mix(in srgb, var(--green) 14%, transparent); }
+.lineup li.scored .no, .mcol.ours .lineup li.scored .no { background: var(--orange); color: #1b1408; }
+.lineup .gpill { display: inline-flex; align-items: center; gap: 4px; background: var(--green); color: #fff; border-radius: 999px; padding: 1px 8px 1px 3px; font-weight: 800; font-size: .78rem; font-variant-numeric: tabular-nums; }
+.lineup .gpill .ico-goal circle { stroke: none; }
+.lineup .og { font-style: normal; font-weight: 500; font-size: .72rem; color: var(--muted); margin-left: 6px; }
 .lineup .no { display: inline-grid; place-items: center; min-width: 24px; padding: 0 3px; box-sizing: border-box; height: 20px; border-radius: 5px; background: #5e574c; color: #fff; font-weight: 700; font-size: .74rem; font-variant-numeric: tabular-nums; }
 .mcol.ours .lineup .no { background: var(--green); }
-.lineup .gx { font-size: .78rem; margin-left: 2px; }
 .board .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .board .no { color: var(--shirt); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .lineup .ic { display: flex; gap: 2px; align-items: center; }

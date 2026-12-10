@@ -156,25 +156,16 @@ function renderMatchDetail(m) {
   const teams = [...d.teams].sort((a, b) => (a.field === "home" ? -1 : 1) - (b.field === "home" ? -1 : 1));
   const [home, away] = teams;
   const RESULT = { V: "Vinst", O: "Oavgjort", F: "Förlust" };
-  // Mål: egna mål räknas för motståndaren.
-  const scorers = (t, other) => [
-    ...t.players.filter((p) => p.goals).map((p) => ({ name: p.name, shirt: p.shirt, n: p.goals, own: false })),
-    ...other.players.filter((p) => p.own).map((p) => ({ name: p.name, shirt: p.shirt, n: p.own, own: true })),
-  ].sort((a, b) => b.n - a.n);
-  const goalList = (t, other) => scorers(t, other).map((g) => `
-    <li><span class="gballs">${GOAL_ICON.repeat(Math.min(g.n, 5))}</span>
-      <span class="gname">${esc(g.name)}${g.own ? ' <em>självmål</em>' : ""}</span>
-      ${g.n > 1 ? `<span class="gcount">${g.n}</span>` : ""}</li>`).join("")
-    || '<li class="nogoals">Inga mål</li>';
+  // Målskyttar markeras i spelarlistan: grön rad, orange tröjnummer och en bricka med antal mål.
   const lineup = (t) => [...t.players].sort((a, b) => a.shirt - b.shirt).map((p) => `
-    <li class="${p.goals ? "scored" : ""}"><span class="no">${esc(p.shirt)}</span><span class="nm">${esc(p.name)}</span><span class="ic">${
-      p.goals > 3 ? `${GOAL_ICON}<b class="gx">×${p.goals}</b>` : GOAL_ICON.repeat(p.goals)}${p.yellow ? card("yellow").repeat(p.yellow) : ""}${p.red ? card("red") : ""}</span></li>`).join("");
-  const col = (t, other) => `
+    <li class="${p.goals ? "scored" : ""}"><span class="no">${esc(p.shirt)}</span><span class="nm">${esc(p.name)}${
+      p.own ? '<em class="og">självmål</em>' : ""}</span><span class="ic">${
+      p.goals ? `<span class="gpill" aria-label="${p.goals} mål">${GOAL_ICON}${p.goals}</span>` : ""}${
+      p.yellow ? card("yellow").repeat(p.yellow) : ""}${p.red ? card("red") : ""}</span></li>`).join("");
+  const col = (t) => `
     <div class="mcol${t.id === ourId ? " ours" : ""}">
       <div class="mcol-head"><span class="mcol-name">${esc(t.name)}</span><span class="mcol-field">${t.field === "home" ? "Hemma" : "Borta"}</span></div>
       <div class="mcol-body">
-        <div class="mlabel">Målskyttar</div>
-        <ul class="goals">${goalList(t, other)}</ul>
         <div class="mlabel">Spelare <span>${t.players.length}</span></div>
         <ul class="lineup">${lineup(t)}</ul>
       </div>
@@ -194,7 +185,7 @@ function renderMatchDetail(m) {
         <a href="${matchUrl(m)}" target="_blank" rel="noopener">Öppna på ManagerZone ↗</a>
       </div>
     </div>
-    <div class="mcols">${col(home, away)}${col(away, home)}</div>
+    <div class="mcols">${col(home)}${col(away)}</div>
   </div>`;
 }
 
