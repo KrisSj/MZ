@@ -1,6 +1,6 @@
 // Läser JSON-filerna i data/ (skapade av scripts/fetch.mjs) och ritar upp sidan.
 const MZ = "https://www.managerzone.com";
-const VIEWS = ["start", "resultat", "truppen", "statistik"];
+const VIEWS = ["start", "truppen", "resultat", "statistik"];
 const TITLES = { resultat: "Resultat", truppen: "Truppen", statistik: "Statistik" };
 const state = { players: [], skills: new Map(), positions: {}, currency: "", team: {}, charts: null };
 
