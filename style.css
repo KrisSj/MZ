@@ -139,10 +139,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   height: clamp(0px, calc(100vh - 520px), 340px);
 }
 .side-deco * { stroke: none; }
-.side-deco .sky-o { fill: var(--orange); opacity: .16; animation: sky-o 40s ease-in-out infinite; }
-.side-deco .sky-g { fill: var(--green); opacity: 0; animation: sky-g 40s ease-in-out infinite; }
+.side-deco .sky-o { fill: var(--orange); opacity: .16; animation: sky-o 133s ease-in-out infinite; }
+.side-deco .sky-g { fill: var(--green); opacity: 0; animation: sky-g 133s ease-in-out infinite; }
 .side-deco .sky { -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000); }
-.side-deco .sun { fill: var(--orange); animation: sunset 40s ease-in-out infinite; }
+.side-deco .sun { fill: var(--orange); animation: sunset 133s ease-in-out infinite; }
 .side-deco .mtn-back { fill: color-mix(in srgb, var(--green) 35%, var(--side)); }
 .side-deco .mtn-mid { fill: color-mix(in srgb, var(--green) 65%, var(--side)); }
 .side-deco .mtn-front { fill: var(--green); }
