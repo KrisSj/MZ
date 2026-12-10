@@ -218,6 +218,8 @@ function seasonPlayers(played, ourId) {
 }
 
 const empty = (t) => `<li class="empty">${esc(t)}</li>`;
+// Nyckeltalsrutor (samma utseende på Start, Truppen, Resultat och Statistik).
+const factTiles = (list) => list.map(([v, l]) => `<div class="fact"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
 
 /* ---------- Start ---------- */
 function renderStart({ players, playedAsc, upcoming }) {
@@ -228,7 +230,7 @@ function renderStart({ players, playedAsc, upcoming }) {
     [`${s.gf}–${s.ga}`, "Målskillnad"],
     [s.points, "Poäng"],
   ];
-  $("#summary").innerHTML = stats.map(([v, l]) => `<div class="fact"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  $("#summary").innerHTML = factTiles(stats);
 
   const last = playedAsc.at(-1);
   $("#last-match").innerHTML = last ? matchItem(last, false, "s") : empty("Inga spelade seriematcher än.");
@@ -248,9 +250,14 @@ function renderStart({ players, playedAsc, upcoming }) {
 
 /* ---------- Resultat ---------- */
 function renderResults({ playedAsc, upcoming }) {
-  const s = seasonStats(playedAsc);
-  const n = (x, one, many) => `${x} ${x === 1 ? one : many}`;
-  $("#results-count").textContent = `${n(s.n, "match", "matcher")} · ${n(s.V, "vinst", "vinster")}, ${n(s.O, "oavgjord", "oavgjorda")}, ${n(s.F, "förlust", "förluster")} · ${n(s.points, "poäng", "poäng")}`;
+  const rec = (list) => { const c = { V: 0, O: 0, F: 0 }; list.forEach((m) => c[m.result]++); return `${c.V}-${c.O}-${c.F}`; };
+  const crowd = playedAsc.filter((m) => m.home).map((m) => state.details?.[m.id]?.spectators).filter((x) => x > 0);
+  $("#results-facts").innerHTML = factTiles([
+    [rec(playedAsc.filter((m) => m.home)), "Hemma, vinst-oavgjort-förlust"],
+    [rec(playedAsc.filter((m) => !m.home)), "Borta, vinst-oavgjort-förlust"],
+    [crowd.length ? Math.round(crowd.reduce((a, b) => a + b, 0) / crowd.length).toLocaleString("sv-SE") : "–", "Publik per hemmamatch"],
+    [upcoming.length, "Matcher kvar att spela"],
+  ]);
   $("#results-played").innerHTML = [...playedAsc].reverse().map((m) => matchItem(m)).join("") || empty("Inga spelade seriematcher sparade än.");
   $("#upcoming-wrap").hidden = !upcoming.length;
   $("#results-upcoming").innerHTML = upcoming.map((m) => matchItem(m, true)).join("");
@@ -333,6 +340,16 @@ function renderPlayers() {
   const groups = [...ROLES, ["other", "Övriga"]]
     .map(([key, title]) => [title, shown.filter((p) => roleOf(p) === key)])
     .filter(([, list]) => list.length);
+  const sum = (k) => state.players.reduce((a, p) => a + (p[k] ?? 0), 0);
+  const ages = state.players.map((p) => p.age).filter((a) => a != null);
+  const cur = state.currency ? " " + state.currency : "";
+  $("#squad-facts").innerHTML = factTiles([
+    [state.players.length, "Spelare"],
+    [ages.length ? (ages.reduce((a, b) => a + b, 0) / ages.length).toFixed(1).replace(".", ",") : "–", "Snittålder"],
+    [compact(sum("value")) + cur, "Truppens värde"],
+    [compact(sum("salary")) + cur, "Total lön"],
+    [new Set(state.players.map((p) => p.country).filter(Boolean)).size, "Nationaliteter"],
+  ]);
   $("#squad").innerHTML = groups.map(([title, list]) => `
     <section class="role">
       <h2>${esc(title)} <span class="count">${list.length}</span></h2>
@@ -395,7 +412,7 @@ function renderStats({ players, playedAsc }) {
     [s.n ? (s.gf / s.n).toFixed(1).replace(".", ",") : "–", "Gjorda mål per match"],
     [s.n ? (s.ga / s.n).toFixed(1).replace(".", ",") : "–", "Insläppta mål per match"],
   ];
-  $("#facts").innerHTML = facts.map(([v, l]) => `<div class="fact"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  $("#facts").innerHTML = factTiles(facts);
 
   const rows = [...(state.season?.values() ?? [])];
   const top = (key, n = 8) => rows.filter((r) => r[key] > 0).sort((a, b) => b[key] - a[key] || b.apps - a.apps || a.shirt - b.shirt).slice(0, n);
