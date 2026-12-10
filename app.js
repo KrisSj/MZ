@@ -228,7 +228,7 @@ function renderStart({ players, playedAsc, upcoming }) {
     [`${s.gf}–${s.ga}`, "Målskillnad"],
     [s.points, "Poäng"],
   ];
-  $("#summary").innerHTML = stats.map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  $("#summary").innerHTML = stats.map(([v, l]) => `<div class="fact"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
 
   const last = playedAsc.at(-1);
   $("#last-match").innerHTML = last ? matchItem(last, false, "s") : empty("Inga spelade seriematcher än.");

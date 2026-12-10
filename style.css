@@ -204,14 +204,7 @@ h2 .count { margin-left: 6px; }
 }
 
 /* ---------- Start ---------- */
-.summary {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
-}
-.stat { padding: 16px 18px; border-right: 1px solid var(--line); }
-.stat:last-child { border-right: 0; }
-.stat b { display: block; font-size: 1.6rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.stat span { color: var(--muted); font-size: .82rem; }
+/* Nyckeltalen på Start använder samma rutor som Statistik (.facts / .fact). */
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
 
 .form-row { display: flex; gap: 8px; }
@@ -426,6 +419,5 @@ figcaption { font-weight: 600; margin: 32px 0 10px; }
   .dot { display: none; }
   h1 { font-size: 1.5rem; }
   .grid2, .charts { grid-template-columns: 1fr; }
-  .stat { border-bottom: 1px solid var(--line); }
   th, td { padding: 10px 8px; }
 }
