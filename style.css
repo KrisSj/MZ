@@ -393,8 +393,10 @@ h2 .count { margin-left: 6px; }
   display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 8px;
 }
-.fact { padding: 14px 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; box-shadow: inset 0 -3px 0 var(--win); }
+.fact { background: #f8f1e36b; padding: 14px 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; box-shadow: inset 0 -3px 0 var(--win); }
 .fact b { display: block; font-size: 1.5rem; color: var(--win); }
+/* Den ljusa bakgrunden gråar ner mörka teman, så där är rutorna genomskinliga. */
+[data-theme="natt"] .fact, [data-theme="morkgron"] .fact, [data-theme="svart"] .fact { background: none; }
 .fact span { color: var(--muted); font-size: .82rem; }
 .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
 .charts figure { margin: 0; }
