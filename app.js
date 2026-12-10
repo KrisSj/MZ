@@ -2,7 +2,7 @@
 const MZ = "https://www.managerzone.com";
 const VIEWS = ["start", "resultat", "truppen", "statistik"];
 const TITLES = { resultat: "Resultat", truppen: "Truppen", statistik: "Statistik" };
-const state = { players: [], sortKey: "shirtNo", sortDir: 1, mode: "kontrakt", skills: new Map(), query: "", currency: "", team: {}, charts: null };
+const state = { players: [], sortKey: "shirtNo", sortDir: 1, skills: new Map(), query: "", currency: "", team: {}, charts: null };
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -15,7 +15,10 @@ const fmtDate = (d) => {
   return isNaN(dt) ? d ?? "" : dt.toLocaleDateString("sv-SE", { weekday: "short", day: "numeric", month: "short" }) +
     " · " + dt.toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" });
 };
-const flag = (cc) => (cc && cc.length === 2 ? String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 0x1f1a5 + c.charCodeAt(0))) + " " : "") + (cc ?? "").toUpperCase();
+// Flaggbild (assets/flags, från flag-icons, MIT). Emojiflaggor visas som bokstäver i bl.a. Windows.
+const flagIcon = (cc) => (cc && /^[a-z]{2}$/i.test(cc)
+  ? `<img class="flag" src="assets/flags/${cc.toLowerCase()}.svg" alt="${esc(cc.toUpperCase())}" title="${esc(cc.toUpperCase())}" width="20" height="15" onerror="this.remove()">`
+  : "");
 const RESULT_TEXT = { V: "Vinst", O: "Oavgjort", F: "Förlust" };
 const matchUrl = (m) => `${MZ}/?p=match&sub=result&mid=${encodeURIComponent(m.id)}`;
 
@@ -297,24 +300,14 @@ function parseSkills(text) {
 }
 
 /* ---------- Truppen ---------- */
-const SHORT = ["Sna", "Kon", "Spu", "Pas", "Sko", "Nic", "Mål", "Tek", "Tac", "Inl", "Fas", "Rut", "Frm"];
-const COLUMNS = {
-  kontrakt: [
-    { key: "shirtNo", label: "#", num: true },
-    { key: "name", label: "Namn" },
-    { key: "age", label: "Ålder", num: true },
-    { key: "country", label: "Land" },
-    { key: "value", label: "Värde", num: true },
-    { key: "salary", label: "Lön", num: true },
-  ],
-  fardigheter: [
-    { key: "shirtNo", label: "#", num: true },
-    { key: "name", label: "Namn" },
-    { key: "age", label: "Ålder", num: true },
-    ...SKILLS.map((label, i) => ({ key: `sk${i}`, label: SHORT[i], title: label, skill: i })),
-    { key: "total", label: "Σ", title: "Summa färdigheter (utan Rutin och Form)", num: true },
-  ],
-};
+const COLUMNS = [
+  { key: "shirtNo", label: "#", num: true },
+  { key: "name", label: "Namn" },
+  { key: "age", label: "Ålder", num: true },
+  { key: "country", label: "Land" },
+  { key: "value", label: "Värde", num: true },
+  { key: "salary", label: "Lön", num: true },
+];
 const TEXT_KEYS = ["name", "country", "shirtNo"];
 
 const CARD_SHORT = { Speluppfattning: "Speluppf.", "Fasta situationer": "Fasta sit." };
@@ -346,7 +339,7 @@ function renderCard(p) {
     : '<p class="sk-missing">Attribut saknas för den här spelaren.</p>';
   return `<div class="pcard">
     <div class="pcard-head">
-      <div class="pcard-title">${esc(p.shirtNo ?? "")}. ${esc(p.name)}${age != null ? ` (${esc(age)})` : ""} ${esc(flag(p.country).split(" ")[0])}</div>
+      <div class="pcard-title">${esc(p.shirtNo ?? "")}. ${esc(p.name)}${age != null ? ` (${esc(age)})` : ""} ${flagIcon(p.country)}</div>
       <dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       <div class="jersey"><img src="assets/troja.png" alt=""><span>${esc(p.shirtNo ?? "")}</span></div>
     </div>
@@ -355,39 +348,24 @@ function renderCard(p) {
   </div>`;
 }
 
-function sortValue(p, key) {
-  const s = state.skills.get(p.id);
-  if (key === "total") return s?.total;
-  if (key.startsWith("sk")) return s?.skills[Number(key.slice(2))].value;
-  return p[key];
-}
-
 function cell(p, col) {
-  if (col.skill == null) {
-    const v = { name: null, country: flag(p.country), value: money(p.value), salary: money(p.salary) }[col.key] ?? p[col.key] ?? "–";
-    if (col.key === "name") return `<td><button class="pname" data-pid="${esc(p.id)}" aria-expanded="${state.open === p.id}">${esc(p.name)}</button>${
-      p.injuryWeeks > 0 ? `<span class="ptag">Skadad ${esc(p.injuryWeeks)} v</span>` : ""}</td>`;
-    if (col.key === "total") { const t = state.skills.get(p.id)?.total; return `<td class="num total">${t ?? "–"}</td>`; }
-    return `<td class="${col.num ? "num" : ""}${col.key === "shirtNo" ? " shirt" : ""}">${esc(v)}</td>`;
-  }
-  const k = state.skills.get(p.id)?.skills[col.skill];
-  if (!k) return `<td class="sk none">–</td>`;
-  const cls = ["sk", NEVER_MAX.has(k.label) ? "extra" : "", k.max ? "maxed" : ""].filter(Boolean).join(" ");
-  const tip = `${k.label}: ${k.value}${k.max === true ? " (maxad)" : k.max === false ? " (kan tränas)" : ""}`;
-  return `<td class="${cls}" style="--v:${k.value}" title="${esc(tip)}">${k.value}</td>`;
+  if (col.key === "name") return `<td><button class="pname" data-pid="${esc(p.id)}" aria-expanded="${state.open === p.id}">${esc(p.name)}</button>${
+    p.injuryWeeks > 0 ? `<span class="ptag">Skadad ${esc(p.injuryWeeks)} v</span>` : ""}</td>`;
+  if (col.key === "country") return `<td class="country">${flagIcon(p.country)}${esc((p.country ?? "").toUpperCase())}</td>`;
+  const v = { value: money(p.value), salary: money(p.salary) }[col.key] ?? p[col.key] ?? "–";
+  return `<td class="${col.num ? "num" : ""}${col.key === "shirtNo" ? " shirt" : ""}">${esc(v)}</td>`;
 }
 
 function renderPlayers() {
-  const cols = COLUMNS[state.mode];
-  $("#players").className = state.mode;
+  const cols = COLUMNS;
   $("#players thead").innerHTML = `<tr>${cols.map((c) =>
-    `<th data-key="${c.key}" class="${c.num ? "num" : ""}${c.skill != null ? " sk" : ""}"${c.title ? ` title="${esc(c.title)}"` : ""} aria-sort="${
+    `<th data-key="${c.key}" class="${c.num ? "num" : ""}" aria-sort="${
       c.key === state.sortKey ? (state.sortDir > 0 ? "ascending" : "descending") : "none"}">${esc(c.label)}</th>`).join("")}</tr>`;
   const q = state.query.toLowerCase();
   const rows = state.players
     .filter((p) => !q || p.name.toLowerCase().includes(q) || (p.country ?? "").toLowerCase().includes(q))
     .sort((a, b) => {
-      const x = sortValue(a, state.sortKey), y = sortValue(b, state.sortKey);
+      const x = a[state.sortKey], y = b[state.sortKey];
       if (x == null) return 1;
       if (y == null) return -1;
       return (typeof x === "string" ? x.localeCompare(y, "sv") : x - y) * state.sortDir || a.shirtNo - b.shirtNo;
@@ -398,10 +376,6 @@ function renderPlayers() {
       open ? `<tr class="card-row"><td colspan="${cols.length}">${renderCard(p)}</td></tr>` : ""}`;
   }).join("");
   $("#player-count").textContent = rows.length === state.players.length ? `${rows.length} spelare` : `${rows.length} av ${state.players.length} spelare`;
-  const anyMax = [...state.skills.values()].some((s) => s.skills.some((k) => k.max != null));
-  $("#skill-legend").hidden = state.mode !== "fardigheter";
-  $("#skill-legend .maxed-key").hidden = !anyMax;
-  document.querySelectorAll("#squad-mode button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === state.mode));
 }
 
 function setupTable() {
@@ -410,13 +384,6 @@ function setupTable() {
     if (!k) return;
     state.sortDir = state.sortKey === k ? -state.sortDir : (TEXT_KEYS.includes(k) ? 1 : -1);
     state.sortKey = k;
-    renderPlayers();
-  });
-  $("#squad-mode").addEventListener("click", (e) => {
-    const mode = e.target.closest("button")?.dataset.mode;
-    if (!mode || mode === state.mode) return;
-    state.mode = mode;
-    if (!COLUMNS[mode].some((c) => c.key === state.sortKey)) { state.sortKey = "shirtNo"; state.sortDir = 1; }
     renderPlayers();
   });
   $("#search").addEventListener("input", (e) => { state.query = e.target.value; renderPlayers(); });

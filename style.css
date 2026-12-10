@@ -321,36 +321,12 @@ td a:hover { text-decoration: underline; }
 tbody tr:hover { background: var(--hover); }
 .ptag { font-size: .72rem; padding: 1px 7px; border-radius: 999px; margin-left: 6px; background: var(--loss-tint); color: var(--loss); font-weight: 600; }
 
-/* ---------- Truppen: växel och färdighetstabell ---------- */
-.squad-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.squad-bar .count { margin: 0; }
-.seg { display: inline-flex; border: 1px solid var(--field-line); border-radius: 10px; padding: 3px; gap: 2px; }
-.seg button {
-  font: inherit; font-size: .85rem; font-weight: 600; color: var(--muted); background: none; border: 0;
-  padding: 6px 12px; border-radius: 7px; cursor: pointer;
+/* ---------- Flaggor ---------- */
+.flag {
+  width: 20px; height: 15px; object-fit: cover; vertical-align: -2px; margin-right: 7px;
+  border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.12);
 }
-.seg button:hover { color: var(--text); }
-.seg button[aria-pressed="true"] { background: var(--tile-active-bg); color: var(--tile-active-ink); }
-.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-#players.fardigheter th, #players.fardigheter td { padding: 10px 8px; }
-#players.fardigheter th.sk { text-align: center; }
-#players td.sk {
-  text-align: center; font-variant-numeric: tabular-nums; min-width: 34px;
-  background: color-mix(in srgb, var(--win) calc((var(--v) - 1) * 10%), transparent);
-}
-#players td.sk[style*="--v:8"], #players td.sk[style*="--v:9"], #players td.sk[style*="--v:10"] { color: #fff; font-weight: 600; }
-#players td.sk.maxed { box-shadow: inset 0 -3px 0 var(--next); }
-#players td.sk.extra { background: none; color: var(--muted); font-weight: 400; }
-#players td.sk.extra, #players th.sk:nth-last-child(3) { border-left: 1px solid var(--line); }
-#players td.sk.none { background: none; color: var(--muted); }
-#players td.total { font-weight: 700; }
-.legend { color: var(--muted); font-size: .8rem; margin: 10px 0 0; }
-.maxed-key i { display: inline-block; width: 14px; height: 3px; background: var(--next); vertical-align: middle; }
-
-@media (max-width: 760px) {
-  #players.fardigheter td:nth-child(2), #players.fardigheter th:nth-child(2) { position: sticky; left: 0; background: var(--bg); z-index: 1; }
-}
+.pcard-title .flag { margin: 0 0 0 4px; }
 
 /* ---------- Spelarkort (fälls ut i truppen) ---------- */
 .pname {
