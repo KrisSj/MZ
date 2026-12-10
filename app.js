@@ -341,7 +341,12 @@ function renderPlayers() {
   const shown = [...state.players].sort((a, b) => (a.shirtNo ?? 999) - (b.shirtNo ?? 999));
   const roleOf = (p) => ROLES.find(([key]) => (state.positions[key] ?? []).includes(p.shirtNo))?.[0] ?? "other";
   const groups = [...ROLES, ["other", "Övriga"]]
-    .map(([key, title]) => [title, shown.filter((p) => roleOf(p) === key)])
+    // Ordningen i config.json → positions styr ordningen inom rollen; "Övriga" sorteras efter tröjnummer.
+    .map(([key, title]) => {
+      const order = state.positions[key] ?? [];
+      const list = shown.filter((p) => roleOf(p) === key);
+      return [title, key === "other" ? list : list.sort((a, b) => order.indexOf(a.shirtNo) - order.indexOf(b.shirtNo))];
+    })
     .filter(([, list]) => list.length);
   const sum = (k) => state.players.reduce((a, p) => a + (p[k] ?? 0), 0);
   const ages = state.players.map((p) => p.age).filter((a) => a != null);
