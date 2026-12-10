@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 */2 * * *"   # varannan timme (laget spelar många matcher per dag)
   workflow_dispatch:          # kör manuellt från fliken Actions
+    inputs:
+      force:
+        description: "Hämta ändå, trots att säsong 100 är fryst"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -16,15 +21,33 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Säsong 100 fryses efter sista omgången (söndag 13 dec 2026, 16:15) och serietabellens
+      # hämtning (19:00): från 19:30 svensk tid (18:30 UTC) hämtas inget mer, så att sidan står kvar
+      # som ett minne av guldsäsongen. Ta bort det här steget för att slå på hämtningen igen.
+      - name: Säsong 100 fryst?
+        id: stop
+        run: |
+          if [ "$(date -u +%s)" -lt "$(date -u -d '2026-12-13T18:30:00Z' +%s)" ] || [ "${{ inputs.force }}" = "true" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Säsong 100 är fryst, ingen ny data hämtas."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.stop.outputs.run == 'true'
+        uses: actions/checkout@v4
+      - if: steps.stop.outputs.run == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-      - run: npm ci || npm install
-      - run: node scripts/fetch.mjs
-      - run: node scripts/match_details.mjs
+      - if: steps.stop.outputs.run == 'true'
+        run: npm ci || npm install
+      - if: steps.stop.outputs.run == 'true'
+        run: node scripts/fetch.mjs
+      - if: steps.stop.outputs.run == 'true'
+        run: node scripts/match_details.mjs
       - name: Spara ny data
+        if: steps.stop.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
