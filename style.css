@@ -329,10 +329,10 @@ h2 .count { margin-left: 6px; }
 }
 .pt-total::before { content: "Σ "; font-weight: 400; color: var(--muted); }
 .pt-skills { padding: 4px 12px 8px; flex: 1; }
-.skill { display: grid; grid-template-columns: 80px 122px 30px; justify-content: start; align-items: center; height: 14px; font-size: .78rem; line-height: 14px; }
+.skill { display: grid; grid-template-columns: 80px 132px 22px; justify-content: start; align-items: center; height: 14px; font-size: .78rem; line-height: 14px; }
 .sk-val {
-  padding-left: 8px; border-left: 1px solid var(--field-line); font-weight: 700; font-variant-numeric: tabular-nums;
-  min-width: 26px; text-align: right;
+  padding-left: 4px; border-left: 1px solid var(--field-line); font-weight: 700; font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 .sk-name { white-space: nowrap; }
 .balls { display: flex; gap: 2px; }
