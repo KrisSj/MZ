@@ -286,6 +286,7 @@ h2 .count { margin-left: 6px; }
 .lineup li.scored .no, .mcol.ours .lineup li.scored .no { background: var(--orange); color: #1b1408; }
 .lineup .gpill { display: inline-flex; align-items: center; gap: 4px; background: var(--green); color: #fff; border-radius: 999px; padding: 1px 8px 1px 3px; font-weight: 800; font-size: .78rem; font-variant-numeric: tabular-nums; }
 .lineup .gpill .ico-goal circle { stroke: none; }
+.mcol:not(.ours) .lineup .gpill { background: #2e2a24; } /* samma färg som motståndarens rubrik (.mcol-head) */
 .lineup .og { font-style: normal; font-weight: 500; font-size: .72rem; color: var(--muted); margin-left: 6px; }
 .lineup .no { display: inline-grid; place-items: center; min-width: 24px; padding: 0 3px; box-sizing: border-box; height: 20px; border-radius: 5px; background: #5e574c; color: #fff; font-weight: 700; font-size: .74rem; font-variant-numeric: tabular-nums; }
 .mcol.ours .lineup .no { background: var(--green); }
