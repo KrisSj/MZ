@@ -2,7 +2,7 @@
 const MZ = "https://www.managerzone.com";
 const VIEWS = ["start", "resultat", "truppen", "statistik"];
 const TITLES = { resultat: "Resultat", truppen: "Truppen", statistik: "Statistik" };
-const state = { players: [], skills: new Map(), positions: {}, query: "", currency: "", team: {}, charts: null };
+const state = { players: [], skills: new Map(), positions: {}, currency: "", team: {}, charts: null };
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -64,7 +64,7 @@ async function main() {
   const upcoming = pool.filter((m) => !m.result).sort(asc);
   upcoming.forEach((m, i) => (m.round = playedAsc.length + i + 1));
 
-  Object.assign(state, { players, currency: team.currency ?? "", team, minAge, positions: config.positions ?? {} });
+  Object.assign(state, { players, currency: team.currency ?? "", team, minAge, positions: config.positions ?? {}, squadTitle: config.squad_title });
   state.season = seasonPlayers(playedAsc, team.teamId ?? config.team_id);
   const data = { team, players, playedAsc, upcoming, history };
 
@@ -73,7 +73,6 @@ async function main() {
   renderResults(data);
   setupMatchToggles(() => { renderStart(data); renderResults(data); });
   renderPlayers();
-  setupTable();
   setupNav(() => renderStats(data));
 }
 
@@ -108,7 +107,7 @@ function setHead(view) {
   const name = state.team.name ?? "Mitt lag";
   $("#team-name").textContent = view === "start" ? name : TITLES[view];
   $("#head-meta").textContent = view === "start" ? state.headMeta
-    : view === "truppen" ? `Seniortrupp${state.minAge ? ` · ${state.minAge}+ år` : ""}`
+    : view === "truppen" ? state.squadTitle ?? ""
     : state.team.series ?? "";
 }
 
@@ -307,7 +306,7 @@ const ROLES = [
   ["fwd", "Anfallare och yttrar"],
 ];
 const CARD_SHORT = { Speluppfattning: "Speluppf.", "Fasta situationer": "Fasta sit." };
-const BALL = (cls) => `<svg viewBox="0 0 16 16" class="ball ${cls}"><circle cx="8" cy="8" r="6.6"/><path d="M8 5.2 10.7 7.1 9.7 10.2H6.3L5.3 7.1Z"/></svg>`;
+const BALL = '<img src="assets/ball.png" alt="" width="10" height="10">';
 
 function seasonLine(p) {
   const r = state.season?.get(p.id);
@@ -317,13 +316,8 @@ function seasonLine(p) {
 
 function skillRows(s) {
   if (!s) return '<p class="sk-missing">Attribut saknas för den här spelaren.</p>';
-  return s.skills.map((k) => {
-    const kind = NEVER_MAX.has(k.label) || k.max == null ? "neutral" : k.max ? "max" : "open";
-    const balls = Array.from({ length: 10 }, (_, i) => BALL(i < k.value ? `on ${kind}` : "")).join("");
-    const tip = `${k.label}: ${k.value}${kind === "max" ? " (maxat)" : kind === "open" ? " (kan tränas)" : ""}`;
-    return `<div class="skill${NEVER_MAX.has(k.label) ? " extra" : ""}" title="${esc(tip)}">
-      <span class="sk-name">${esc(CARD_SHORT[k.label] ?? k.label)}</span><span class="balls" aria-label="${esc(tip)}">${balls}</span></div>`;
-  }).join("");
+  return s.skills.map((k) => `<div class="skill" title="${esc(`${k.label}: ${k.value}`)}">
+      <span class="sk-name">${esc(CARD_SHORT[k.label] ?? k.label)}</span><span class="balls" role="img" aria-label="${esc(`${k.label} ${k.value}`)}">${BALL.repeat(k.value)}</span></div>`).join("");
 }
 
 function playerTile(p) {
@@ -344,10 +338,7 @@ function playerTile(p) {
 }
 
 function renderPlayers() {
-  const q = state.query.toLowerCase();
-  const shown = state.players
-    .filter((p) => !q || p.name.toLowerCase().includes(q) || (p.country ?? "").toLowerCase().includes(q))
-    .sort((a, b) => (a.shirtNo ?? 999) - (b.shirtNo ?? 999));
+  const shown = [...state.players].sort((a, b) => (a.shirtNo ?? 999) - (b.shirtNo ?? 999));
   const roleOf = (p) => ROLES.find(([key]) => (state.positions[key] ?? []).includes(p.shirtNo))?.[0] ?? "other";
   const groups = [...ROLES, ["other", "Övriga"]]
     .map(([key, title]) => [title, shown.filter((p) => roleOf(p) === key)])
@@ -356,13 +347,9 @@ function renderPlayers() {
     <section class="role">
       <h2>${esc(title)} <span class="count">${list.length}</span></h2>
       <div class="ptiles">${list.map(playerTile).join("")}</div>
-    </section>`).join("") || '<p class="empty">Ingen spelare matchar sökningen.</p>';
-  $("#player-count").textContent = shown.length === state.players.length ? `${shown.length} spelare` : `${shown.length} av ${state.players.length} spelare`;
+    </section>`).join("") || '<p class="empty">Inga spelare.</p>';
 }
 
-function setupTable() {
-  $("#search").addEventListener("input", (e) => { state.query = e.target.value; renderPlayers(); });
-}
 
 /* ---------- Navigering (#start, #resultat, #truppen, #statistik) ---------- */
 function setupNav(onStats) {

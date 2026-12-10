@@ -160,10 +160,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .content { padding: 28px 40px 40px; max-width: 980px; width: 100%; min-width: 0; }
 
 /* ---------- Rubrik ---------- */
-.page-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
-.dot { width: 16px; height: 16px; border-radius: 4px; background: var(--accent); flex: none; }
+.page-head { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; margin-bottom: 24px; }
+.dot { width: 16px; height: 16px; border-radius: 4px; background: var(--accent); flex: none; align-self: center; }
 h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
-.head-meta { color: var(--muted); font-size: .95rem; }
+.head-meta { color: var(--muted); font-size: 1.05rem; font-weight: 500; }
 h2 { font-size: 1rem; margin: 32px 0 10px; }
 .count { color: var(--muted); font-size: .85rem; font-weight: 400; margin: 0 0 8px; }
 h2 .count { margin-left: 6px; }
@@ -292,29 +292,6 @@ h2 .count { margin-left: 6px; }
 }
 
 /* ---------- Truppen ---------- */
-.search {
-  display: flex; align-items: center; gap: 10px;
-  border: 1px solid var(--field-line); border-radius: 12px; padding: 0 14px; margin-bottom: 14px;
-  background: var(--bg);
-}
-.search svg { width: 20px; height: 20px; color: var(--muted); flex: none; }
-.search input {
-  font: inherit; font-size: 1rem; border: 0; outline: 0; background: none; color: var(--text);
-  padding: 13px 0; width: 100%;
-}
-.search:focus-within { border-color: var(--accent); }
-
-.table-wrap { overflow-x: auto; border-top: 1px solid var(--line); }
-table { border-collapse: collapse; width: 100%; }
-th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
-th { font-size: .78rem; color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; }
-th[aria-sort="ascending"]::after { content: " ↑"; }
-th[aria-sort="descending"]::after { content: " ↓"; }
-.num { text-align: right; font-variant-numeric: tabular-nums; }
-td.shirt { color: var(--shirt); font-weight: 700; font-size: 1.05rem; }
-td a { text-decoration: none; font-weight: 600; }
-td a:hover { text-decoration: underline; }
-tbody tr:hover { background: var(--hover); }
 .ptag { font-size: .72rem; padding: 1px 7px; border-radius: 999px; margin-left: 6px; background: var(--loss-tint); color: var(--loss); font-weight: 600; }
 
 /* ---------- Flaggor ---------- */
@@ -324,9 +301,17 @@ tbody tr:hover { background: var(--hover); }
 }
 
 /* ---------- Truppen: spelarrutor per roll ---------- */
-.role { margin-bottom: 30px; }
-.role h2 { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-.ptiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.role { margin-bottom: 40px; }
+.role h2 {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px;
+  background: var(--tile-active-bg); color: var(--tile-active-ink); border-radius: 10px;
+  font-size: 1.05rem; letter-spacing: .06em; text-transform: uppercase;
+}
+.role h2 .count {
+  margin: 0; color: inherit; opacity: .85; font-size: .8rem; font-weight: 700; letter-spacing: 0;
+  border: 1px solid currentColor; border-radius: 999px; padding: 0 8px;
+}
+.ptiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
 .ptile {
   border: 1px solid var(--line); border-radius: 12px; background: var(--bg); overflow: hidden;
   display: flex; flex-direction: column;
@@ -342,21 +327,11 @@ tbody tr:hover { background: var(--hover); }
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .pt-total::before { content: "Σ "; font-weight: 400; color: var(--muted); }
-.pt-skills { padding: 2px 12px 8px; flex: 1; }
-.skill { display: grid; grid-template-columns: 104px 1fr; align-items: center; padding: 2px 0; border-bottom: 1px solid var(--line); font-size: .86rem; }
-.skill:last-child { border-bottom: 0; }
-.skill.extra .sk-name { color: var(--muted); }
-.skill:nth-last-child(3) { border-bottom: 2px solid var(--line); }
+.pt-skills { padding: 4px 12px 8px; flex: 1; }
+.skill { display: grid; grid-template-columns: 80px 1fr; align-items: center; height: 14px; font-size: .78rem; line-height: 14px; }
 .sk-name { white-space: nowrap; }
-.balls { display: flex; gap: 1px; }
-.ball { width: 14px; height: 14px; flex: none; }
-.ball circle { fill: transparent; stroke: var(--field-line); stroke-width: 1.2; }
-.ball path { fill: none; stroke: none; }
-.ball.on circle { stroke: #222; }
-.ball.on path { fill: #222; }
-.ball.on.max circle { fill: #e02424; }
-.ball.on.open circle { fill: #2fa84f; }
-.ball.on.neutral circle { fill: #ffffff; }
+.balls { display: flex; gap: 2px; }
+.balls img { width: 10px; height: 10px; flex: none; image-rendering: pixelated; }
 .sk-missing { margin: 8px 0; color: var(--muted); font-size: .86rem; }
 .pt-foot {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px;
@@ -395,13 +370,12 @@ figcaption { font-weight: 600; margin: 32px 0 10px; }
   .nav a { font-size: .72rem; gap: 3px; }
   .content { padding: 20px 16px 110px; }
   .page-head::before {
-    content: ""; width: 40px; height: 40px; flex: none;
+    content: ""; width: 40px; height: 40px; flex: none; align-self: center;
     background: url(assets/logo.png) center / contain no-repeat;
   }
   .dot { display: none; }
   h1 { font-size: 1.5rem; }
   .grid2, .charts { grid-template-columns: 1fr; }
   .stat { border-bottom: 1px solid var(--line); }
-  #players th:nth-child(6), #players td:nth-child(6) { display: none; }
   th, td { padding: 10px 8px; }
 }
