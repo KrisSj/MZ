@@ -131,6 +131,34 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   top: 0;
   height: 100vh;
 }
+/* Sidomenyns dekor: berg, sol som går ner och upp, och biet som svävar */
+.sidebar { overflow: hidden; }
+.sidebar > :not(.side-deco) { position: relative; z-index: 1; }
+.side-deco {
+  position: absolute; left: 0; bottom: 0; width: 100%; z-index: 0; pointer-events: none;
+  height: clamp(0px, calc(100vh - 520px), 340px);
+}
+.side-deco * { stroke: none; }
+.side-deco .sky-o { fill: var(--orange); opacity: .16; animation: sky-o 40s ease-in-out infinite; }
+.side-deco .sky-g { fill: var(--green); opacity: 0; animation: sky-g 40s ease-in-out infinite; }
+.side-deco .sky { -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000); }
+.side-deco .sun { fill: var(--orange); animation: sunset 40s ease-in-out infinite; }
+.side-deco .mtn-back { fill: color-mix(in srgb, var(--green) 35%, var(--side)); }
+.side-deco .mtn-mid { fill: color-mix(in srgb, var(--green) 65%, var(--side)); }
+.side-deco .mtn-front { fill: var(--green); }
+.side-deco .snow { fill: #fff; opacity: .9; }
+.side-deco .trail {
+  fill: none; stroke: var(--tile-ink); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 5 6;
+  opacity: .75; animation: trail 1.6s linear infinite;
+}
+.side-deco .bee { animation: bob 2.4s ease-in-out infinite; }
+@keyframes sunset { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(85px); } }
+@keyframes sky-o { 0%, 100% { opacity: .18; } 50% { opacity: .04; } }
+@keyframes sky-g { 0%, 100% { opacity: 0; } 50% { opacity: .16; } }
+@keyframes trail { to { stroke-dashoffset: -11; } }
+@keyframes bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .side-deco * { animation: none !important; } }
+
 .side-logo img { display: block; width: 72px; height: 72px; }
 .side-logo { margin-bottom: 14px; }
 
@@ -372,7 +400,7 @@ figcaption { font-weight: 600; margin: 32px 0 10px; }
     flex-direction: row; justify-content: center; padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
     border-right: 0; border-top: 1px solid var(--side-line);
   }
-  .side-logo { display: none; }
+  .side-logo, .side-deco { display: none; }
   .nav { flex-direction: row; gap: 22px; }
   .tile { width: 44px; height: 44px; border-radius: 12px; }
   .tile svg { width: 22px; height: 22px; }
