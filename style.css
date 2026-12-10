@@ -176,6 +176,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   transition: border-color .15s;
 }
 .tile svg { width: 26px; height: 26px; }
+/* Truppen: tröjsiffra 9 i collegestil. Den inre konturen skärs ut ur siffran med en mask,
+   så att rutans bakgrund syns igenom, även när den är halvgenomskinlig. */
+.ico-9 .fat { fill: #fff; stroke: #fff; stroke-width: 2.2; fill-rule: evenodd; stroke-linejoin: miter; }
+.ico-9 .inl { fill: none; stroke: #000; stroke-width: .7; stroke-linejoin: miter; }
+.ico-9 rect { fill: currentColor; stroke: none; }
 .nav a:hover .tile { border-color: var(--tile-ring); }
 .nav a[aria-current="page"] { color: var(--side-ink-active); font-weight: 600; }
 .nav a[aria-current="page"] .tile {
