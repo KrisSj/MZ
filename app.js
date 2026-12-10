@@ -383,7 +383,7 @@ function leagueBoard(table) {
     <span class="nm" title="${esc(r.name)}">${esc(r.name)}</span><span>${r.played}</span><span>${sign(r.gd)}</span><b>${r.pts}</b></li>`).join("");
   return `<div class="board league"><h3>Serietabell</h3><ol>${table.length
     ? `<li class="lhead"><span></span><span></span><span>S</span><span>+/−</span><span>P</span></li>${rows}`
-    : '<li class="muted">Tabellen hämtas vid nästa datauppdatering.</li>'}</ol>${table.length ? `<div class="zlegend"><span class="z-gold">Guld</span><span class="z-cup">Cupplats</span><span class="z-kval">Kval</span><span class="z-down">Nedflyttning</span></div>` : ""}</div>`;
+    : '<li class="muted">Tabellen hämtas vid nästa datauppdatering.</li>'}</ol></div>`;
 }
 
 function renderStats({ players, playedAsc }) {

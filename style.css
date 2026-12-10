@@ -317,17 +317,14 @@ h2 .count { margin-left: 6px; }
 .board.league { --zg: #d4a017; --zc: #3f86c4; --zk: #e8833a; --zd: #c8423b; }
 .board.league .z-gold { --z: var(--zg); } .board.league .z-cup { --z: var(--zc); }
 .board.league .z-kval { --z: var(--zk); } .board.league .z-down { --z: var(--zd); }
-.board.league li[class*="z-"] { background: color-mix(in srgb, var(--z) 15%, transparent); border-radius: 0; }
+.board.league li[class*="z-"] { background: color-mix(in srgb, var(--z) 7%, transparent); border-radius: 0; }
 .board.league li[class*="z-"] .no { color: var(--z); }
 .board.league li.own { box-shadow: inset 3px 0 0 var(--green); border-radius: 0; }
-.board.league li.line-gold { border-bottom: 2px solid var(--zg); }
-.board.league li.line-cup { border-bottom: 2px dashed var(--zc); }
-.board.league li.line-kval { border-bottom: 2px dashed var(--zk); }
-.board.league li.line-down { border-bottom: 2px solid var(--zd); }
+.board.league li.line-gold { border-bottom: 2px solid color-mix(in srgb, var(--zg) 60%, transparent); }
+.board.league li.line-cup { border-bottom: 2px dashed color-mix(in srgb, var(--zc) 60%, transparent); }
+.board.league li.line-kval { border-bottom: 2px dashed color-mix(in srgb, var(--zk) 60%, transparent); }
+.board.league li.line-down { border-bottom: 2px solid color-mix(in srgb, var(--zd) 60%, transparent); }
 .board.league li[class*="line-"] { padding-bottom: 3px; } /* 2 px linje: raderna ligger kvar i linje med de andra rutorna */
-.zlegend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font-size: .72rem; color: var(--muted); }
-.zlegend span { display: inline-flex; align-items: center; gap: 5px; }
-.zlegend span::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--z); }
 
 @media (max-width: 760px) {
   .mcols { grid-template-columns: 1fr; }
