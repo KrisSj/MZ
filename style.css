@@ -281,6 +281,11 @@ h2 .count { margin-left: 6px; }
 .board li { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
 .board li:last-child { border-bottom: 0; }
 .board b { font-variant-numeric: tabular-nums; }
+.board.league li { grid-template-columns: 22px minmax(0, 1fr) 24px 40px 28px; gap: 6px; font-size: .86rem; padding: 3px 4px; }
+.board.league li > span:nth-child(n+3), .board.league li > b { text-align: right; font-variant-numeric: tabular-nums; }
+.board.league .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.board.league .lhead { color: var(--muted); font-size: .72rem; font-weight: 600; padding-top: 0; }
+.board.league .own { background: var(--green-tint); border-radius: 6px; font-weight: 700; }
 
 @media (max-width: 760px) {
   .mcols { grid-template-columns: 1fr; }

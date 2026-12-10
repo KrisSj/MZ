@@ -374,6 +374,11 @@ function leaguePositions(all) {
     .sort((a, b) => String(a.date).localeCompare(String(b.date)));
   const teams = new Map();
   const team = (t) => teams.get(t.id) ?? teams.set(t.id, { id: t.id, name: t.name, games: [] }).get(t.id);
+  const sum = (g) => {
+    const gf = g.reduce((a, x) => a + x.gf, 0), ga = g.reduce((a, x) => a + x.ga, 0);
+    return { played: g.length, gf, gd: gf - ga, pts: g.reduce((a, x) => a + (x.gf > x.ga ? 3 : x.gf === x.ga ? 1 : 0), 0) };
+  };
+  const byRank = (a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || a.name.localeCompare(b.name, "sv");
   for (const m of played) {
     team(m.home).games.push({ gf: m.hg, ga: m.ag });
     team(m.away).games.push({ gf: m.ag, ga: m.hg });
@@ -382,23 +387,29 @@ function leaguePositions(all) {
   const rounds = list.length ? Math.min(...list.map((t) => t.games.length)) : 0;
   list.forEach((t) => (t.pos = []));
   for (let r = 1; r <= rounds; r++) {
-    const table = list.map((t) => {
-      const g = t.games.slice(0, r);
-      const gf = g.reduce((a, x) => a + x.gf, 0), ga = g.reduce((a, x) => a + x.ga, 0);
-      const pts = g.reduce((a, x) => a + (x.gf > x.ga ? 3 : x.gf === x.ga ? 1 : 0), 0);
-      return { t, pts, gd: gf - ga, gf };
-    }).sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || a.t.name.localeCompare(b.t.name, "sv"));
+    const table = list.map((t) => ({ t, name: t.name, ...sum(t.games.slice(0, r)) })).sort(byRank);
     table.forEach((row, i) => row.t.pos.push({ pos: i + 1, pts: row.pts }));
   }
+  // Aktuell tabell med alla spelade matcher (stämmer även mitt i en omgång).
+  const table = list.map((t) => ({ id: t.id, name: t.name, ...sum(t.games) })).sort(byRank);
   // Sortera lagen efter senaste placering (som legenden i MZ).
-  return { rounds, teams: list.sort((a, b) => (a.pos.at(-1)?.pos ?? 99) - (b.pos.at(-1)?.pos ?? 99)) };
+  return { rounds, table, teams: list.sort((a, b) => (a.pos.at(-1)?.pos ?? 99) - (b.pos.at(-1)?.pos ?? 99)) };
 }
 
 const TEAM_COLORS = ["#e2c33a", "#8b7cf6", "#f3a15b", "#ef5a6f", "#17866d", "#2f3440", "#7aaee0", "#8fe0d2",
   "#4d7fd1", "#3b3b3b", "#e8334a", "#8ad86a", "#b07a3c", "#c06fd6"];
 
-function drawPositions(ownColor) {
-  const { rounds, teams } = leaguePositions(state.leagueAll);
+function leagueBoard(table) {
+  const own = Number(state.team.teamId);
+  const sign = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
+  const rows = table.map((r, i) => `<li class="${r.id === own ? "own" : ""}"><span class="no">${i + 1}</span>
+    <span class="nm" title="${esc(r.name)}">${esc(r.name)}</span><span>${r.played}</span><span>${sign(r.gd)}</span><b>${r.pts}</b></li>`).join("");
+  return `<div class="board league"><h3>Serietabell</h3><ol>${table.length
+    ? `<li class="lhead"><span></span><span></span><span>S</span><span>+/−</span><span>P</span></li>${rows}`
+    : '<li class="muted">Tabellen hämtas vid nästa datauppdatering.</li>'}</ol></div>`;
+}
+
+function drawPositions(ownColor, { rounds, teams }) {
   const box = $("#chart-positions").parentElement;
   if (rounds < 1) {
     box.outerHTML = '<p class="empty">Tabellplaceringen hämtas vid nästa datauppdatering.</p>';
@@ -455,9 +466,10 @@ function renderStats({ players, playedAsc }) {
     list.map((r) => `<li><span class="no">${esc(r.shirt)}</span><span class="nm">${esc(r.name)}</span><b>${val(r)}</b></li>`).join("")
     || '<li class="muted">Ingen data än.</li>'}</ol></div>`;
   const cardsList = rows.filter((r) => r.yellow || r.red).sort((a, b) => (b.red * 3 + b.yellow) - (a.red * 3 + a.yellow)).slice(0, 8);
+  const league = leaguePositions(state.leagueAll);
   $("#boards").innerHTML =
     board("Skytteliga", top("goals"), (r) => r.goals) +
-    board("Flest matcher", top("apps"), (r) => r.apps) +
+    leagueBoard(league.table) +
     board("Kort", cardsList, (r) => `${r.yellow ? card("yellow") + r.yellow : ""}${r.red ? " " + card("red") + r.red : ""}`);
 
   const css = getComputedStyle(document.documentElement);
@@ -467,7 +479,7 @@ function renderStats({ players, playedAsc }) {
   Chart.defaults.font.family = "system-ui, sans-serif";
   const green = c("--win"), orange = c("--orange");
 
-  drawPositions(green);
+  drawPositions(green, league);
 
   const last = playedAsc;
   new Chart($("#chart-form"), {
