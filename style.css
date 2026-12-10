@@ -282,10 +282,6 @@ h2 .count { margin-left: 6px; }
 .board li:last-child { border-bottom: 0; }
 .board b { font-variant-numeric: tabular-nums; }
 
-/* Säsongsrad i spelarkortet */
-.pcard-season { padding: 6px 10px 8px; border-top: 1px solid #dcdcd8; font-size: .84rem; }
-.pcard-season span:first-child { color: #666; margin-right: 6px; }
-
 @media (max-width: 760px) {
   .mcols { grid-template-columns: 1fr; }
   .mdetail { padding: 10px 8px 14px; }
@@ -326,57 +322,47 @@ tbody tr:hover { background: var(--hover); }
   width: 20px; height: 15px; object-fit: cover; vertical-align: -2px; margin-right: 7px;
   border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.12);
 }
-.pcard-title .flag { margin: 0 0 0 4px; }
 
-/* ---------- Spelarkort (fälls ut i truppen) ---------- */
-.pname {
-  font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0;
-  cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--line);
-  text-underline-offset: 3px;
+/* ---------- Truppen: spelarrutor per roll ---------- */
+.role { margin-bottom: 30px; }
+.role h2 { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.ptiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.ptile {
+  border: 1px solid var(--line); border-radius: 12px; background: var(--bg); overflow: hidden;
+  display: flex; flex-direction: column;
 }
-.pname:hover, .pname[aria-expanded="true"] { text-decoration-color: var(--accent); }
-.pname:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
-tr.is-open td { border-bottom-color: transparent; background: var(--hover); }
-tr.card-row > td { padding: 0 0 18px; background: var(--hover); white-space: normal; }
-tr.card-row:hover { background: none; }
-
-.pcard {
-  margin: 0 10px; width: 330px; max-width: 100%;
-  border: 1px solid #c9761f; border-radius: 8px; overflow: hidden; background: #efefed; color: #1b1b1b;
-  font-size: .86rem;
+.pt-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px 8px; }
+.pt-no { font-size: 1.5rem; font-weight: 800; color: var(--shirt); min-width: 30px; text-align: center; font-variant-numeric: tabular-nums; }
+.pt-name { flex: 1; min-width: 0; }
+.pt-name b { font-weight: 700; }
+.pt-name small { display: block; color: var(--muted); font-size: .8rem; margin-top: 1px; }
+.pt-name .flag { width: 16px; height: 12px; margin-right: 5px; vertical-align: -1px; }
+.pt-total {
+  font-weight: 700; font-size: .85rem; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.pcard-head { position: relative; background: #de6a1f; color: #fff; padding: 6px 10px 8px; }
-.pcard-title { font-weight: 700; font-size: .95rem; padding-right: 72px; }
-.pcard-head dl { margin: 4px 0 0; display: grid; gap: 1px; }
-.pcard-head dl div { display: flex; }
-.pcard-head dt { width: 52px; opacity: .9; }
-.pcard-head dd { margin: 0; font-variant-numeric: tabular-nums; }
-.jersey { position: absolute; right: 8px; top: 6px; width: 66px; }
-.jersey img { width: 100%; display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
-.jersey span {
-  position: absolute; inset: 30% 0 auto; text-align: center; font-weight: 800; font-size: 1.2rem; color: #fff;
-  text-shadow: 0 0 3px #0b4a35, 0 0 2px #0b4a35;
-}
-
-.pcard-skills { padding: 4px 10px 6px; }
-.skill { display: grid; grid-template-columns: 112px 1fr; align-items: center; padding: 1px 0; border-bottom: 1px solid #dcdcd8; }
+.pt-total::before { content: "Σ "; font-weight: 400; color: var(--muted); }
+.pt-skills { padding: 2px 12px 8px; flex: 1; }
+.skill { display: grid; grid-template-columns: 104px 1fr; align-items: center; padding: 2px 0; border-bottom: 1px solid var(--line); font-size: .86rem; }
 .skill:last-child { border-bottom: 0; }
+.skill.extra .sk-name { color: var(--muted); }
+.skill:nth-last-child(3) { border-bottom: 2px solid var(--line); }
 .sk-name { white-space: nowrap; }
-.skill.total { padding-top: 3px; }
 .balls { display: flex; gap: 1px; }
-.ball { width: 14px; height: 14px; }
-.ball circle { fill: #f7f7f5; stroke: #cfcfca; stroke-width: 1.2; }
+.ball { width: 14px; height: 14px; flex: none; }
+.ball circle { fill: transparent; stroke: var(--field-line); stroke-width: 1.2; }
 .ball path { fill: none; stroke: none; }
 .ball.on circle { stroke: #222; }
 .ball.on path { fill: #222; }
 .ball.on.max circle { fill: #e02424; }
 .ball.on.open circle { fill: #2fa84f; }
 .ball.on.neutral circle { fill: #ffffff; }
-.sk-missing { margin: 8px 0; color: #666; }
-
-@media (max-width: 760px) {
-  .pcard { margin: 0; width: calc(100vw - 32px); max-width: 360px; position: sticky; left: 0; }
+.sk-missing { margin: 8px 0; color: var(--muted); font-size: .86rem; }
+.pt-foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px;
+  padding: 7px 12px; border-top: 1px solid var(--line); background: var(--hover); color: var(--muted); font-size: .8rem;
 }
+.pt-foot b { color: var(--text); font-variant-numeric: tabular-nums; }
 
 /* ---------- Statistik ---------- */
 .facts {
