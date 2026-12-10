@@ -1,9 +1,10 @@
-// Hämtar alla matcher i lagets serie (inte bara lagets egna) så att sidan kan rita tabellplacering per omgång.
+// Hämtar alla matcher i lagets serie (inte bara lagets egna) till serietabellen på Statistik.
 // Seriens matcher har match-id nära varandra, så vi går igenom intervallet kring lagets ligamatcher
 // (data/league.json) och behåller matcher där båda lagen hör till serien.
 // Spelade matcher hämtas en gång; kommande hämtas om tills de är spelade. Id som inte hör till serien
 // sparas i "skip" så att de inte frågas igen.
-// Sparar data/league_all.json. Användning: node scripts/league_table.mjs [--force]
+// Sparar data/league_all.json. Körs av .github/workflows/league-table.yml.
+// Användning: node scripts/league_table.mjs [--force]
 import { readFile, writeFile } from "node:fs/promises";
 import { XMLParser } from "fast-xml-parser";
 
