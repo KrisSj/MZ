@@ -367,37 +367,19 @@ function setupNav(onStats) {
 }
 
 /* ---------- Statistik ---------- */
-// Tabellplacering per omgång för alla lag i serien (data/league_all.json, se scripts/league_table.mjs).
-// Omgång n = lagets n:te spelade match. Placering: poäng, målskillnad, gjorda mål, namn.
-function leaguePositions(all) {
-  const played = Object.values(all?.matches ?? {}).filter((m) => m.played)
-    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+// Serietabell för alla lag i serien (data/league_all.json, se scripts/league_table.mjs).
+// Sortering: poäng, målskillnad, gjorda mål, namn.
+function leagueTable(all) {
   const teams = new Map();
-  const team = (t) => teams.get(t.id) ?? teams.set(t.id, { id: t.id, name: t.name, games: [] }).get(t.id);
-  const sum = (g) => {
-    const gf = g.reduce((a, x) => a + x.gf, 0), ga = g.reduce((a, x) => a + x.ga, 0);
-    return { played: g.length, gf, gd: gf - ga, pts: g.reduce((a, x) => a + (x.gf > x.ga ? 3 : x.gf === x.ga ? 1 : 0), 0) };
-  };
-  const byRank = (a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || a.name.localeCompare(b.name, "sv");
-  for (const m of played) {
-    team(m.home).games.push({ gf: m.hg, ga: m.ag });
-    team(m.away).games.push({ gf: m.ag, ga: m.hg });
+  const team = (t) => teams.get(t.id) ?? teams.set(t.id, { id: t.id, name: t.name, played: 0, gf: 0, ga: 0, pts: 0 }).get(t.id);
+  const add = (t, gf, ga) => { t.played++; t.gf += gf; t.ga += ga; t.pts += gf > ga ? 3 : gf === ga ? 1 : 0; };
+  for (const m of Object.values(all?.matches ?? {}).filter((m) => m.played)) {
+    add(team(m.home), m.hg, m.ag);
+    add(team(m.away), m.ag, m.hg);
   }
-  const list = [...teams.values()];
-  const rounds = list.length ? Math.min(...list.map((t) => t.games.length)) : 0;
-  list.forEach((t) => (t.pos = []));
-  for (let r = 1; r <= rounds; r++) {
-    const table = list.map((t) => ({ t, name: t.name, ...sum(t.games.slice(0, r)) })).sort(byRank);
-    table.forEach((row, i) => row.t.pos.push({ pos: i + 1, pts: row.pts }));
-  }
-  // Aktuell tabell med alla spelade matcher (stämmer även mitt i en omgång).
-  const table = list.map((t) => ({ id: t.id, name: t.name, ...sum(t.games) })).sort(byRank);
-  // Sortera lagen efter senaste placering (som legenden i MZ).
-  return { rounds, table, teams: list.sort((a, b) => (a.pos.at(-1)?.pos ?? 99) - (b.pos.at(-1)?.pos ?? 99)) };
+  return [...teams.values()].map((t) => ({ ...t, gd: t.gf - t.ga }))
+    .sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || a.name.localeCompare(b.name, "sv"));
 }
-
-const TEAM_COLORS = ["#e2c33a", "#8b7cf6", "#f3a15b", "#ef5a6f", "#17866d", "#2f3440", "#7aaee0", "#8fe0d2",
-  "#4d7fd1", "#3b3b3b", "#e8334a", "#8ad86a", "#b07a3c", "#c06fd6"];
 
 function leagueBoard(table) {
   const own = Number(state.team.teamId);
@@ -407,46 +389,6 @@ function leagueBoard(table) {
   return `<div class="board league"><h3>Serietabell</h3><ol>${table.length
     ? `<li class="lhead"><span></span><span></span><span>S</span><span>+/−</span><span>P</span></li>${rows}`
     : '<li class="muted">Tabellen hämtas vid nästa datauppdatering.</li>'}</ol></div>`;
-}
-
-function drawPositions(ownColor, { rounds, teams }) {
-  const box = $("#chart-positions").parentElement;
-  if (rounds < 1) {
-    box.outerHTML = '<p class="empty">Tabellplaceringen hämtas vid nästa datauppdatering.</p>';
-    return;
-  }
-  const ownId = Number(state.team.teamId);
-  const n = teams.length;
-  new Chart($("#chart-positions"), {
-    type: "line",
-    data: {
-      labels: Array.from({ length: rounds }, (_, i) => i + 1),
-      datasets: teams.map((t, i) => {
-        const own = t.id === ownId;
-        const color = own ? ownColor : TEAM_COLORS[i % TEAM_COLORS.length];
-        return {
-          label: t.name, data: t.pos.map((p) => p.pos), pts: t.pos.map((p) => p.pts),
-          borderColor: color, backgroundColor: color, borderWidth: own ? 4 : 2,
-          pointRadius: own ? 3.5 : 2.5, pointHoverRadius: 6, tension: 0, order: own ? 0 : 1,
-        };
-      }),
-    },
-    options: {
-      maintainAspectRatio: false,
-      interaction: { mode: "nearest", intersect: true },
-      scales: {
-        x: { title: { display: true, text: "Omgång" }, grid: { display: false } },
-        y: { reverse: true, min: 1, max: n, ticks: { stepSize: 1, precision: 0 } },
-      },
-      plugins: {
-        legend: { position: window.innerWidth < 760 ? "bottom" : "right", labels: { boxWidth: 12, usePointStyle: true } },
-        tooltip: { callbacks: {
-          title: (i) => `Omgång ${i[0].label}`,
-          label: (x) => `${x.parsed.y}. ${x.dataset.label} (${x.dataset.pts[x.dataIndex]} p)`,
-        } },
-      },
-    },
-  });
 }
 
 function renderStats({ players, playedAsc }) {
@@ -466,10 +408,9 @@ function renderStats({ players, playedAsc }) {
     list.map((r) => `<li><span class="no">${esc(r.shirt)}</span><span class="nm">${esc(r.name)}</span><b>${val(r)}</b></li>`).join("")
     || '<li class="muted">Ingen data än.</li>'}</ol></div>`;
   const cardsList = rows.filter((r) => r.yellow || r.red).sort((a, b) => (b.red * 3 + b.yellow) - (a.red * 3 + a.yellow)).slice(0, 8);
-  const league = leaguePositions(state.leagueAll);
   $("#boards").innerHTML =
     board("Skytteliga", top("goals"), (r) => r.goals) +
-    leagueBoard(league.table) +
+    leagueBoard(leagueTable(state.leagueAll)) +
     board("Kort", cardsList, (r) => `${r.yellow ? card("yellow") + r.yellow : ""}${r.red ? " " + card("red") + r.red : ""}`);
 
   const css = getComputedStyle(document.documentElement);
@@ -478,8 +419,6 @@ function renderStats({ players, playedAsc }) {
   Chart.defaults.borderColor = c("--line");
   Chart.defaults.font.family = "system-ui, sans-serif";
   const green = c("--win"), orange = c("--orange");
-
-  drawPositions(green, league);
 
   const last = playedAsc;
   new Chart($("#chart-form"), {

@@ -359,10 +359,8 @@ h2 .count { margin-left: 6px; }
 .fact span { color: var(--muted); font-size: .82rem; }
 .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
 .charts figure { margin: 0; }
-.charts .wide { grid-column: 1 / -1; }
 figcaption { font-weight: 600; margin: 32px 0 10px; }
 .chart { position: relative; height: 240px; }
-.chart-tall { height: 420px; }
 
 .footer { color: var(--muted); font-size: .8rem; margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); }
 
