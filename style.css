@@ -151,37 +151,13 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   fill: none; stroke: var(--tile-ink); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 5 6;
   opacity: .75; animation: trail 1.6s linear infinite;
 }
-.side-deco .bee { animation: bob 2.4s ease-in-out infinite; pointer-events: auto; cursor: pointer; }
-.side-deco .bee-hit { fill: transparent; }
-.side-deco .bee-side, .side-deco .bee-front, .side-deco .pupils, .side-deco .wing { transform-box: fill-box; transform-origin: center; }
-.side-deco .bee-front { transform: scaleX(0); }
-.side-deco .bee-front .body { fill: #ffbc2c; }
-.side-deco .bee-front .wing { fill: #fff; stroke: #000; stroke-width: .9; }
-.side-deco .bee-front .stripe { stroke: #000; stroke-width: 2.2; }
-.side-deco .bee-front .body-line { fill: none; stroke: #000; stroke-width: 1.3; }
-.side-deco .bee-front .antenna { fill: none; stroke: #000; stroke-width: 1.1; stroke-linecap: round; }
-.side-deco .bee-front .eye { fill: #fff; stroke: #000; stroke-width: .8; }
-.side-deco .bee-front .smile { fill: none; stroke: #000; stroke-width: 1; stroke-linecap: round; }
-.side-deco .bee-front .pupils, .side-deco .bee-front .tip { fill: #000; }
-.side-deco .bee.look { animation-play-state: paused; }
-.side-deco .bee.look .bee-side { animation: turn-away 2s ease-in-out forwards; }
-.side-deco .bee.look .bee-front { animation: turn-in 2s ease-in-out forwards; }
-.side-deco .bee.look .pupils { animation: blink 2s linear; }
-.side-deco .bee.look .wing { animation: flutter .18s ease-in-out infinite alternate; }
+.side-deco .bee { animation: bob 2.4s ease-in-out infinite; }
 @keyframes sunset { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(85px); } }
 @keyframes sky-o { 0%, 100% { opacity: .18; } 50% { opacity: .04; } }
 @keyframes sky-g { 0%, 100% { opacity: 0; } 50% { opacity: .16; } }
 @keyframes trail { to { stroke-dashoffset: -11; } }
 @keyframes bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
-@keyframes turn-away { 0% { transform: scaleX(1); } 10%, 90% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
-@keyframes turn-in { 0%, 10% { transform: scaleX(0); } 20%, 80% { transform: scaleX(1); } 90%, 100% { transform: scaleX(0); } }
-@keyframes blink { 0%, 52%, 58%, 100% { transform: scaleY(1); } 55% { transform: scaleY(.1); } }
-@keyframes flutter { to { transform: scaleY(.6); } }
-@media (prefers-reduced-motion: reduce) {
-  .side-deco * { animation: none !important; }
-  .side-deco .bee.look .bee-side { opacity: 0; }
-  .side-deco .bee.look .bee-front { transform: none; }
-}
+@media (prefers-reduced-motion: reduce) { .side-deco * { animation: none !important; } }
 
 .side-logo img { display: block; width: 72px; height: 72px; }
 .side-logo { margin-bottom: 14px; }
