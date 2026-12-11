@@ -411,15 +411,16 @@ figcaption { font-weight: 600; margin: 32px 0 10px; }
   .layout { grid-template-columns: 1fr; }
   .sidebar {
     position: fixed; top: auto; bottom: 0; left: 0; right: 0; height: auto; z-index: 10;
-    flex-direction: row; justify-content: center; padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+    flex-direction: row; justify-content: center; padding: 8px 0 calc(14px + env(safe-area-inset-bottom));
+    transform: translateZ(0); will-change: transform; touch-action: manipulation;
     border-right: 0; border-top: 1px solid var(--side-line);
   }
   .side-logo, .side-deco { display: none; }
   .nav { flex-direction: row; gap: 22px; }
   .tile { width: 44px; height: 44px; border-radius: 12px; }
   .tile svg { width: 22px; height: 22px; }
-  .nav a { font-size: .72rem; gap: 3px; }
-  .content { padding: 20px 16px 110px; }
+  .nav a { font-size: .72rem; gap: 3px; padding: 4px 6px; -webkit-tap-highlight-color: transparent; }
+  .content { padding: 20px 16px calc(130px + env(safe-area-inset-bottom)); }
   .page-head::before {
     content: ""; width: 40px; height: 40px; flex: none; align-self: center;
     background: url(assets/logo.png) center / contain no-repeat;

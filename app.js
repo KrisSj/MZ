@@ -379,6 +379,24 @@ function setupNav(onStats) {
     window.scrollTo(0, 0);
   };
   window.addEventListener("hashchange", show);
+  // Egen tryckhantering: på Android kan ett tryck under pågående scroll
+  // (eller när adressraden ändras) sväljas utan att länken klickas.
+  const nav = document.querySelector(".nav");
+  let start = null, handledAt = 0;
+  nav.addEventListener("pointerdown", (e) => {
+    start = e.pointerType === "mouse" ? null : { x: e.clientX, y: e.clientY, a: e.target.closest("a[data-view]") };
+  });
+  nav.addEventListener("pointercancel", () => (start = null));
+  nav.addEventListener("pointerup", (e) => {
+    const s = start; start = null;
+    if (!s || !s.a || Math.hypot(e.clientX - s.x, e.clientY - s.y) > 10) return;
+    handledAt = Date.now();
+    if (location.hash.slice(1) !== s.a.dataset.view) location.hash = s.a.dataset.view;
+    else window.scrollTo(0, 0);
+  });
+  nav.addEventListener("click", (e) => {
+    if (Date.now() - handledAt < 500) e.preventDefault();
+  });
   show();
 }
 
