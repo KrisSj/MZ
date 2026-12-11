@@ -397,6 +397,21 @@ function setupNav(onStats) {
   nav.addEventListener("click", (e) => {
     if (Date.now() - handledAt < 500) e.preventDefault();
   });
+  // Mobil: menyn glider undan när man scrollar ner och kommer tillbaka när man scrollar upp.
+  const bar = document.querySelector(".sidebar");
+  let lastY = window.scrollY, ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY, dy = y - lastY;
+      if (y < 60 || dy < -6) bar.classList.remove("nav-hidden");
+      else if (dy > 6) bar.classList.add("nav-hidden");
+      if (Math.abs(dy) > 6 || y < 60) lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+  window.addEventListener("hashchange", () => bar.classList.remove("nav-hidden"));
   show();
 }
 
