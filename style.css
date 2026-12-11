@@ -158,12 +158,23 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 @keyframes trail { to { stroke-dashoffset: -9.3; } }
 @keyframes bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
 @media (prefers-reduced-motion: reduce) { .side-deco * { animation: none !important; } }
-/* Låga fönster: dekoren blir lägre, så det som inte får plats döljs helt i stället för att klippas */
-@media (max-height: 859px) { .side-deco .sky { display: none; } } /* himlens toning får en hård kant när den beskärs */
-@media (max-height: 764px) { .side-deco .sun, .side-deco .flyer { display: none; } }
-@media (max-height: 719px) { .side-deco .mtn-back { display: none; } }
-@media (max-height: 679px) { .side-deco .mtn-mid, .side-deco .snow { display: none; } }
-@media (max-height: 611px) { .side-deco { display: none; } }
+/* Låga fönster: berg döljs uppifrån, men biet Bernie flyttar ner och är alltid med */
+.side-deco .flyer-pos { transition: transform .3s; }
+@media (max-height: 859px) { .side-deco .sky { display: none; } }
+@media (max-height: 764px) { .side-deco .sun { display: none; } .side-deco .flyer-pos { transform: translateY(50px); } }
+@media (max-height: 719px) { .side-deco .mtn-back { display: none; } .side-deco .flyer-pos { transform: translateY(84px); } }
+@media (max-height: 679px) {
+  .side-deco .mtn-mid, .side-deco .snow { display: none; }
+  .side-deco .flyer-pos { transform: translateY(165px); }
+  .side-deco .trail { stroke: #fff; opacity: .8; }
+}
+@media (max-height: 611px) {
+  .side-deco { height: 58px; }
+  .side-deco .mtn { display: none; }
+  .side-deco .flyer-pos { transform: translateY(195px); }
+  .side-deco .trail { stroke: var(--tile-ink); opacity: .75; }
+}
+@media (max-height: 560px) { .side-deco { display: none; } }
 
 .side-logo img { display: block; width: 72px; height: 72px; }
 .side-logo { margin-bottom: 14px; }
