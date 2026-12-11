@@ -412,11 +412,9 @@ figcaption { font-weight: 600; margin: 32px 0 10px; }
   .sidebar {
     position: fixed; top: auto; bottom: 0; left: 0; right: 0; height: auto; z-index: 10;
     flex-direction: row; justify-content: center; padding: 8px 0 calc(14px + env(safe-area-inset-bottom));
-    transform: translate3d(0, 0, 0); will-change: transform; touch-action: manipulation;
-    transition: transform .25s ease;
+    transform: translateZ(0); will-change: transform; touch-action: manipulation;
     border-right: 0; border-top: 1px solid var(--side-line);
   }
-  .sidebar.nav-hidden { transform: translate3d(0, 110%, 0); }
   .side-logo, .side-deco { display: none; }
   .nav { flex-direction: row; gap: 22px; }
   .tile { width: 44px; height: 44px; border-radius: 12px; }
