@@ -246,7 +246,8 @@ function renderStart({ players, playedAsc, upcoming }) {
 
   const last = playedAsc.at(-1);
   $("#last-match").innerHTML = last ? matchItem(last, false, "s") : empty("Inga spelade seriematcher än.");
-  $("#next-match").innerHTML = upcoming[0] ? matchItem(upcoming[0], true) : empty("Ingen kommande seriematch i listan.");
+  $("#next-match").innerHTML = upcoming[0] ? matchItem(upcoming[0], true)
+    : empty(playedAsc.length ? "Säsongen är slut – alla omgångar är spelade." : "Ingen kommande seriematch i listan.");
 
   const form = playedAsc.slice(-5);
   $("#form-row").innerHTML = form.length
