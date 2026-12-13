@@ -64,7 +64,7 @@ async function main() {
   const upcoming = pool.filter((m) => !m.result).sort(asc);
   upcoming.forEach((m, i) => (m.round = playedAsc.length + i + 1));
 
-  Object.assign(state, { players, currency: team.currency ?? "", team, minAge, positions: config.positions ?? {}, smGold: config.sm_gold ?? 0, retiring: config.retiring ?? [], seasonTitle: config.season_title });
+  Object.assign(state, { players, currency: team.currency ?? "", team, minAge, positions: config.positions ?? {}, smGold: config.sm_gold ?? 0, retiring: config.retiring ?? [], seasonTitle: config.season_title, mvp: config.mvp ?? null });
   state.season = seasonPlayers(playedAsc, team.teamId ?? config.team_id);
   const data = { team, players, playedAsc, upcoming };
 
@@ -220,6 +220,9 @@ const empty = (t) => `<li class="empty">${esc(t)}</li>`;
 // Nyckeltalsrutor (samma utseende på Start, Truppen, Resultat och Statistik).
 const factTiles = (list) => list.map(([v, l]) => `<div class="fact"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
 
+const TROPHY = '<svg class="trophy" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.4M17 6h2.5a2.5 2.5 0 0 1-2.6 3.4"/><path d="M12 13v4M8.5 20h7M9.5 17h5v3h-5z"/></svg>';
+const mvpPlayer = () => (state.mvp ? state.players.find((p) => p.shirtNo === state.mvp.shirt) ?? null : null);
+
 /* ---------- Start ---------- */
 function renderStart({ players, playedAsc, upcoming }) {
   const s = seasonStats(playedAsc);
@@ -230,6 +233,16 @@ function renderStart({ players, playedAsc, upcoming }) {
     [s.points, "Poäng"],
   ];
   $("#summary").innerHTML = factTiles(stats);
+
+  // Säsongens MVP (config.json "mvp": tröjnummer och motivering)
+  const mvp = mvpPlayer();
+  $("#mvp-row").hidden = !mvp;
+  if (mvp) {
+    const r = state.season?.get(mvp.id);
+    $("#mvp-row").innerHTML = `<li class="mrow static"><span class="round">${TROPHY}</span>
+      <span class="mvp-main"><b>Säsongens MVP: ${esc(mvp.shirtNo)}. ${esc(mvp.name)}</b>
+      <small>${r ? `${esc(r.apps)} matcher i Allsvenskan · ` : ""}${esc(state.mvp.text ?? "")}</small></span></li>`;
+  }
 
   const last = playedAsc.at(-1);
   $("#last-match").innerHTML = last ? matchItem(last, false, "s") : empty("Inga spelade seriematcher än.");
@@ -321,7 +334,9 @@ function playerTile(p) {
   // Pensioneras efter säsongen (config.json "retiring", tröjnummer): liten röd flik ovanför numret.
   const retiring = state.retiring.includes(p.shirtNo)
     ? '<span class="pt-retire" title="Pensioneras efter säsongen" aria-label="Pensioneras efter säsongen">P</span>' : "";
-  return `<article class="ptile">${retiring}
+  const mvp = mvpPlayer()?.id === p.id
+    ? '<span class="pt-mvp" title="Säsongens MVP">MVP</span>' : "";
+  return `<article class="ptile${mvp ? " is-mvp" : ""}">${retiring}${mvp}
     <header class="pt-head">
       <span class="pt-no">${esc(p.shirtNo ?? "")}</span>
       <div class="pt-name">

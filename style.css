@@ -480,3 +480,18 @@ figcaption { font-weight: 600; margin: 32px 0 10px; }
   .page-head h1 { grid-column: 2; }
   .page-head .head-meta { grid-column: 2; font-size: .95rem; }
 }
+
+/* ---------- Säsongens MVP: rad på Start och guldram i truppen ---------- */
+:root { --gold: #c9971c; --gold-soft: #f6e7b8; }
+.trophy { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mvp-row { margin: 14px 0 0; }
+.mvp-row .mrow { display: flex; gap: 14px; align-items: center; border-left: 4px solid var(--gold); background: linear-gradient(90deg, var(--gold-soft), transparent 70%); }
+.mvp-row .round { color: var(--gold); display: grid; place-items: center; }
+.mvp-row .round .trophy { width: 26px; height: 26px; }
+.mvp-main { display: flex; flex-direction: column; gap: 2px; }
+.mvp-main small { color: var(--muted); }
+.ptile.is-mvp { border: 2px solid var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+.pt-mvp {
+  position: absolute; top: -1px; right: 14px; padding: 0 7px; height: 18px; line-height: 18px; background: var(--gold); color: #fff;
+  font-size: .66rem; font-weight: 800; letter-spacing: .06em; border-radius: 0 0 6px 6px; cursor: default;
+}

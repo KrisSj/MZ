@@ -8,6 +8,7 @@
   "theme_light": "kramvit",
   "theme_dark": "kramvit",
   "season_title": "Allsvenskan säsong 100",
+  "mvp": { "shirt": 2, "text": "Ingen målgörare, men med sin styrka på mittfältet har han vunnit många matcher åt oss och gjort säsongens framgång möjlig." },
   "sm_gold": 0,
   "retiring": [1, 2, 8, 10, 12, 14, 20, 22],
   "positions": {
