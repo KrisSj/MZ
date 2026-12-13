@@ -447,3 +447,30 @@ figcaption { font-weight: 600; margin: 32px 0 10px; }
   .grid2, .charts { grid-template-columns: 1fr; }
   th, td { padding: 10px 8px; }
 }
+
+/* ---------- Slutscen (bara mobil): berg i solnedgång med Bernie under sidfoten ---------- */
+.end-scene { display: none; }
+.end-scene * { stroke: none; }
+.end-scene .sun { fill: var(--orange); }
+.end-scene .mtn-mid { fill: color-mix(in srgb, var(--green) 65%, var(--side)); }
+.end-scene .mtn-front { fill: var(--green); }
+.end-scene .snow { fill: #fff; opacity: .9; }
+.end-scene .trail {
+  fill: none; stroke: var(--tile-ink); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 4 5;
+  opacity: .7; animation: trail 1.6s linear infinite;
+}
+.end-scene .flyer { animation: bob 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .end-scene * { animation: none !important; } }
+@media (max-width: 760px) {
+  .end-scene {
+    display: block; width: calc(100% + 32px); height: 90px;
+    margin: 12px -16px calc(96px + env(safe-area-inset-bottom));
+    background: linear-gradient(var(--bg), color-mix(in srgb, var(--orange) 12%, var(--bg)));
+  }
+  .content { padding-bottom: 0; }
+  /* Sidhuvudet: alltid två rader, rubrik överst och undertitel under, loggan till vänster */
+  .page-head { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; row-gap: 2px; align-items: center; }
+  .page-head::before { grid-row: 1 / span 2; }
+  .page-head h1 { grid-column: 2; }
+  .page-head .head-meta { grid-column: 2; font-size: .95rem; }
+}
