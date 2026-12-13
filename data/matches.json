@@ -1,6 +1,258 @@
 {
   "played": [
     {
+      "id": 1639251873,
+      "date": "2026-12-13 17:00",
+      "type": "cup_group",
+      "typeName": "U18 Season Break Cup - S100",
+      "home": false,
+      "opponent": "PIAUÍ FC",
+      "opponentId": 270108,
+      "goalsFor": 6,
+      "goalsAgainst": 1,
+      "result": "V"
+    },
+    {
+      "id": 1639822320,
+      "date": "2026-12-13 16:46",
+      "type": "special",
+      "typeName": "",
+      "home": false,
+      "opponent": "15. Selfie Sticklers",
+      "opponentId": 1457578,
+      "goalsFor": 6,
+      "goalsAgainst": 4,
+      "result": "V"
+    },
+    {
+      "id": 1639822299,
+      "date": "2026-12-13 16:46",
+      "type": "special",
+      "typeName": "",
+      "home": true,
+      "opponent": "14. Interwebfluencers",
+      "opponentId": 1457577,
+      "goalsFor": 7,
+      "goalsAgainst": 0,
+      "result": "V"
+    },
+    {
+      "id": 1628445627,
+      "date": "2026-12-13 16:15",
+      "type": "league",
+      "typeName": "Allsvenskan",
+      "home": true,
+      "opponent": "Robíño Football Club",
+      "opponentId": 2403,
+      "goalsFor": 5,
+      "goalsAgainst": 2,
+      "result": "V"
+    },
+    {
+      "id": 1636868917,
+      "date": "2026-12-13 15:15",
+      "type": "u23_league",
+      "typeName": "div3.9",
+      "home": false,
+      "opponent": "Järfälla FC",
+      "opponentId": 12388,
+      "goalsFor": 14,
+      "goalsAgainst": 0,
+      "result": "V"
+    },
+    {
+      "id": 1638849183,
+      "date": "2026-12-13 15:00",
+      "type": "friendly_series",
+      "typeName": "[S.82] - S.100 ed.3",
+      "home": false,
+      "opponent": "Anabolic Homegrown Boys",
+      "opponentId": 27151,
+      "goalsFor": 1,
+      "goalsAgainst": 3,
+      "result": "F"
+    },
+    {
+      "id": 1639239811,
+      "date": "2026-12-13 15:00",
+      "type": "cup_group",
+      "typeName": "U23 Season Break Cup - S100",
+      "home": false,
+      "opponent": "Avcı Team",
+      "opponentId": 940495,
+      "goalsFor": 1,
+      "goalsAgainst": 3,
+      "result": "F"
+    },
+    {
+      "id": 1639513288,
+      "date": "2026-12-13 14:00",
+      "type": "friendly_series",
+      "typeName": "[Pool] U18 - Daily #7334",
+      "home": false,
+      "opponent": "Pagos FC",
+      "opponentId": 1254429,
+      "goalsFor": 13,
+      "goalsAgainst": 0,
+      "result": "V"
+    },
+    {
+      "id": 1639482914,
+      "date": "2026-12-13 14:00",
+      "type": "friendly_series",
+      "typeName": "[Pool] U18 - Daily #7324",
+      "home": false,
+      "opponent": "Newcastle United",
+      "opponentId": 380919,
+      "goalsFor": 6,
+      "goalsAgainst": 0,
+      "result": "V"
+    },
+    {
+      "id": 1638538667,
+      "date": "2026-12-13 13:00",
+      "type": "friendly_series",
+      "typeName": "PPJ U18.01 extra",
+      "home": false,
+      "opponent": "KS Olimpia Warszawa",
+      "opponentId": 408700,
+      "goalsFor": 5,
+      "goalsAgainst": 1,
+      "result": "V"
+    },
+    {
+      "id": 1636825342,
+      "date": "2026-12-13 12:45",
+      "type": "u21_league",
+      "typeName": "div2.9",
+      "home": true,
+      "opponent": "Ronnys Tigrar",
+      "opponentId": 66046,
+      "goalsFor": 4,
+      "goalsAgainst": 1,
+      "result": "V"
+    },
+    {
+      "id": 1638973412,
+      "date": "2026-12-13 12:30",
+      "type": "u21_world_league",
+      "typeName": "div4.81",
+      "home": false,
+      "opponent": "Galacticos FC",
+      "opponentId": 1292704,
+      "goalsFor": 7,
+      "goalsAgainst": 0,
+      "result": "V"
+    },
+    {
+      "id": 1639180710,
+      "date": "2026-12-13 12:00",
+      "type": "friendly_series",
+      "typeName": "『八盟·总决赛』",
+      "home": false,
+      "opponent": "【AC】★御剑堂★人生海海，山山而川，不过尔尔",
+      "opponentId": 681855,
+      "goalsFor": 5,
+      "goalsAgainst": 0,
+      "result": "V"
+    },
+    {
+      "id": 1639803648,
+      "date": "2026-12-13 11:51",
+      "type": "special",
+      "typeName": "",
+      "home": true,
+      "opponent": "15. Selfie Sticklers",
+      "opponentId": 1457578,
+      "goalsFor": 3,
+      "goalsAgainst": 4,
+      "result": "F"
+    },
+    {
+      "id": 1639803638,
+      "date": "2026-12-13 11:51",
+      "type": "special",
+      "typeName": "",
+      "home": false,
+      "opponent": "14. Interwebfluencers",
+      "opponentId": 1457577,
+      "goalsFor": 5,
+      "goalsAgainst": 1,
+      "result": "V"
+    },
+    {
+      "id": 1639020929,
+      "date": "2026-12-13 11:30",
+      "type": "u23_world_league",
+      "typeName": "div5.100",
+      "home": false,
+      "opponent": "Asamblea",
+      "opponentId": 131055,
+      "goalsFor": 4,
+      "goalsAgainst": 2,
+      "result": "V"
+    },
+    {
+      "id": 1638881261,
+      "date": "2026-12-13 11:30",
+      "type": "world_league",
+      "typeName": "div1.1",
+      "home": false,
+      "opponent": "✠ Lauta ✠ Army ✠",
+      "opponentId": 954230,
+      "goalsFor": 1,
+      "goalsAgainst": 5,
+      "result": "F"
+    },
+    {
+      "id": 1638846188,
+      "date": "2026-12-13 11:00",
+      "type": "friendly_series",
+      "typeName": "U-18 Top Elo",
+      "home": true,
+      "opponent": "MAFFIAN",
+      "opponentId": 39827,
+      "goalsFor": 1,
+      "goalsAgainst": 3,
+      "result": "F"
+    },
+    {
+      "id": 1638921393,
+      "date": "2026-12-13 10:00",
+      "type": "u18_world_league",
+      "typeName": "Top Series",
+      "home": false,
+      "opponent": "Fluminense Football Club",
+      "opponentId": 276402,
+      "goalsFor": 1,
+      "goalsAgainst": 3,
+      "result": "F"
+    },
+    {
+      "id": 1638849181,
+      "date": "2026-12-13 09:00",
+      "type": "friendly_series",
+      "typeName": "[S.82] - S.100 ed.3",
+      "home": true,
+      "opponent": "Traslirarna FF",
+      "opponentId": 5717,
+      "goalsFor": 2,
+      "goalsAgainst": 1,
+      "result": "V"
+    },
+    {
+      "id": 1639180701,
+      "date": "2026-12-13 04:00",
+      "type": "friendly_series",
+      "typeName": "『八盟·总决赛』",
+      "home": true,
+      "opponent": "☆战国☆阎王坐镇山河静☣FCB ☣",
+      "opponentId": 693236,
+      "goalsFor": 1,
+      "goalsAgainst": 0,
+      "result": "V"
+    },
+    {
       "id": 1639770777,
       "date": "2026-12-12 22:40",
       "type": "special",
@@ -37,6 +289,30 @@
       "result": "F"
     },
     {
+      "id": 1639628605,
+      "date": "2026-12-12 21:00",
+      "type": "cup_playoff",
+      "typeName": "U18 Season 70 Cup - Season 100",
+      "home": true,
+      "opponent": "FC Maci -MM-",
+      "opponentId": 842160,
+      "goalsFor": 4,
+      "goalsAgainst": 1,
+      "result": "V"
+    },
+    {
+      "id": 1639627318,
+      "date": "2026-12-12 21:00",
+      "type": "cup_playoff",
+      "typeName": "Season 70 Cup - Season 100",
+      "home": false,
+      "opponent": "Commander Crowe",
+      "opponentId": 5737,
+      "goalsFor": 3,
+      "goalsAgainst": 1,
+      "result": "V"
+    },
+    {
       "id": 1639630201,
       "date": "2026-12-12 21:00",
       "type": "private_cup_playoff",
@@ -61,40 +337,28 @@
       "result": "F"
     },
     {
-      "id": 1639627318,
-      "date": "2026-12-12 21:00",
-      "type": "cup_playoff",
-      "typeName": "Season 70 Cup - Season 100",
-      "home": false,
-      "opponent": "Commander Crowe",
-      "opponentId": 5737,
-      "goalsFor": 3,
-      "goalsAgainst": 1,
-      "result": "V"
-    },
-    {
-      "id": 1639628605,
-      "date": "2026-12-12 21:00",
-      "type": "cup_playoff",
-      "typeName": "U18 Season 70 Cup - Season 100",
-      "home": true,
-      "opponent": "FC Maci -MM-",
-      "opponentId": 842160,
-      "goalsFor": 4,
-      "goalsAgainst": 1,
-      "result": "V"
-    },
-    {
-      "id": 1639206520,
+      "id": 1639229186,
       "date": "2026-12-12 19:00",
-      "type": "private_cup_group",
-      "typeName": "Headquarters Cup, Linköping 2026",
-      "home": false,
-      "opponent": "Kogimyae JK",
-      "opponentId": 148706,
-      "goalsFor": 3,
-      "goalsAgainst": 1,
+      "type": "cup_group",
+      "typeName": "Season Break Cup - S100",
+      "home": true,
+      "opponent": "Aesir FC FSCMZ",
+      "opponentId": 245997,
+      "goalsFor": 6,
+      "goalsAgainst": 0,
       "result": "V"
+    },
+    {
+      "id": 1639642145,
+      "date": "2026-12-12 19:00",
+      "type": "friendly",
+      "typeName": "",
+      "home": false,
+      "opponent": "Curicó-Unido",
+      "opponentId": 562099,
+      "goalsFor": 2,
+      "goalsAgainst": 7,
+      "result": "F"
     },
     {
       "id": 1639439913,
@@ -121,27 +385,15 @@
       "result": "V"
     },
     {
-      "id": 1639642145,
+      "id": 1639206520,
       "date": "2026-12-12 19:00",
-      "type": "friendly",
-      "typeName": "",
+      "type": "private_cup_group",
+      "typeName": "Headquarters Cup, Linköping 2026",
       "home": false,
-      "opponent": "Curicó-Unido",
-      "opponentId": 562099,
-      "goalsFor": 2,
-      "goalsAgainst": 7,
-      "result": "F"
-    },
-    {
-      "id": 1639229186,
-      "date": "2026-12-12 19:00",
-      "type": "cup_group",
-      "typeName": "Season Break Cup - S100",
-      "home": true,
-      "opponent": "Aesir FC FSCMZ",
-      "opponentId": 245997,
-      "goalsFor": 6,
-      "goalsAgainst": 0,
+      "opponent": "Kogimyae JK",
+      "opponentId": 148706,
+      "goalsFor": 3,
+      "goalsAgainst": 1,
       "result": "V"
     },
     {
@@ -277,15 +529,15 @@
       "result": "V"
     },
     {
-      "id": 1639180692,
+      "id": 1639595193,
       "date": "2026-12-12 12:00",
-      "type": "friendly_series",
-      "typeName": "『八盟·总决赛』",
+      "type": "cup_playoff",
+      "typeName": "Generations Cup 55-100 - Season 100",
       "home": false,
-      "opponent": "【AC】☆Milan☆君临天下『铁血连』",
-      "opponentId": 674320,
-      "goalsFor": 4,
-      "goalsAgainst": 1,
+      "opponent": "El Loco Bruce",
+      "opponentId": 450076,
+      "goalsFor": 3,
+      "goalsAgainst": 2,
       "result": "V"
     },
     {
@@ -301,15 +553,15 @@
       "result": "V"
     },
     {
-      "id": 1639595193,
+      "id": 1639180692,
       "date": "2026-12-12 12:00",
-      "type": "cup_playoff",
-      "typeName": "Generations Cup 55-100 - Season 100",
+      "type": "friendly_series",
+      "typeName": "『八盟·总决赛』",
       "home": false,
-      "opponent": "El Loco Bruce",
-      "opponentId": 450076,
-      "goalsFor": 3,
-      "goalsAgainst": 2,
+      "opponent": "【AC】☆Milan☆君临天下『铁血连』",
+      "opponentId": 674320,
+      "goalsFor": 4,
+      "goalsAgainst": 1,
       "result": "V"
     },
     {
@@ -337,18 +589,6 @@
       "result": "O"
     },
     {
-      "id": 1639642144,
-      "date": "2026-12-12 11:00",
-      "type": "friendly",
-      "typeName": "",
-      "home": true,
-      "opponent": "Curicó-Unido",
-      "opponentId": 562099,
-      "goalsFor": 4,
-      "goalsAgainst": 1,
-      "result": "V"
-    },
-    {
       "id": 1638846181,
       "date": "2026-12-12 11:00",
       "type": "friendly_series",
@@ -359,6 +599,18 @@
       "goalsFor": 1,
       "goalsAgainst": 3,
       "result": "F"
+    },
+    {
+      "id": 1639642144,
+      "date": "2026-12-12 11:00",
+      "type": "friendly",
+      "typeName": "",
+      "home": true,
+      "opponent": "Curicó-Unido",
+      "opponentId": 562099,
+      "goalsFor": 4,
+      "goalsAgainst": 1,
+      "result": "V"
     },
     {
       "id": 1639729969,
@@ -493,18 +745,6 @@
       "result": "F"
     },
     {
-      "id": 1639229183,
-      "date": "2026-12-11 19:00",
-      "type": "cup_group",
-      "typeName": "Season Break Cup - S100",
-      "home": true,
-      "opponent": "Huckebein",
-      "opponentId": 981085,
-      "goalsFor": 3,
-      "goalsAgainst": 0,
-      "result": "V"
-    },
-    {
       "id": 1639070811,
       "date": "2026-12-11 19:00",
       "type": "private_cup_group",
@@ -515,6 +755,18 @@
       "goalsFor": 1,
       "goalsAgainst": 1,
       "result": "O"
+    },
+    {
+      "id": 1639229183,
+      "date": "2026-12-11 19:00",
+      "type": "cup_group",
+      "typeName": "Season Break Cup - S100",
+      "home": true,
+      "opponent": "Huckebein",
+      "opponentId": 981085,
+      "goalsFor": 3,
+      "goalsAgainst": 0,
+      "result": "V"
     },
     {
       "id": 1639686771,
@@ -625,18 +877,6 @@
       "result": "F"
     },
     {
-      "id": 1639513275,
-      "date": "2026-12-11 14:00",
-      "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7334",
-      "home": false,
-      "opponent": "Bigote",
-      "opponentId": 994547,
-      "goalsFor": 5,
-      "goalsAgainst": 1,
-      "result": "V"
-    },
-    {
       "id": 1639482897,
       "date": "2026-12-11 14:00",
       "type": "friendly_series",
@@ -646,6 +886,18 @@
       "opponentId": 153716,
       "goalsFor": 9,
       "goalsAgainst": 0,
+      "result": "V"
+    },
+    {
+      "id": 1639513275,
+      "date": "2026-12-11 14:00",
+      "type": "friendly_series",
+      "typeName": "[Pool] U18 - Daily #7334",
+      "home": false,
+      "opponent": "Bigote",
+      "opponentId": 994547,
+      "goalsFor": 5,
+      "goalsAgainst": 1,
       "result": "V"
     },
     {
@@ -709,18 +961,6 @@
       "result": "F"
     },
     {
-      "id": 1639563154,
-      "date": "2026-12-11 11:00",
-      "type": "friendly",
-      "typeName": "",
-      "home": false,
-      "opponent": "The Godfathers F.C.",
-      "opponentId": 974521,
-      "goalsFor": 2,
-      "goalsAgainst": 2,
-      "result": "O"
-    },
-    {
       "id": 1638846173,
       "date": "2026-12-11 11:00",
       "type": "friendly_series",
@@ -731,6 +971,18 @@
       "goalsFor": 1,
       "goalsAgainst": 2,
       "result": "F"
+    },
+    {
+      "id": 1639563154,
+      "date": "2026-12-11 11:00",
+      "type": "friendly",
+      "typeName": "",
+      "home": false,
+      "opponent": "The Godfathers F.C.",
+      "opponentId": 974521,
+      "goalsFor": 2,
+      "goalsAgainst": 2,
+      "result": "O"
     },
     {
       "id": 1638849145,
@@ -817,18 +1069,6 @@
       "result": "F"
     },
     {
-      "id": 1639193592,
-      "date": "2026-12-10 22:00",
-      "type": "cup_playoff",
-      "typeName": "MZ 25 Years - U21 Edition",
-      "home": true,
-      "opponent": "Gone With the Win",
-      "opponentId": 82444,
-      "goalsFor": 5,
-      "goalsAgainst": 0,
-      "result": "V"
-    },
-    {
       "id": 1639191818,
       "date": "2026-12-10 22:00",
       "type": "cup_playoff",
@@ -839,6 +1079,18 @@
       "goalsFor": 2,
       "goalsAgainst": 3,
       "result": "F"
+    },
+    {
+      "id": 1639193592,
+      "date": "2026-12-10 22:00",
+      "type": "cup_playoff",
+      "typeName": "MZ 25 Years - U21 Edition",
+      "home": true,
+      "opponent": "Gone With the Win",
+      "opponentId": 82444,
+      "goalsFor": 5,
+      "goalsAgainst": 0,
+      "result": "V"
     },
     {
       "id": 1639190278,
@@ -853,15 +1105,15 @@
       "result": "V"
     },
     {
-      "id": 1639445449,
+      "id": 1639189756,
       "date": "2026-12-10 21:00",
-      "type": "private_cup_playoff",
-      "typeName": "World Tour Cup - S100",
+      "type": "cup_playoff",
+      "typeName": "U18 Season 70 Cup - Season 100",
       "home": false,
-      "opponent": "≮王者归来≯ 致青春【KICKER】",
-      "opponentId": 692536,
-      "goalsFor": 2,
-      "goalsAgainst": 1,
+      "opponent": "El ultimo",
+      "opponentId": 1000709,
+      "goalsFor": 4,
+      "goalsAgainst": 2,
       "result": "V"
     },
     {
@@ -877,15 +1129,15 @@
       "result": "V"
     },
     {
-      "id": 1639189756,
+      "id": 1639445449,
       "date": "2026-12-10 21:00",
-      "type": "cup_playoff",
-      "typeName": "U18 Season 70 Cup - Season 100",
+      "type": "private_cup_playoff",
+      "typeName": "World Tour Cup - S100",
       "home": false,
-      "opponent": "El ultimo",
-      "opponentId": 1000709,
-      "goalsFor": 4,
-      "goalsAgainst": 2,
+      "opponent": "≮王者归来≯ 致青春【KICKER】",
+      "opponentId": 692536,
+      "goalsFor": 2,
+      "goalsAgainst": 1,
       "result": "V"
     },
     {
@@ -1057,18 +1309,6 @@
       "result": "O"
     },
     {
-      "id": 1639239799,
-      "date": "2026-12-10 15:00",
-      "type": "cup_group",
-      "typeName": "U23 Season Break Cup - S100",
-      "home": true,
-      "opponent": "Sielce Warszawa",
-      "opponentId": 415874,
-      "goalsFor": 3,
-      "goalsAgainst": 1,
-      "result": "V"
-    },
-    {
       "id": 1638849137,
       "date": "2026-12-10 15:00",
       "type": "friendly_series",
@@ -1079,6 +1319,18 @@
       "goalsFor": 3,
       "goalsAgainst": 3,
       "result": "O"
+    },
+    {
+      "id": 1639239799,
+      "date": "2026-12-10 15:00",
+      "type": "cup_group",
+      "typeName": "U23 Season Break Cup - S100",
+      "home": true,
+      "opponent": "Sielce Warszawa",
+      "opponentId": 415874,
+      "goalsFor": 3,
+      "goalsAgainst": 1,
+      "result": "V"
     },
     {
       "id": 1638881243,
@@ -1093,18 +1345,6 @@
       "result": "F"
     },
     {
-      "id": 1639513264,
-      "date": "2026-12-10 14:00",
-      "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7334",
-      "home": true,
-      "opponent": "Malmö White Knights",
-      "opponentId": 21633,
-      "goalsFor": 4,
-      "goalsAgainst": 1,
-      "result": "V"
-    },
-    {
       "id": 1639482891,
       "date": "2026-12-10 14:00",
       "type": "friendly_series",
@@ -1114,6 +1354,18 @@
       "opponentId": 105841,
       "goalsFor": 5,
       "goalsAgainst": 2,
+      "result": "V"
+    },
+    {
+      "id": 1639513264,
+      "date": "2026-12-10 14:00",
+      "type": "friendly_series",
+      "typeName": "[Pool] U18 - Daily #7334",
+      "home": true,
+      "opponent": "Malmö White Knights",
+      "opponentId": 21633,
+      "goalsFor": 4,
+      "goalsAgainst": 1,
       "result": "V"
     },
     {
@@ -1153,18 +1405,6 @@
       "result": "F"
     },
     {
-      "id": 1639303665,
-      "date": "2026-12-10 12:00",
-      "type": "cup_playoff",
-      "typeName": "U23 Generations Cup 55-100 - Season 100",
-      "home": false,
-      "opponent": "Cha Fe FC",
-      "opponentId": 129211,
-      "goalsFor": 7,
-      "goalsAgainst": 0,
-      "result": "V"
-    },
-    {
       "id": 1639303203,
       "date": "2026-12-10 12:00",
       "type": "cup_playoff",
@@ -1173,18 +1413,6 @@
       "opponent": "Aydos",
       "opponentId": 926397,
       "goalsFor": 3,
-      "goalsAgainst": 0,
-      "result": "V"
-    },
-    {
-      "id": 1639303949,
-      "date": "2026-12-10 12:00",
-      "type": "cup_playoff",
-      "typeName": "Generations Cup 55-100 - Season 100",
-      "home": true,
-      "opponent": "Los Pinares",
-      "opponentId": 1007533,
-      "goalsFor": 6,
       "goalsAgainst": 0,
       "result": "V"
     },
@@ -1201,15 +1429,27 @@
       "result": "V"
     },
     {
-      "id": 1639374300,
-      "date": "2026-12-10 11:00",
-      "type": "friendly",
-      "typeName": "",
+      "id": 1639303949,
+      "date": "2026-12-10 12:00",
+      "type": "cup_playoff",
+      "typeName": "Generations Cup 55-100 - Season 100",
+      "home": true,
+      "opponent": "Los Pinares",
+      "opponentId": 1007533,
+      "goalsFor": 6,
+      "goalsAgainst": 0,
+      "result": "V"
+    },
+    {
+      "id": 1639303665,
+      "date": "2026-12-10 12:00",
+      "type": "cup_playoff",
+      "typeName": "U23 Generations Cup 55-100 - Season 100",
       "home": false,
-      "opponent": "Victoria",
-      "opponentId": 291993,
-      "goalsFor": 5,
-      "goalsAgainst": 2,
+      "opponent": "Cha Fe FC",
+      "opponentId": 129211,
+      "goalsFor": 7,
+      "goalsAgainst": 0,
       "result": "V"
     },
     {
@@ -1223,6 +1463,18 @@
       "goalsFor": 0,
       "goalsAgainst": 1,
       "result": "F"
+    },
+    {
+      "id": 1639374300,
+      "date": "2026-12-10 11:00",
+      "type": "friendly",
+      "typeName": "",
+      "home": false,
+      "opponent": "Victoria",
+      "opponentId": 291993,
+      "goalsFor": 5,
+      "goalsAgainst": 2,
+      "result": "V"
     },
     {
       "id": 1638341743,
@@ -1429,16 +1681,16 @@
       "result": "V"
     },
     {
-      "id": 1639239795,
+      "id": 1638849120,
       "date": "2026-12-09 15:00",
-      "type": "cup_group",
-      "typeName": "U23 Season Break Cup - S100",
-      "home": false,
-      "opponent": "FC Truseni",
-      "opponentId": 855529,
-      "goalsFor": 1,
-      "goalsAgainst": 4,
-      "result": "F"
+      "type": "friendly_series",
+      "typeName": "[S.82] - S.100 ed.3",
+      "home": true,
+      "opponent": "Westra Aros SK",
+      "opponentId": 17897,
+      "goalsFor": 4,
+      "goalsAgainst": 0,
+      "result": "V"
     },
     {
       "id": 1638881237,
@@ -1453,16 +1705,16 @@
       "result": "V"
     },
     {
-      "id": 1638849120,
+      "id": 1639239795,
       "date": "2026-12-09 15:00",
-      "type": "friendly_series",
-      "typeName": "[S.82] - S.100 ed.3",
-      "home": true,
-      "opponent": "Westra Aros SK",
-      "opponentId": 17897,
-      "goalsFor": 4,
-      "goalsAgainst": 0,
-      "result": "V"
+      "type": "cup_group",
+      "typeName": "U23 Season Break Cup - S100",
+      "home": false,
+      "opponent": "FC Truseni",
+      "opponentId": 855529,
+      "goalsFor": 1,
+      "goalsAgainst": 4,
+      "result": "F"
     },
     {
       "id": 1628445621,
@@ -1681,30 +1933,6 @@
       "result": "V"
     },
     {
-      "id": 1639177497,
-      "date": "2026-12-08 19:00",
-      "type": "cup_playoff",
-      "typeName": "U18 Defenders Cup - S100",
-      "home": false,
-      "opponent": "Resurrección Diabólica Ψ",
-      "opponentId": 471165,
-      "goalsFor": 2,
-      "goalsAgainst": 1,
-      "result": "V"
-    },
-    {
-      "id": 1638780766,
-      "date": "2026-12-08 19:00",
-      "type": "private_cup_group",
-      "typeName": "Northern Lights Tour, Lofoten 2026",
-      "home": false,
-      "opponent": "AJ Juventus FC",
-      "opponentId": 506361,
-      "goalsFor": 3,
-      "goalsAgainst": 1,
-      "result": "V"
-    },
-    {
       "id": 1639349650,
       "date": "2026-12-08 19:00",
       "type": "private_cup_playoff",
@@ -1727,6 +1955,30 @@
       "goalsFor": 1,
       "goalsAgainst": 1,
       "result": "O"
+    },
+    {
+      "id": 1639177497,
+      "date": "2026-12-08 19:00",
+      "type": "cup_playoff",
+      "typeName": "U18 Defenders Cup - S100",
+      "home": false,
+      "opponent": "Resurrección Diabólica Ψ",
+      "opponentId": 471165,
+      "goalsFor": 2,
+      "goalsAgainst": 1,
+      "result": "V"
+    },
+    {
+      "id": 1638780766,
+      "date": "2026-12-08 19:00",
+      "type": "private_cup_group",
+      "typeName": "Northern Lights Tour, Lofoten 2026",
+      "home": false,
+      "opponent": "AJ Juventus FC",
+      "opponentId": 506361,
+      "goalsFor": 3,
+      "goalsAgainst": 1,
+      "result": "V"
     },
     {
       "id": 1639265167,
@@ -1813,18 +2065,6 @@
       "result": "F"
     },
     {
-      "id": 1638849102,
-      "date": "2026-12-08 15:00",
-      "type": "friendly_series",
-      "typeName": "[S.82] - S.100 ed.3",
-      "home": true,
-      "opponent": "Liverpool FC",
-      "opponentId": 95010,
-      "goalsFor": 7,
-      "goalsAgainst": 0,
-      "result": "V"
-    },
-    {
       "id": 1639174337,
       "date": "2026-12-08 15:00",
       "type": "private_cup_playoff",
@@ -1835,6 +2075,18 @@
       "goalsFor": 7,
       "goalsAgainst": 8,
       "result": "F"
+    },
+    {
+      "id": 1638849102,
+      "date": "2026-12-08 15:00",
+      "type": "friendly_series",
+      "typeName": "[S.82] - S.100 ed.3",
+      "home": true,
+      "opponent": "Liverpool FC",
+      "opponentId": 95010,
+      "goalsFor": 7,
+      "goalsAgainst": 0,
+      "result": "V"
     },
     {
       "id": 1639411083,
@@ -1897,18 +2149,6 @@
       "result": "V"
     },
     {
-      "id": 1638846144,
-      "date": "2026-12-08 11:00",
-      "type": "friendly_series",
-      "typeName": "U-18 Top Elo",
-      "home": false,
-      "opponent": "Modlau",
-      "opponentId": 378643,
-      "goalsFor": 3,
-      "goalsAgainst": 1,
-      "result": "V"
-    },
-    {
       "id": 1639265166,
       "date": "2026-12-08 11:00",
       "type": "friendly",
@@ -1918,6 +2158,18 @@
       "opponentId": 170131,
       "goalsFor": 8,
       "goalsAgainst": 0,
+      "result": "V"
+    },
+    {
+      "id": 1638846144,
+      "date": "2026-12-08 11:00",
+      "type": "friendly_series",
+      "typeName": "U-18 Top Elo",
+      "home": false,
+      "opponent": "Modlau",
+      "opponentId": 378643,
+      "goalsFor": 3,
+      "goalsAgainst": 1,
       "result": "V"
     },
     {
@@ -2029,6 +2281,18 @@
       "result": "V"
     },
     {
+      "id": 1638780765,
+      "date": "2026-12-07 19:00",
+      "type": "private_cup_group",
+      "typeName": "Northern Lights Tour, Lofoten 2026",
+      "home": true,
+      "opponent": "Club 23",
+      "opponentId": 343670,
+      "goalsFor": 4,
+      "goalsAgainst": 0,
+      "result": "V"
+    },
+    {
       "id": 1639070800,
       "date": "2026-12-07 19:00",
       "type": "private_cup_group",
@@ -2048,18 +2312,6 @@
       "home": true,
       "opponent": "≮王者归来≯踏雪至山巅",
       "opponentId": 763776,
-      "goalsFor": 4,
-      "goalsAgainst": 0,
-      "result": "V"
-    },
-    {
-      "id": 1638780765,
-      "date": "2026-12-07 19:00",
-      "type": "private_cup_group",
-      "typeName": "Northern Lights Tour, Lofoten 2026",
-      "home": true,
-      "opponent": "Club 23",
-      "opponentId": 343670,
       "goalsFor": 4,
       "goalsAgainst": 0,
       "result": "V"
@@ -2605,6 +2857,18 @@
       "result": "V"
     },
     {
+      "id": 1639161558,
+      "date": "2026-12-07 12:00",
+      "type": "cup_playoff",
+      "typeName": "U23 Generations Cup 55-100 - Season 100",
+      "home": false,
+      "opponent": "V.K.DRINK Hermanovce",
+      "opponentId": 1042968,
+      "goalsFor": 3,
+      "goalsAgainst": 2,
+      "result": "V"
+    },
+    {
       "id": 1639161952,
       "date": "2026-12-07 12:00",
       "type": "cup_playoff",
@@ -2626,18 +2890,6 @@
       "opponentId": 1020729,
       "goalsFor": 11,
       "goalsAgainst": 0,
-      "result": "V"
-    },
-    {
-      "id": 1639161558,
-      "date": "2026-12-07 12:00",
-      "type": "cup_playoff",
-      "typeName": "U23 Generations Cup 55-100 - Season 100",
-      "home": false,
-      "opponent": "V.K.DRINK Hermanovce",
-      "opponentId": 1042968,
-      "goalsFor": 3,
-      "goalsAgainst": 2,
       "result": "V"
     },
     {
@@ -5101,18 +5353,6 @@
       "result": "V"
     },
     {
-      "id": 1638973370,
-      "date": "2026-12-06 11:00",
-      "type": "u21_world_league",
-      "typeName": "div4.81",
-      "home": false,
-      "opponent": "RACING CLUB DE AVELLANEDA",
-      "opponentId": 305054,
-      "goalsFor": 1,
-      "goalsAgainst": 2,
-      "result": "F"
-    },
-    {
       "id": 1638846130,
       "date": "2026-12-06 11:00",
       "type": "friendly_series",
@@ -5123,6 +5363,18 @@
       "goalsFor": 2,
       "goalsAgainst": 1,
       "result": "V"
+    },
+    {
+      "id": 1638973370,
+      "date": "2026-12-06 11:00",
+      "type": "u21_world_league",
+      "typeName": "div4.81",
+      "home": false,
+      "opponent": "RACING CLUB DE AVELLANEDA",
+      "opponentId": 305054,
+      "goalsFor": 1,
+      "goalsAgainst": 2,
+      "result": "F"
     },
     {
       "id": 1636868906,
@@ -5209,6 +5461,18 @@
       "result": "F"
     },
     {
+      "id": 1638821702,
+      "date": "2026-12-05 21:00",
+      "type": "cup_group",
+      "typeName": "Season 70 Cup - Season 100",
+      "home": false,
+      "opponent": "Berserkers FC Ψ",
+      "opponentId": 1009166,
+      "goalsFor": 3,
+      "goalsAgainst": 1,
+      "result": "V"
+    },
+    {
       "id": 1638807650,
       "date": "2026-12-05 21:00",
       "type": "cup_group",
@@ -5233,18 +5497,6 @@
       "result": "V"
     },
     {
-      "id": 1638821702,
-      "date": "2026-12-05 21:00",
-      "type": "cup_group",
-      "typeName": "Season 70 Cup - Season 100",
-      "home": false,
-      "opponent": "Berserkers FC Ψ",
-      "opponentId": 1009166,
-      "goalsFor": 3,
-      "goalsAgainst": 1,
-      "result": "V"
-    },
-    {
       "id": 1638038783,
       "date": "2026-12-05 21:00",
       "type": "cup_group",
@@ -5255,405 +5507,9 @@
       "goalsFor": 5,
       "goalsAgainst": 1,
       "result": "V"
-    },
-    {
-      "id": 1639165349,
-      "date": "2026-12-05 19:00",
-      "type": "private_cup_playoff",
-      "typeName": "Backyard Challenge - S100",
-      "home": false,
-      "opponent": "ATLETICO JUNIOR F.C",
-      "opponentId": 1113562,
-      "goalsFor": 6,
-      "goalsAgainst": 3,
-      "result": "V"
-    },
-    {
-      "id": 1638780762,
-      "date": "2026-12-05 19:00",
-      "type": "private_cup_group",
-      "typeName": "Northern Lights Tour, Lofoten 2026",
-      "home": false,
-      "opponent": "Egara Run FC",
-      "opponentId": 501432,
-      "goalsFor": 6,
-      "goalsAgainst": 1,
-      "result": "V"
-    },
-    {
-      "id": 1639169047,
-      "date": "2026-12-05 19:00",
-      "type": "friendly",
-      "typeName": "",
-      "home": false,
-      "opponent": "Olympic CF",
-      "opponentId": 161268,
-      "goalsFor": 0,
-      "goalsAgainst": 10,
-      "result": "F"
-    },
-    {
-      "id": 1639070799,
-      "date": "2026-12-05 19:00",
-      "type": "private_cup_group",
-      "typeName": "Angels Cup, Gothenburg 2026",
-      "home": false,
-      "opponent": "CD Municipal",
-      "opponentId": 857091,
-      "goalsFor": 4,
-      "goalsAgainst": 1,
-      "result": "V"
-    },
-    {
-      "id": 1638973363,
-      "date": "2026-12-05 17:45",
-      "type": "u21_world_league",
-      "typeName": "div4.81",
-      "home": true,
-      "opponent": "Vila Ema Ravens",
-      "opponentId": 214298,
-      "goalsFor": 13,
-      "goalsAgainst": 0,
-      "result": "V"
-    },
-    {
-      "id": 1638849061,
-      "date": "2026-12-05 15:00",
-      "type": "friendly_series",
-      "typeName": "[S.82] - S.100 ed.3",
-      "home": false,
-      "opponent": "Traslirarna FF",
-      "opponentId": 5717,
-      "goalsFor": 3,
-      "goalsAgainst": 0,
-      "result": "V"
-    },
-    {
-      "id": 1638298936,
-      "date": "2026-12-05 14:00",
-      "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7299",
-      "home": false,
-      "opponent": "ΜΠΑΡΤΣΑ",
-      "opponentId": 104748,
-      "goalsFor": 5,
-      "goalsAgainst": 0,
-      "result": "V"
-    },
-    {
-      "id": 1638538601,
-      "date": "2026-12-05 13:00",
-      "type": "friendly_series",
-      "typeName": "PPJ U18.01 extra",
-      "home": true,
-      "opponent": "Baldur’s Gate",
-      "opponentId": 38299,
-      "goalsFor": 8,
-      "goalsAgainst": 0,
-      "result": "V"
-    },
-    {
-      "id": 1638881212,
-      "date": "2026-12-05 12:30",
-      "type": "world_league",
-      "typeName": "div1.1",
-      "home": true,
-      "opponent": "Real Racing Club",
-      "opponentId": 968319,
-      "goalsFor": 2,
-      "goalsAgainst": 4,
-      "result": "F"
-    },
-    {
-      "id": 1639020884,
-      "date": "2026-12-05 11:00",
-      "type": "u23_world_league",
-      "typeName": "div5.100",
-      "home": false,
-      "opponent": "Veteranos",
-      "opponentId": 171564,
-      "goalsFor": 5,
-      "goalsAgainst": 0,
-      "result": "V"
-    },
-    {
-      "id": 1639169046,
-      "date": "2026-12-05 11:00",
-      "type": "friendly",
-      "typeName": "",
-      "home": true,
-      "opponent": "Olympic CF",
-      "opponentId": 161268,
-      "goalsFor": 0,
-      "goalsAgainst": 4,
-      "result": "F"
-    },
-    {
-      "id": 1638846126,
-      "date": "2026-12-05 11:00",
-      "type": "friendly_series",
-      "typeName": "U-18 Top Elo",
-      "home": false,
-      "opponent": "TED",
-      "opponentId": 71715,
-      "goalsFor": 1,
-      "goalsAgainst": 1,
-      "result": "O"
-    },
-    {
-      "id": 1638921347,
-      "date": "2026-12-05 10:15",
-      "type": "u18_world_league",
-      "typeName": "Top Series",
-      "home": true,
-      "opponent": "Deportivo Balvanera",
-      "opponentId": 131448,
-      "goalsFor": 3,
-      "goalsAgainst": 2,
-      "result": "V"
-    },
-    {
-      "id": 1638849053,
-      "date": "2026-12-05 09:00",
-      "type": "friendly_series",
-      "typeName": "[S.82] - S.100 ed.3",
-      "home": true,
-      "opponent": "Lisas Fluffiga Hobbitar",
-      "opponentId": 38433,
-      "goalsFor": 4,
-      "goalsAgainst": 0,
-      "result": "V"
-    },
-    {
-      "id": 1639164760,
-      "date": "2026-12-04 19:00",
-      "type": "friendly",
-      "typeName": "",
-      "home": true,
-      "opponent": "Cambaratiba",
-      "opponentId": 234353,
-      "goalsFor": 6,
-      "goalsAgainst": 0,
-      "result": "V"
-    },
-    {
-      "id": 1638780758,
-      "date": "2026-12-04 19:00",
-      "type": "private_cup_group",
-      "typeName": "Northern Lights Tour, Lofoten 2026",
-      "home": true,
-      "opponent": "SS SuperSonics",
-      "opponentId": 403373,
-      "goalsFor": 1,
-      "goalsAgainst": 2,
-      "result": "F"
     }
   ],
   "upcoming": [
-    {
-      "id": 1639180701,
-      "date": "2026-12-13 04:00",
-      "type": "friendly_series",
-      "typeName": "『八盟·总决赛』",
-      "home": true,
-      "opponent": "☆战国☆阎王坐镇山河静☣FCB ☣",
-      "opponentId": 693236,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
-      "id": 1638849181,
-      "date": "2026-12-13 09:00",
-      "type": "friendly_series",
-      "typeName": "[S.82] - S.100 ed.3",
-      "home": true,
-      "opponent": "Traslirarna FF",
-      "opponentId": 5717,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
-      "id": 1638921393,
-      "date": "2026-12-13 10:00",
-      "type": "u18_world_league",
-      "typeName": "Top Series",
-      "home": false,
-      "opponent": "Fluminense Football Club",
-      "opponentId": 276402,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
-      "id": 1638846188,
-      "date": "2026-12-13 11:00",
-      "type": "friendly_series",
-      "typeName": "U-18 Top Elo",
-      "home": true,
-      "opponent": "MAFFIAN",
-      "opponentId": 39827,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
-      "id": 1639020929,
-      "date": "2026-12-13 11:30",
-      "type": "u23_world_league",
-      "typeName": "div5.100",
-      "home": false,
-      "opponent": "Asamblea",
-      "opponentId": 131055,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
-      "id": 1638881261,
-      "date": "2026-12-13 11:30",
-      "type": "world_league",
-      "typeName": "div1.1",
-      "home": false,
-      "opponent": "✠ Lauta ✠ Army ✠",
-      "opponentId": 954230,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
-      "id": 1639180710,
-      "date": "2026-12-13 12:00",
-      "type": "friendly_series",
-      "typeName": "『八盟·总决赛』",
-      "home": false,
-      "opponent": "【AC】★御剑堂★人生海海，山山而川，不过尔尔",
-      "opponentId": 681855,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
-      "id": 1638973412,
-      "date": "2026-12-13 12:30",
-      "type": "u21_world_league",
-      "typeName": "div4.81",
-      "home": false,
-      "opponent": "Galacticos FC",
-      "opponentId": 1292704,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
-      "id": 1636825342,
-      "date": "2026-12-13 12:45",
-      "type": "u21_league",
-      "typeName": "div2.9",
-      "home": true,
-      "opponent": "Ronnys Tigrar",
-      "opponentId": 66046,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
-      "id": 1638538667,
-      "date": "2026-12-13 13:00",
-      "type": "friendly_series",
-      "typeName": "PPJ U18.01 extra",
-      "home": false,
-      "opponent": "KS Olimpia Warszawa",
-      "opponentId": 408700,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
-      "id": 1639482914,
-      "date": "2026-12-13 14:00",
-      "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7324",
-      "home": false,
-      "opponent": "Newcastle United",
-      "opponentId": 380919,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
-      "id": 1639513288,
-      "date": "2026-12-13 14:00",
-      "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7334",
-      "home": false,
-      "opponent": "Pagos FC",
-      "opponentId": 1254429,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
-      "id": 1638849183,
-      "date": "2026-12-13 15:00",
-      "type": "friendly_series",
-      "typeName": "[S.82] - S.100 ed.3",
-      "home": false,
-      "opponent": "Anabolic Homegrown Boys",
-      "opponentId": 27151,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
-      "id": 1639239811,
-      "date": "2026-12-13 15:00",
-      "type": "cup_group",
-      "typeName": "U23 Season Break Cup - S100",
-      "home": false,
-      "opponent": "Avcı Team",
-      "opponentId": 940495,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
-      "id": 1636868917,
-      "date": "2026-12-13 15:15",
-      "type": "u23_league",
-      "typeName": "div3.9",
-      "home": false,
-      "opponent": "Järfälla FC",
-      "opponentId": 12388,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
-      "id": 1628445627,
-      "date": "2026-12-13 16:15",
-      "type": "league",
-      "typeName": "Allsvenskan",
-      "home": true,
-      "opponent": "Robíño Football Club",
-      "opponentId": 2403,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
-      "id": 1639251873,
-      "date": "2026-12-13 17:00",
-      "type": "cup_group",
-      "typeName": "U18 Season Break Cup - S100",
-      "home": false,
-      "opponent": "PIAUÍ FC",
-      "opponentId": 270108,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
     {
       "id": 1636782147,
       "date": "2026-12-13 18:00",
@@ -5775,18 +5631,6 @@
       "result": null
     },
     {
-      "id": 1639742333,
-      "date": "2026-12-14 12:00",
-      "type": "cup_playoff",
-      "typeName": "U18 Generations Cup 55-100 - Season 100",
-      "home": true,
-      "opponent": "Lupere FC",
-      "opponentId": 229885,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
       "id": 1639180725,
       "date": "2026-12-14 12:00",
       "type": "friendly_series",
@@ -5794,6 +5638,18 @@
       "home": false,
       "opponent": "『挑战者』武汉江岸区江滩足球队",
       "opponentId": 695624,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 1639742333,
+      "date": "2026-12-14 12:00",
+      "type": "cup_playoff",
+      "typeName": "U18 Generations Cup 55-100 - Season 100",
+      "home": true,
+      "opponent": "Lupere FC",
+      "opponentId": 229885,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -5811,18 +5667,6 @@
       "result": null
     },
     {
-      "id": 1639482923,
-      "date": "2026-12-14 14:00",
-      "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7324",
-      "home": true,
-      "opponent": "Team Rocco",
-      "opponentId": 64115,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
       "id": 1639513296,
       "date": "2026-12-14 14:00",
       "type": "friendly_series",
@@ -5835,13 +5679,13 @@
       "result": null
     },
     {
-      "id": 1639239815,
-      "date": "2026-12-14 15:00",
-      "type": "cup_group",
-      "typeName": "U23 Season Break Cup - S100",
+      "id": 1639482923,
+      "date": "2026-12-14 14:00",
+      "type": "friendly_series",
+      "typeName": "[Pool] U18 - Daily #7324",
       "home": true,
-      "opponent": "Fajna Paczka Kiwaczka II",
-      "opponentId": 392505,
+      "opponent": "Team Rocco",
+      "opponentId": 64115,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -5854,6 +5698,18 @@
       "home": false,
       "opponent": "Wargön",
       "opponentId": 70086,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 1639239815,
+      "date": "2026-12-14 15:00",
+      "type": "cup_group",
+      "typeName": "U23 Season Break Cup - S100",
+      "home": true,
+      "opponent": "Fajna Paczka Kiwaczka II",
+      "opponentId": 392505,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -5883,13 +5739,13 @@
       "result": null
     },
     {
-      "id": 1639206522,
+      "id": 1639229194,
       "date": "2026-12-14 19:00",
-      "type": "private_cup_group",
-      "typeName": "Headquarters Cup, Linköping 2026",
+      "type": "cup_group",
+      "typeName": "Season Break Cup - S100",
       "home": true,
-      "opponent": "Paso FC",
-      "opponentId": 473653,
+      "opponent": "SAFRANBOLU ⚜️",
+      "opponentId": 903322,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -5907,13 +5763,13 @@
       "result": null
     },
     {
-      "id": 1639229194,
+      "id": 1639206522,
       "date": "2026-12-14 19:00",
-      "type": "cup_group",
-      "typeName": "Season Break Cup - S100",
+      "type": "private_cup_group",
+      "typeName": "Headquarters Cup, Linköping 2026",
       "home": true,
-      "opponent": "SAFRANBOLU ⚜️",
-      "opponentId": 903322,
+      "opponent": "Paso FC",
+      "opponentId": 473653,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -6063,18 +5919,6 @@
       "result": null
     },
     {
-      "id": 1639251882,
-      "date": "2026-12-15 17:00",
-      "type": "cup_group",
-      "typeName": "U18 Season Break Cup - S100",
-      "home": true,
-      "opponent": "Exército Português",
-      "opponentId": 1145071,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
       "id": 1639094900,
       "date": "2026-12-15 17:00",
       "type": "cup_group",
@@ -6082,6 +5926,18 @@
       "home": true,
       "opponent": "Cuerva fc ...... a tope",
       "opponentId": 130335,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 1639251882,
+      "date": "2026-12-15 17:00",
+      "type": "cup_group",
+      "typeName": "U18 Season Break Cup - S100",
+      "home": true,
+      "opponent": "Exército Português",
+      "opponentId": 1145071,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -6111,18 +5967,6 @@
       "result": null
     },
     {
-      "id": 1639229198,
-      "date": "2026-12-15 19:00",
-      "type": "cup_group",
-      "typeName": "Season Break Cup - S100",
-      "home": false,
-      "opponent": "Suur-Savon Palloseura",
-      "opponentId": 95311,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
       "id": 1639070820,
       "date": "2026-12-15 19:00",
       "type": "private_cup_group",
@@ -6130,6 +5974,18 @@
       "home": true,
       "opponent": "Dachshund FC",
       "opponentId": 429513,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 1639229198,
+      "date": "2026-12-15 19:00",
+      "type": "cup_group",
+      "typeName": "Season Break Cup - S100",
+      "home": false,
+      "opponent": "Suur-Savon Palloseura",
+      "opponentId": 95311,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -6339,18 +6195,6 @@
       "result": null
     },
     {
-      "id": 1639020954,
-      "date": "2026-12-17 12:00",
-      "type": "u23_world_league",
-      "typeName": "div5.100",
-      "home": false,
-      "opponent": "FK Vidlákov",
-      "opponentId": 352151,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
       "id": 1639180776,
       "date": "2026-12-17 12:00",
       "type": "friendly_series",
@@ -6358,6 +6202,18 @@
       "home": false,
       "opponent": "Sundens BK",
       "opponentId": 47539,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 1639020954,
+      "date": "2026-12-17 12:00",
+      "type": "u23_world_league",
+      "typeName": "div5.100",
+      "home": false,
+      "opponent": "FK Vidlákov",
+      "opponentId": 352151,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -6651,18 +6507,6 @@
       "result": null
     },
     {
-      "id": 1639482962,
-      "date": "2026-12-19 14:00",
-      "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7324",
-      "home": true,
-      "opponent": "Juoksengi",
-      "opponentId": 17510,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
       "id": 1639513337,
       "date": "2026-12-19 14:00",
       "type": "friendly_series",
@@ -6670,6 +6514,18 @@
       "home": false,
       "opponent": "◇Mz.梦◆Parma Calcio 1913",
       "opponentId": 574092,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 1639482962,
+      "date": "2026-12-19 14:00",
+      "type": "friendly_series",
+      "typeName": "[Pool] U18 - Daily #7324",
+      "home": true,
+      "opponent": "Juoksengi",
+      "opponentId": 17510,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -6891,18 +6747,6 @@
       "result": null
     },
     {
-      "id": 1638973460,
-      "date": "2026-12-21 12:00",
-      "type": "u21_world_league",
-      "typeName": "div4.81",
-      "home": true,
-      "opponent": "Frontera AFC",
-      "opponentId": 440348,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
       "id": 1639180837,
       "date": "2026-12-21 12:00",
       "type": "friendly_series",
@@ -6910,6 +6754,18 @@
       "home": false,
       "opponent": "≮王者归来≯不花",
       "opponentId": 664640,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 1638973460,
+      "date": "2026-12-21 12:00",
+      "type": "u21_world_league",
+      "typeName": "div4.81",
+      "home": true,
+      "opponent": "Frontera AFC",
+      "opponentId": 440348,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -7095,18 +6951,6 @@
       "result": null
     },
     {
-      "id": 1639513366,
-      "date": "2026-12-23 14:00",
-      "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7334",
-      "home": false,
-      "opponent": "Star State Warriors",
-      "opponentId": 801863,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
       "id": 1639482994,
       "date": "2026-12-23 14:00",
       "type": "friendly_series",
@@ -7114,6 +6958,18 @@
       "home": true,
       "opponent": "12 Monkeys",
       "opponentId": 101966,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 1639513366,
+      "date": "2026-12-23 14:00",
+      "type": "friendly_series",
+      "typeName": "[Pool] U18 - Daily #7334",
+      "home": false,
+      "opponent": "Star State Warriors",
+      "opponentId": 801863,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -7131,18 +6987,6 @@
       "result": null
     },
     {
-      "id": 1639483003,
-      "date": "2026-12-24 14:00",
-      "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7324",
-      "home": false,
-      "opponent": "VfL Wolfsburg",
-      "opponentId": 31411,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
       "id": 1639513375,
       "date": "2026-12-24 14:00",
       "type": "friendly_series",
@@ -7150,6 +6994,18 @@
       "home": true,
       "opponent": "Hermanö Oilers",
       "opponentId": 50689,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 1639483003,
+      "date": "2026-12-24 14:00",
+      "type": "friendly_series",
+      "typeName": "[Pool] U18 - Daily #7324",
+      "home": false,
+      "opponent": "VfL Wolfsburg",
+      "opponentId": 31411,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -7239,18 +7095,6 @@
       "result": null
     },
     {
-      "id": 1639513395,
-      "date": "2026-12-26 14:00",
-      "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7334",
-      "home": true,
-      "opponent": "Bigote",
-      "opponentId": 994547,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
       "id": 1639483017,
       "date": "2026-12-26 14:00",
       "type": "friendly_series",
@@ -7258,6 +7102,18 @@
       "home": true,
       "opponent": "Gotnord",
       "opponentId": 153716,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 1639513395,
+      "date": "2026-12-26 14:00",
+      "type": "friendly_series",
+      "typeName": "[Pool] U18 - Daily #7334",
+      "home": true,
+      "opponent": "Bigote",
+      "opponentId": 994547,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -7323,18 +7179,6 @@
       "result": null
     },
     {
-      "id": 1639513408,
-      "date": "2026-12-28 14:00",
-      "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7334",
-      "home": true,
-      "opponent": "Pagos FC",
-      "opponentId": 1254429,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
       "id": 1639483034,
       "date": "2026-12-28 14:00",
       "type": "friendly_series",
@@ -7342,6 +7186,18 @@
       "home": true,
       "opponent": "Newcastle United",
       "opponentId": 380919,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 1639513408,
+      "date": "2026-12-28 14:00",
+      "type": "friendly_series",
+      "typeName": "[Pool] U18 - Daily #7334",
+      "home": true,
+      "opponent": "Pagos FC",
+      "opponentId": 1254429,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -7431,18 +7287,6 @@
       "result": null
     },
     {
-      "id": 1639513430,
-      "date": "2026-12-30 14:00",
-      "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7334",
-      "home": true,
-      "opponent": "Gullbergs Kaj",
-      "opponentId": 35470,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
       "id": 1639483051,
       "date": "2026-12-30 14:00",
       "type": "friendly_series",
@@ -7455,13 +7299,13 @@
       "result": null
     },
     {
-      "id": 1639513438,
-      "date": "2026-12-31 14:00",
+      "id": 1639513430,
+      "date": "2026-12-30 14:00",
       "type": "friendly_series",
       "typeName": "[Pool] U18 - Daily #7334",
-      "home": false,
-      "opponent": "As Melfi 1929",
-      "opponentId": 770913,
+      "home": true,
+      "opponent": "Gullbergs Kaj",
+      "opponentId": 35470,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -7474,6 +7318,18 @@
       "home": true,
       "opponent": "Barnten",
       "opponentId": 854068,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 1639513438,
+      "date": "2026-12-31 14:00",
+      "type": "friendly_series",
+      "typeName": "[Pool] U18 - Daily #7334",
+      "home": false,
+      "opponent": "As Melfi 1929",
+      "opponentId": 770913,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -7503,18 +7359,6 @@
       "result": null
     },
     {
-      "id": 1639483067,
-      "date": "2027-01-01 14:00",
-      "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7324",
-      "home": false,
-      "opponent": "Nytäppet Fc",
-      "opponentId": 18346,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
       "id": 1639513439,
       "date": "2027-01-01 14:00",
       "type": "friendly_series",
@@ -7522,6 +7366,18 @@
       "home": true,
       "opponent": "Violent Waves",
       "opponentId": 138887,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 1639483067,
+      "date": "2027-01-01 14:00",
+      "type": "friendly_series",
+      "typeName": "[Pool] U18 - Daily #7324",
+      "home": false,
+      "opponent": "Nytäppet Fc",
+      "opponentId": 18346,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -7575,18 +7431,6 @@
       "result": null
     },
     {
-      "id": 1639483082,
-      "date": "2027-01-03 14:00",
-      "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7324",
-      "home": false,
-      "opponent": "Juoksengi",
-      "opponentId": 17510,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
       "id": 1639513458,
       "date": "2027-01-03 14:00",
       "type": "friendly_series",
@@ -7594,6 +7438,18 @@
       "home": true,
       "opponent": "◇Mz.梦◆Parma Calcio 1913",
       "opponentId": 574092,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 1639483082,
+      "date": "2027-01-03 14:00",
+      "type": "friendly_series",
+      "typeName": "[Pool] U18 - Daily #7324",
+      "home": false,
+      "opponent": "Juoksengi",
+      "opponentId": 17510,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -7623,18 +7479,6 @@
       "result": null
     },
     {
-      "id": 1639483096,
-      "date": "2027-01-05 14:00",
-      "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7324",
-      "home": false,
-      "opponent": "东方环宇股份队",
-      "opponentId": 677101,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
       "id": 1639513475,
       "date": "2027-01-05 14:00",
       "type": "friendly_series",
@@ -7647,13 +7491,13 @@
       "result": null
     },
     {
-      "id": 1639513481,
-      "date": "2027-01-06 14:00",
+      "id": 1639483096,
+      "date": "2027-01-05 14:00",
       "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7334",
+      "typeName": "[Pool] U18 - Daily #7324",
       "home": false,
-      "opponent": "Twierdza Wroclaw",
-      "opponentId": 414406,
+      "opponent": "东方环宇股份队",
+      "opponentId": 677101,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -7666,6 +7510,18 @@
       "home": true,
       "opponent": "Base Flamengo",
       "opponentId": 1172570,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 1639513481,
+      "date": "2027-01-06 14:00",
+      "type": "friendly_series",
+      "typeName": "[Pool] U18 - Daily #7334",
+      "home": false,
+      "opponent": "Twierdza Wroclaw",
+      "opponentId": 414406,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null
@@ -7695,18 +7551,6 @@
       "result": null
     },
     {
-      "id": 1639513496,
-      "date": "2027-01-08 14:00",
-      "type": "friendly_series",
-      "typeName": "[Pool] U18 - Daily #7334",
-      "home": false,
-      "opponent": "Hermanö Oilers",
-      "opponentId": 50689,
-      "goalsFor": null,
-      "goalsAgainst": null,
-      "result": null
-    },
-    {
       "id": 1639483123,
       "date": "2027-01-08 14:00",
       "type": "friendly_series",
@@ -7714,6 +7558,18 @@
       "home": true,
       "opponent": "VfL Wolfsburg",
       "opponentId": 31411,
+      "goalsFor": null,
+      "goalsAgainst": null,
+      "result": null
+    },
+    {
+      "id": 1639513496,
+      "date": "2027-01-08 14:00",
+      "type": "friendly_series",
+      "typeName": "[Pool] U18 - Daily #7334",
+      "home": false,
+      "opponent": "Hermanö Oilers",
+      "opponentId": 50689,
       "goalsFor": null,
       "goalsAgainst": null,
       "result": null

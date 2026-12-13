@@ -7,9 +7,9 @@
     "home": true,
     "opponent": "Robíño Football Club",
     "opponentId": 2403,
-    "goalsFor": null,
-    "goalsAgainst": null,
-    "result": null
+    "goalsFor": 5,
+    "goalsAgainst": 2,
+    "result": "V"
   },
   {
     "id": 1628445621,
