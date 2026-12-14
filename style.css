@@ -533,7 +533,9 @@ figcaption { font-weight: 600; margin: 32px 0 10px; }
 .subio .out i { color: #c0392b; }
 .lineup li.best { background: color-mix(in srgb, #c9971c 14%, transparent); }
 .lineup .star { color: #c9971c; font-style: normal; margin-left: 4px; }
-.apill { display: inline-block; font-size: .68rem; font-weight: 800; color: var(--green); border: 1.5px solid var(--green); border-radius: 999px; padding: 0 5px; line-height: 1.35; margin-left: 4px; }
+.lineup .apill { display: inline-flex; align-items: center; gap: 3px; color: var(--green); border: 1.5px solid var(--green); border-radius: 999px; padding: 0 7px 0 4px; font-weight: 800; font-size: .78rem; line-height: 1.45; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.mcol:not(.ours) .lineup .apill { color: #2e2a24; border-color: #2e2a24; }
+.apill .ico-ast { width: 14px; height: 14px; display: block; fill: currentColor; stroke: currentColor; }
 .board small.muted { color: var(--muted); font-weight: 400; font-size: .75rem; }
 @media (max-width: 760px) { .mstats { grid-template-columns: 1fr; } }
 .board li.muted { display: block; color: var(--muted); }

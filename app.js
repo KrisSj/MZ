@@ -147,6 +147,8 @@ function matchItem(m, upcoming = false, ctx = "") {
 }
 
 /* ---------- Matchdetaljer (från match_info.php) ---------- */
+// Assist: en boll som passas iväg (boll till vänster, pil åt höger), centrerad i rutan.
+const ASSIST_ICON = '<svg viewBox="0 0 16 16" class="ico-ast" aria-label="assist"><circle cx="4" cy="8" r="2.6"/><path d="M8 8h6M11.4 5.4 14 8l-2.6 2.6" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const GOAL_ICON = '<svg viewBox="0 0 16 16" class="ico-goal" aria-label="mål"><circle cx="8" cy="8" r="6.6"/><path d="M8 5.2 10.7 7.1 9.7 10.2H6.3L5.3 7.1Z"/></svg>';
 const card = (c) => `<span class="ico-card ${c}" aria-label="${c === "red" ? "rött kort" : "gult kort"}"></span>`;
 
@@ -165,7 +167,7 @@ function renderMatchDetail(m) {
       isBest(t, p) ? '<em class="star" title="Matchens spelare enligt ManagerZone">★</em>' : ""}${
       p.own ? '<em class="og">självmål</em>' : ""}</span><span class="ic">${
       p.goals ? `<span class="gpill" aria-label="${p.goals} mål">${GOAL_ICON}${p.goals}</span>` : ""}${
-      pst(p)?.assists ? `<span class="apill" title="${pst(p).assists} målgivande passning${pst(p).assists > 1 ? "ar" : ""}">A${pst(p).assists > 1 ? pst(p).assists : ""}</span>` : ""}${
+      pst(p)?.assists ? `<span class="apill" title="${pst(p).assists} målgivande passning${pst(p).assists > 1 ? "ar" : ""}">${ASSIST_ICON}${pst(p).assists}</span>` : ""}${
       p.yellow ? card("yellow").repeat(p.yellow) : ""}${p.red ? card("red") : ""}</span></li>`).join("");
   const col = (t) => `
     <div class="mcol${t.id === ourId ? " ours" : ""}">
@@ -277,7 +279,7 @@ function seasonPlayers(played, ourId) {
     if (!us) continue;
     for (const p of us.players) {
       const r = map.get(p.id) ?? { id: p.id, name: p.name, shirt: p.shirt, apps: 0, goals: 0, yellow: 0, red: 0,
-        assists: 0, passes: 0, lost: 0, saves: 0, gk: false, clean: 0 };
+        assists: 0, passes: 0, lost: 0, saves: 0, gk: false, clean: 0, ga: 0 };
       r.apps++; r.goals += p.goals; r.yellow += p.yellow; r.red += p.red;
       const x = state.mstats?.[m.id]?.players?.[String(p.id)];
       if (x) {
@@ -289,6 +291,7 @@ function seasonPlayers(played, ourId) {
           r.gk = true;
           const them = d.teams.find((t) => t.id !== us.id);
           if (them && them.goals === 0) r.clean++;
+          r.ga += them?.goals ?? 0;
         }
       }
       map.set(p.id, r);
@@ -402,10 +405,12 @@ const BALL = '<img src="assets/ball.png" alt="" width="10" height="10">';
 function seasonLine(p) {
   const r = state.season?.get(p.id);
   const hasStats = Object.keys(state.mstats ?? {}).length > 0;
-  // Matcher på en rad och säsongens siffror på nästa, så att allt får plats i det smala kortet.
-  const apps = `<span>Allsvenskan <b>${r?.apps ?? 0}</b> matcher</span>`;
-  if (r?.gk) return `${apps}<span><b>${r.saves}</b> räddningar · <b>${r.clean}</b> hållna nollor</span>`;
-  return `${apps}<span><b>${r?.goals ?? 0}</b> mål${hasStats ? ` · <b>${r?.assists ?? 0}</b> assist` : ""}</span>`;
+  // Målvakter: räddningsprocent = räddningar / (räddningar + insläppta mål) i matcherna de spelade.
+  if (r?.gk) {
+    const shots = r.saves + r.ga;
+    return `<span>Allsvenskan <b>${r.apps}</b> matcher · <b>${shots ? Math.round((100 * r.saves) / shots) : 0} %</b> räddningar</span>`;
+  }
+  return `<span>Allsvenskan <b>${r?.apps ?? 0}</b> matcher · <b>${r?.goals ?? 0}</b> mål${hasStats ? ` · <b>${r?.assists ?? 0}</b> assist` : ""}</span>`;
 }
 
 function skillRows(s) {
