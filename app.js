@@ -213,9 +213,11 @@ function matchStatsBlock(ms, home, away, ourId, d) {
   ];
   const side = (t) => (t.id === ourId ? "ours" : "them");
   const bars = rows.map(([label, h, a, unit = "", hn = h, an = a]) => {
-    const hp = Math.round((hn / ((hn + an) || 1)) * 100) || 50;
+    // Stapeln delas efter värdena (flex-grow). En sida med 0 ritas inte, 0–0 blir en neutral stapel.
+    const seg = (t, v) => (v > 0 ? `<i class="${side(t)}" style="flex-grow:${v}"></i>` : "");
+    const bar = hn + an > 0 ? seg(home, hn) + seg(away, an) : '<i class="none" style="flex-grow:1"></i>';
     return `<li><span class="sv${hn > an ? " lead" : ""}">${h}${unit}</span><span class="sl">${label}</span><span class="sv r${an > hn ? " lead" : ""}">${a}${unit}</span>
-      <span class="sbar"><i class="${side(home)}" style="width:${hp}%"></i><i class="${side(away)}" style="width:${100 - hp}%"></i></span></li>`;
+      <span class="sbar">${bar}</span></li>`;
   }).join("");
   const names = new Map(d.teams.flatMap((t) => t.players.map((p) => [String(p.id), p.name])));
   const name = (pid) => esc(names.get(String(pid)) ?? "–");
@@ -231,7 +233,8 @@ function matchStatsBlock(ms, home, away, ourId, d) {
     return `<li class="${isHome ? "h" : "a"} ${e.type}${String(e.team) === String(ourId) ? " ours" : ""}"><span class="tmin">${e.min}'</span><span class="ttxt">${txt}</span></li>`;
   }).join("");
   return `<div class="mstats">
-    <div class="mpanel"><div class="mlabel">Matchstatistik</div><ul class="sbars">${bars}</ul></div>
+    <div class="mpanel"><div class="mlabel">Matchstatistik</div>
+      <div class="skey"><span class="${side(home)}"><i></i>${esc(home.name)}</span><span class="${side(away)}">${esc(away.name)}<i></i></span></div><ul class="sbars">${bars}</ul></div>
     <div class="mpanel"><div class="mlabel">Händelser</div><ol class="tline">${ev}</ol></div>
   </div>`;
 }
