@@ -402,8 +402,10 @@ const BALL = '<img src="assets/ball.png" alt="" width="10" height="10">';
 function seasonLine(p) {
   const r = state.season?.get(p.id);
   const hasStats = Object.keys(state.mstats ?? {}).length > 0;
-  if (r?.gk) return `<span>Allsvenskan <b>${r.apps}</b> matcher · <b>${r.saves}</b> räddningar · <b>${r.clean}</b> hållna nollor</span>`;
-  return `<span>Allsvenskan <b>${r?.apps ?? 0}</b> matcher · <b>${r?.goals ?? 0}</b> mål${hasStats ? ` · <b>${r?.assists ?? 0}</b> assist` : ""}</span>`;
+  // Matcher på en rad och säsongens siffror på nästa, så att allt får plats i det smala kortet.
+  const apps = `<span>Allsvenskan <b>${r?.apps ?? 0}</b> matcher</span>`;
+  if (r?.gk) return `${apps}<span><b>${r.saves}</b> räddningar · <b>${r.clean}</b> hållna nollor</span>`;
+  return `${apps}<span><b>${r?.goals ?? 0}</b> mål${hasStats ? ` · <b>${r?.assists ?? 0}</b> assist` : ""}</span>`;
 }
 
 function skillRows(s) {
