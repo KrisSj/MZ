@@ -226,7 +226,7 @@ function matchStatsBlock(ms, home, away, ourId, d) {
     const isHome = String(e.team) === String(home.id);
     let txt;
     if (e.type === "goal") { isHome ? hg++ : ag++; txt = `<b>${hg}–${ag}</b> ${name(e.pid)}${e.assist ? ` <small>(${name(e.assist)})</small>` : ""}`; }
-    else if (e.type === "sub") txt = `${name(e.pid)} <small>in för ${name(e.out)}</small>`;
+    else if (e.type === "sub") txt = `<span class="subio"><span class="in" title="In"><i aria-label="in">▲</i>${name(e.pid)}</span><span class="out" title="Ut"><i aria-label="ut">▼</i>${name(e.out)}</span></span>`;
     else txt = `<small>Byter till ${esc(TACTIC[e.setting] ?? e.setting)}</small>`;
     return `<li class="${isHome ? "h" : "a"} ${e.type}${String(e.team) === String(ourId) ? " ours" : ""}"><span class="tmin">${e.min}'</span><span class="ttxt">${txt}</span></li>`;
   }).join("");
