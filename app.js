@@ -195,6 +195,22 @@ function renderMatchDetail(m) {
   </div>`;
 }
 
+// Motståndarens färg i staplarna: tröjfärgen från statistikfilen. Är den för lik vår gröna eller för ljus
+// mot den krämvita bakgrunden prövas tröjans andra färg, annars blir det blått.
+const OPP_FALLBACK = "#3f7fbf";
+function opponentColor(t) {
+  const rgb = (h) => (/^[0-9a-f]{6}$/i.test(h ?? "") ? [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)) : null);
+  const ours = rgb("0b6e4f");
+  const ok = (c) => {
+    if (!c) return false;
+    const lum = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+    const dist = Math.hypot(c[0] - ours[0], c[1] - ours[1], c[2] - ours[2]);
+    return lum < 0.78 && dist > 110;
+  };
+  for (const h of [t?.shirt, t?.shirt2]) if (ok(rgb(h))) return `#${h}`;
+  return OPP_FALLBACK;
+}
+
 // Lagstatistik (staplar) och händelser (tidslinje) från matchviewerns statistikfil.
 function matchStatsBlock(ms, home, away, ourId, d) {
   const H = ms.teams[String(home.id)], A = ms.teams[String(away.id)];
@@ -212,6 +228,7 @@ function matchStatsBlock(ms, home, away, ourId, d) {
     ["Löpt sträcka", km(H.distance), km(A.distance), " km", H.distance, A.distance],
   ];
   const side = (t) => (t.id === ourId ? "ours" : "them");
+  const them = home.id === ourId ? A : H;
   const bars = rows.map(([label, h, a, unit = "", hn = h, an = a]) => {
     // Stapeln delas efter värdena (flex-grow). En sida med 0 ritas inte, 0–0 blir en neutral stapel.
     const seg = (t, v) => (v > 0 ? `<i class="${side(t)}" style="flex-grow:${v}"></i>` : "");
@@ -232,7 +249,7 @@ function matchStatsBlock(ms, home, away, ourId, d) {
     else txt = `<small>Byter till ${esc(TACTIC[e.setting] ?? e.setting)}</small>`;
     return `<li class="${isHome ? "h" : "a"} ${e.type}${String(e.team) === String(ourId) ? " ours" : ""}"><span class="tmin">${e.min}'</span><span class="ttxt">${txt}</span></li>`;
   }).join("");
-  return `<div class="mstats">
+  return `<div class="mstats" style="--them:${opponentColor(them)}">
     <div class="mpanel"><div class="mlabel">Matchstatistik</div>
       <div class="skey"><span class="${side(home)}"><i></i>${esc(home.name)}</span><span class="${side(away)}">${esc(away.name)}<i></i></span></div><ul class="sbars">${bars}</ul></div>
     <div class="mpanel"><div class="mlabel">Händelser</div><ol class="tline">${ev}</ol></div>

@@ -34,6 +34,7 @@ export function compactStats(xml) {
       saves: num(s.saves), goodPasses: num(s.goodPasses), interceptedPasses: num(s.interceptedPasses),
       tacklesWon: num(s.tacklesWon), freekicks: num(s.freekicks), corners: num(s.corners),
       distance: Math.round(num(s.distancesCovered)),
+      shirt: t.shirtPriRgb ?? null, shirt2: t.shirtSecRgb ?? null,
     };
     out.best ??= {};
     out.best[t.id] = t.MetaData?.highlight_player_id ?? null;
