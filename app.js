@@ -45,6 +45,7 @@ async function main() {
     getJSON("league.json", null),
   ]);
   state.details = await getJSON("match_details.json", {});
+  state.mstats = await getJSON("match_stats.json", {});
   state.leagueAll = await getJSON("league_all.json", null);
   state.skills = parseSkills(await getText("spelare.txt"));
   setupTheme(config);
@@ -156,10 +157,15 @@ function renderMatchDetail(m) {
   const [home, away] = teams;
   const RESULT = { V: "Vinst", O: "Oavgjort", F: "Förlust" };
   // Målskyttar markeras i spelarlistan: grön rad, orange tröjnummer och en bricka med antal mål.
+  const ms = state.mstats?.[m.id];
+  const pst = (p) => ms?.players?.[String(p.id)];
+  const isBest = (t, p) => ms && String(ms.best?.[String(t.id)]) === String(p.id);
   const lineup = (t) => [...t.players].sort((a, b) => a.shirt - b.shirt).map((p) => `
-    <li class="${p.goals ? "scored" : ""}"><span class="no">${esc(p.shirt)}</span><span class="nm">${esc(p.name)}${
+    <li class="${p.goals ? "scored" : ""}${isBest(t, p) ? " best" : ""}"><span class="no">${esc(p.shirt)}</span><span class="nm">${esc(p.name)}${
+      isBest(t, p) ? '<em class="star" title="Matchens spelare enligt ManagerZone">★</em>' : ""}${
       p.own ? '<em class="og">självmål</em>' : ""}</span><span class="ic">${
       p.goals ? `<span class="gpill" aria-label="${p.goals} mål">${GOAL_ICON}${p.goals}</span>` : ""}${
+      pst(p)?.assists ? `<span class="apill" title="${pst(p).assists} målgivande passning${pst(p).assists > 1 ? "ar" : ""}">A${pst(p).assists > 1 ? pst(p).assists : ""}</span>` : ""}${
       p.yellow ? card("yellow").repeat(p.yellow) : ""}${p.red ? card("red") : ""}</span></li>`).join("");
   const col = (t) => `
     <div class="mcol${t.id === ourId ? " ours" : ""}">
@@ -185,6 +191,48 @@ function renderMatchDetail(m) {
       </div>
     </div>
     <div class="mcols">${col(home)}${col(away)}</div>
+    ${ms ? matchStatsBlock(ms, home, away, ourId, d) : ""}
+  </div>`;
+}
+
+// Lagstatistik (staplar) och händelser (tidslinje) från matchviewerns statistikfil.
+function matchStatsBlock(ms, home, away, ourId, d) {
+  const H = ms.teams[String(home.id)], A = ms.teams[String(away.id)];
+  if (!H || !A) return "";
+  const km = (v) => (v / 1000).toFixed(1).replace(".", ",");
+  const rows = [
+    ["Bollinnehav", H.possession, A.possession, "%"],
+    ["Skott på mål", H.shotsOnGoal, A.shotsOnGoal],
+    ["Skott utanför", H.shotsWide, A.shotsWide],
+    ["Räddningar", H.saves, A.saves],
+    ["Lyckade passningar", H.goodPasses, A.goodPasses],
+    ["Bortslarvade passningar", H.interceptedPasses, A.interceptedPasses],
+    ["Vunna tacklingar", H.tacklesWon, A.tacklesWon],
+    ["Frisparkar", H.freekicks, A.freekicks],
+    ["Löpt sträcka", km(H.distance), km(A.distance), " km", H.distance, A.distance],
+  ];
+  const side = (t) => (t.id === ourId ? "ours" : "them");
+  const bars = rows.map(([label, h, a, unit = "", hn = h, an = a]) => {
+    const hp = Math.round((hn / ((hn + an) || 1)) * 100) || 50;
+    return `<li><span class="sv${hn > an ? " lead" : ""}">${h}${unit}</span><span class="sl">${label}</span><span class="sv r${an > hn ? " lead" : ""}">${a}${unit}</span>
+      <span class="sbar"><i class="${side(home)}" style="width:${hp}%"></i><i class="${side(away)}" style="width:${100 - hp}%"></i></span></li>`;
+  }).join("");
+  const names = new Map(d.teams.flatMap((t) => t.players.map((p) => [String(p.id), p.name])));
+  const name = (pid) => esc(names.get(String(pid)) ?? "–");
+  const TACTIC = { offensive: "offensivt spel", defensive: "defensivt spel", normal: "normalt spel", shortpass: "kortpassningar",
+    longball: "långbollar", wings: "kantspel", counter: "kontringar", passing: "passningsspel" };
+  let hg = 0, ag = 0;
+  const ev = ms.events.map((e) => {
+    const isHome = String(e.team) === String(home.id);
+    let txt;
+    if (e.type === "goal") { isHome ? hg++ : ag++; txt = `<b>${hg}–${ag}</b> ${name(e.pid)}${e.assist ? ` <small>(${name(e.assist)})</small>` : ""}`; }
+    else if (e.type === "sub") txt = `${name(e.pid)} <small>in för ${name(e.out)}</small>`;
+    else txt = `<small>Byter till ${esc(TACTIC[e.setting] ?? e.setting)}</small>`;
+    return `<li class="${isHome ? "h" : "a"} ${e.type}${String(e.team) === String(ourId) ? " ours" : ""}"><span class="tmin">${e.min}'</span><span class="ttxt">${txt}</span></li>`;
+  }).join("");
+  return `<div class="mstats">
+    <div class="mpanel"><div class="mlabel">Matchstatistik</div><ul class="sbars">${bars}</ul></div>
+    <div class="mpanel"><div class="mlabel">Händelser</div><ol class="tline">${ev}</ol></div>
   </div>`;
 }
 
@@ -208,8 +256,19 @@ function seasonPlayers(played, ourId) {
     const us = d?.teams.find((t) => t.id === Number(ourId));
     if (!us) continue;
     for (const p of us.players) {
-      const r = map.get(p.id) ?? { id: p.id, name: p.name, shirt: p.shirt, apps: 0, goals: 0, yellow: 0, red: 0 };
+      const r = map.get(p.id) ?? { id: p.id, name: p.name, shirt: p.shirt, apps: 0, goals: 0, yellow: 0, red: 0,
+        assists: 0, passes: 0, lost: 0, saves: 0, gk: false, clean: 0 };
       r.apps++; r.goals += p.goals; r.yellow += p.yellow; r.red += p.red;
+      const x = state.mstats?.[m.id]?.players?.[String(p.id)];
+      if (x) {
+        r.assists += x.assists; r.passes += x.passes; r.lost += x.lost; r.saves += x.saves;
+        // Målvakt som var med på planen (bänkmålvakter har inga aktioner) och laget släppte inte in något.
+        if (x.gk && x.passes + x.lost + x.saves > 0) {
+          r.gk = true;
+          const them = d.teams.find((t) => t.id !== us.id);
+          if (them && them.goals === 0) r.clean++;
+        }
+      }
       map.set(p.id, r);
     }
   }
@@ -320,7 +379,9 @@ const BALL = '<img src="assets/ball.png" alt="" width="10" height="10">';
 
 function seasonLine(p) {
   const r = state.season?.get(p.id);
-  return `<span>Allsvenskan <b>${r?.apps ?? 0}</b> matcher · <b>${r?.goals ?? 0}</b> mål</span>`;
+  const hasStats = Object.keys(state.mstats ?? {}).length > 0;
+  if (r?.gk) return `<span>Allsvenskan <b>${r.apps}</b> matcher · <b>${r.saves}</b> räddningar · <b>${r.clean}</b> hållna nollor</span>`;
+  return `<span>Allsvenskan <b>${r?.apps ?? 0}</b> matcher · <b>${r?.goals ?? 0}</b> mål${hasStats ? ` · <b>${r?.assists ?? 0}</b> assist` : ""}</span>`;
 }
 
 function skillRows(s) {
@@ -466,7 +527,12 @@ function renderStats({ players, playedAsc }) {
   $("#boards").innerHTML =
     board("Skytteliga", "Mål", top("goals"), (r) => r.goals) +
     leagueBoard(leagueTable(state.leagueAll)) +
-    board("Kort", "Kort", cardsList, (r) => `${r.yellow ? card("yellow") + r.yellow : ""}${r.red ? " " + card("red") + r.red : ""}`);
+    board("Kort", "Kort", cardsList, (r) => `${r.yellow ? card("yellow") + r.yellow : ""}${r.red ? " " + card("red") + r.red : ""}`) +
+    board("Assistliga", "Assist", top("assists"), (r) => r.assists) +
+    board("Poängliga", "M+A", rows.map((r) => ({ ...r, pts: r.goals + r.assists })).filter((r) => r.pts)
+      .sort((a, b) => b.pts - a.pts || b.goals - a.goals).slice(0, 8), (r) => `${r.pts} <small class="muted">${r.goals}+${r.assists}</small>`) +
+    board("Passningssäkerhet", "%", rows.filter((r) => !r.gk && r.passes + r.lost >= 20)
+      .map((r) => ({ ...r, pp: (100 * r.passes) / (r.passes + r.lost) })).sort((a, b) => b.pp - a.pp).slice(0, 8), (r) => `${Math.round(r.pp)} %`);
 
   const css = getComputedStyle(document.documentElement);
   const c = (v) => css.getPropertyValue(v).trim();

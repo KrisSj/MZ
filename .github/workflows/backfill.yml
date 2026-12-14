@@ -45,6 +45,7 @@ jobs:
           if [ -n "$IDS" ]; then node scripts/backfill.mjs --ids "$IDS"
           else node scripts/backfill.mjs "$FROM_ID" "$TO_ID"; fi
       - run: node scripts/match_details.mjs
+      - run: node scripts/match_stats.mjs
       - name: Spara
         run: |
           git config user.name "github-actions[bot]"

@@ -46,6 +46,8 @@ jobs:
         run: node scripts/fetch.mjs
       - if: steps.stop.outputs.run == 'true'
         run: node scripts/match_details.mjs
+      - if: steps.stop.outputs.run == 'true'
+        run: node scripts/match_stats.mjs
       - name: Spara ny data
         if: steps.stop.outputs.run == 'true'
         run: |

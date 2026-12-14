@@ -1,0 +1,38 @@
+name: Hämta matchstatistik
+
+# Kör manuellt: Actions → Hämta matchstatistik → Run workflow.
+# Hämtar matchviewerns statistikfil för varje spelad ligamatch som saknar statistik
+# och sparar den i data/match/<id>-stats.json och data/match_stats.json.
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Hämta om statistiken för alla matcher"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci || npm install
+      - run: node scripts/match_stats.mjs ${{ inputs.force && '--force' || '' }}
+      - name: Spara
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then echo "Ingen ny data."; else
+            git commit -m "Uppdatera matchstatistik"; git push; fi
