@@ -85,15 +85,21 @@ for (const m of league) {
   if (!m.result) continue;
   const file = path(`data/match/${m.id}-stats.json`);
   if (!force && (await exists(file))) continue;
-  const res = await fetch(`https://www.managerzone.com/matchviewer/getMatchFiles.php?type=stats&mid=${m.id}&sport=soccer`,
-    { headers: { "User-Agent": "mz-team-page" } });
-  if (!res.ok) { console.log(`  ${m.id}: HTTP ${res.status}`); continue; }
-  const stats = compactStats(await res.text());
-  if (!stats) { console.log(`  ${m.id}: ingen statistik i svaret`); continue; }
+  // Svaret är ibland tomt eller ofullständigt: försök upp till tre gånger med paus emellan.
+  let stats = null, last = "";
+  for (let attempt = 1; attempt <= 3 && !stats; attempt++) {
+    if (attempt > 1) await sleep(3000 * attempt);
+    const res = await fetch(`https://www.managerzone.com/matchviewer/getMatchFiles.php?type=stats&mid=${m.id}&sport=soccer`,
+      { headers: { "User-Agent": "mz-team-page" } });
+    const body = await res.text();
+    last = `HTTP ${res.status}, ${body.length} tecken: ${body.slice(0, 160).replace(/\s+/g, " ")}`;
+    if (res.ok) stats = compactStats(body);
+  }
+  if (!stats) { console.log(`  ${m.id}: ingen statistik i svaret (${last})`); continue; }
   await writeFile(file, JSON.stringify(stats) + "\n");
   saved++;
   console.log(`  ${m.id} ${m.date} ${m.opponent}: statistik sparad`);
-  await sleep(400);
+  await sleep(1500);
 }
 const all = {};
 for (const f of (await readdir(path("data/match/"))).filter((f) => f.endsWith("-stats.json"))) {
