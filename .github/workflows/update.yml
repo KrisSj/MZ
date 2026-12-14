@@ -34,9 +34,9 @@ jobs:
             echo "run=false" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.stop.outputs.run == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - if: steps.stop.outputs.run == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 20
           cache: npm
@@ -58,5 +58,6 @@ jobs:
             echo "Ingen ny data."
           else
             git commit -m "Uppdatera MZ-data"
+            git pull --rebase
             git push
           fi
