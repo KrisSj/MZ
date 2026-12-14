@@ -265,8 +265,10 @@ function seasonPlayers(played, ourId) {
       const x = state.mstats?.[m.id]?.players?.[String(p.id)];
       if (x) {
         r.assists += x.assists; r.passes += x.passes; r.lost += x.lost; r.saves += x.saves;
-        // Målvakt som var med på planen (bänkmålvakter har inga aktioner) och laget släppte inte in något.
-        if (x.gk && x.passes + x.lost + x.saves > 0) {
+        // Målvakt som var med på planen: startade (de elva första i matchdatan är startelvan)
+        // eller gjorde något efter ett inhopp. Bänkmålvakter räknas inte.
+        const started = us.players.indexOf(p) < 11;
+        if (x.gk && (started || x.passes + x.lost + x.saves > 0)) {
           r.gk = true;
           const them = d.teams.find((t) => t.id !== us.id);
           if (them && them.goals === 0) r.clean++;
