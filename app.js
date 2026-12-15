@@ -48,6 +48,7 @@ async function main() {
   state.mstats = await getJSON("match_stats.json", {});
   state.leagueAll = await getJSON("league_all.json", null);
   state.skills = parseSkills(await getText("spelare.txt"));
+  state.purchase = parsePurchase(await getText("vid_kop.txt"));
   setupTheme(config);
   const minAge = config.min_age ?? 0;
   const type = config.match_type ?? "league";
@@ -72,6 +73,14 @@ async function main() {
   renderChrome(team);
   renderStart(data);
   renderResults(data);
+  // Spelarkortet: växla mellan "Nu" och "Vid köp" (bara en klass på kortet, inget ritas om).
+  $("#squad").addEventListener("click", (e) => {
+    const btn = e.target.closest(".pt-view button");
+    if (!btn) return;
+    const tile = btn.closest(".ptile");
+    tile.classList.toggle("show-buy", btn.dataset.view === "buy");
+    tile.querySelectorAll(".pt-view button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+  });
   setupMatchToggles(() => { renderStart(data); renderResults(data); });
   renderPlayers();
   setupNav(() => renderStats(data));
@@ -392,6 +401,27 @@ function parseSkills(text) {
   return out;
 }
 
+// Läser data/vid_kop.txt: hur spelare såg ut när de köptes. Samma format som spelare.txt men utan
+// länk, så varje block är tröjnummer, namn, värde, lön och sedan ålder, födelsesäsong och 13 attribut.
+// Kopplas till dagens spelare via namnet (tröjnumret kan ha ändrats sedan köpet).
+function parsePurchase(text) {
+  const out = new Map();
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  for (let i = 0; i + 4 < lines.length; i++) {
+    if (!/^\d{1,3}$/.test(lines[i]) || /\d/.test(lines[i + 1])) continue;
+    const money = (l) => Number(l.replace(/\D/g, ""));
+    const vals = [...lines[i + 4].matchAll(/\d+/g)].map((m) => Number(m[0]));
+    if (vals.length < 15) continue;
+    const skills = SKILLS.map((label, k) => ({ label, value: Math.min(10, vals[2 + k]), max: null }));
+    out.set(lines[i + 1].toLowerCase(), {
+      shirt: Number(lines[i]), value: money(lines[i + 2]), salary: money(lines[i + 3]), age: vals[0], skills,
+      total: skills.filter((k) => !NEVER_MAX.has(k.label)).reduce((a, k) => a + k.value, 0),
+    });
+    i += 4;
+  }
+  return out;
+}
+
 /* ---------- Truppen: spelare per roll (roller per tröjnummer i config.json → positions) ---------- */
 const ROLES = [
   ["gk", "Målvakt"],
@@ -421,24 +451,34 @@ function skillRows(s) {
 
 function playerTile(p) {
   const s = state.skills.get(p.id);
+  const buy = state.purchase?.get(String(p.name).toLowerCase());
   const cur = state.currency ? " " + state.currency : "";
   // Pensioneras efter säsongen (config.json "retiring", tröjnummer): liten röd flik ovanför numret.
   const retiring = state.retiring.includes(p.shirtNo)
     ? '<span class="pt-retire" title="Pensioneras efter säsongen" aria-label="Pensioneras efter säsongen">P</span>' : "";
   const mvp = mvpPlayer()?.id === p.id
     ? '<span class="pt-mvp" title="Säsongens MVP">MVP</span>' : "";
-  return `<article class="ptile${mvp ? " is-mvp" : ""}">${retiring}${mvp}
+  return `<article class="ptile${mvp ? " is-mvp" : ""}${buy ? " has-buy" : ""}">${retiring}${mvp}
     <header class="pt-head">
       <span class="pt-no">${esc(p.shirtNo ?? "")}</span>
       <div class="pt-name">
         <b title="${esc(p.name)}">${esc(p.name)}</b>
-        <small>${flagIcon(p.country)}${esc(p.age ?? "–")} år · ${esc(p.value != null ? compact(p.value) + cur : "–")}${
+        <small class="v-now">${flagIcon(p.country)}${esc(p.age ?? "–")} år · ${esc(p.value != null ? compact(p.value) + cur : "–")}${
           p.injuryWeeks > 0 ? `<span class="ptag">Skadad ${esc(p.injuryWeeks)} v</span>` : ""}</small>
+        ${buy ? `<small class="v-buy">${flagIcon(p.country)}${esc(buy.age)} år · ${esc(compact(buy.value) + cur)}</small>` : ""}
       </div>
-      ${s ? `<span class="pt-total" title="Färdighetsbollar (utan Rutin och Form)">${s.total}</span>` : ""}
+      ${s ? `<span class="pt-total v-now" title="Färdighetsbollar (utan Rutin och Form)">${s.total}${
+        buy && s.total > buy.total ? `<em class="pt-gain" title="Nya färdighetsbollar sedan köpet">+${s.total - buy.total}</em>` : ""}</span>` : ""}
+      ${buy ? `<span class="pt-total v-buy" title="Färdighetsbollar vid köpet (utan Rutin och Form)">${buy.total}</span>` : ""}
     </header>
-    <div class="pt-skills">${skillRows(s)}</div>
-    <footer class="pt-foot"><span>Lön <b>${esc(money(p.salary))}</b></span>${seasonLine(p)}</footer>
+    <div class="pt-skills v-now">${skillRows(s)}</div>
+    ${buy ? `<div class="pt-skills v-buy">${skillRows(buy)}</div>` : ""}
+    <footer class="pt-foot">
+      <span class="pt-footrow"><span class="v-now">Lön <b>${esc(money(p.salary))}</b></span>${buy ? `<span class="v-buy">Lön vid köp <b>${esc(money(buy.salary))}</b></span>
+        <span class="pt-view" role="group" aria-label="Visa"><button type="button" data-view="now" aria-pressed="true">Nu</button><button type="button" data-view="buy" aria-pressed="false">Vid köp</button></span>` : ""}</span>
+      <span class="v-now">${seasonLine(p).replace(/^<span>|<\/span>$/g, "")}</span>
+      ${buy ? `<span class="v-buy">Köpt som ${esc(buy.age)}-åring${buy.shirt !== p.shirtNo ? ` · bar nummer <b>${esc(buy.shirt)}</b>` : ""}</span>` : ""}
+    </footer>
   </article>`;
 }
 
