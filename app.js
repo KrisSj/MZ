@@ -467,8 +467,7 @@ function playerTile(p) {
           p.injuryWeeks > 0 ? `<span class="ptag">Skadad ${esc(p.injuryWeeks)} v</span>` : ""}</small>
         ${buy ? `<small class="v-buy">${flagIcon(p.country)}${esc(buy.age)} år · ${esc(compact(buy.value) + cur)}</small>` : ""}
       </div>
-      ${s ? `<span class="pt-total v-now" title="Färdighetsbollar (utan Rutin och Form)">${s.total}${
-        buy && s.total > buy.total ? `<em class="pt-gain" title="Nya färdighetsbollar sedan köpet">+${s.total - buy.total}</em>` : ""}</span>` : ""}
+      ${s ? `<span class="pt-total v-now" title="Färdighetsbollar (utan Rutin och Form)">${s.total}</span>` : ""}
       ${buy ? `<span class="pt-total v-buy" title="Färdighetsbollar vid köpet (utan Rutin och Form)">${buy.total}</span>` : ""}
     </header>
     <div class="pt-skills v-now">${skillRows(s)}</div>

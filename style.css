@@ -541,10 +541,7 @@ figcaption { font-weight: 600; margin: 32px 0 10px; }
 .board li.muted { display: block; color: var(--muted); }
 
 /* ---------- Spelarkort: växla mellan "Nu" och "Vid köp" (data/vid_kop.txt) ---------- */
-.ptile .v-buy { display: none; }
-.ptile.show-buy .v-buy { display: revert; }
-.ptile.show-buy .pt-skills.v-buy { display: block; }
-.ptile.show-buy .v-now { display: none; }
+.ptile:not(.show-buy) .v-buy, .ptile.show-buy .v-now { display: none !important; }
 .pt-footrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pt-view { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; flex: none; }
 .pt-view button {
@@ -554,4 +551,3 @@ figcaption { font-weight: 600; margin: 32px 0 10px; }
 .pt-view button[aria-pressed="true"] { background: var(--green); color: #fff; }
 .ptile.show-buy .pt-view button[aria-pressed="true"] { background: var(--orange); }
 .ptile.show-buy { box-shadow: inset 0 3px 0 var(--orange); }
-.pt-gain { font-style: normal; font-weight: 800; color: #1e9e4a; margin-left: 4px; font-size: .78rem; }
