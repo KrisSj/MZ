@@ -402,7 +402,8 @@ function parseSkills(text) {
 }
 
 // Läser data/vid_kop.txt: hur spelare såg ut när de köptes. Samma format som spelare.txt men utan
-// länk, så varje block är tröjnummer, namn, värde, lön och sedan ålder, födelsesäsong och 13 attribut.
+// länk, så varje block är tröjnummer, namn, värde, lön och sedan ålder, födelsesäsong och 13 attribut,
+// och eventuellt en rad "Köpt för <pris> SEK".
 // Kopplas till dagens spelare via namnet (tröjnumret kan ha ändrats sedan köpet).
 function parsePurchase(text) {
   const out = new Map();
@@ -416,6 +417,8 @@ function parsePurchase(text) {
     out.set(lines[i + 1].toLowerCase(), {
       shirt: Number(lines[i]), value: money(lines[i + 2]), salary: money(lines[i + 3]), age: vals[0], skills,
       total: skills.filter((k) => !NEVER_MAX.has(k.label)).reduce((a, k) => a + k.value, 0),
+      // Valfri rad efter attributen: "Köpt för 5 387 575 SEK".
+      price: /^köpt för/i.test(lines[i + 5] ?? "") ? money(lines[i + 5]) : null,
     });
     i += 4;
   }
@@ -474,7 +477,7 @@ function playerTile(p) {
     <div class="pt-skills v-now">${skillRows(s)}</div>
     ${buy ? `<div class="pt-skills v-buy">${skillRows(buy)}</div>` : ""}
     <footer class="pt-foot">
-      <span class="pt-footrow"><span class="v-now">Lön <b>${esc(money(p.salary))}</b></span>${buy ? `<span class="v-buy">Lön vid köp <b>${esc(money(buy.salary))}</b></span>
+      <span class="pt-footrow"><span class="v-now">Lön <b>${esc(money(p.salary))}</b></span>${buy ? `<span class="v-buy">${buy.price != null ? `Inköpspris <b>${esc(money(buy.price))}</b>` : `Lön vid köp <b>${esc(money(buy.salary))}</b>`}</span>
         <span class="pt-view" role="group" aria-label="Visa"><button type="button" data-view="now" aria-pressed="true">Nu</button><button type="button" data-view="buy" aria-pressed="false">Vid köp</button></span>` : ""}</span>
       <span class="v-now">${seasonLine(p).replace(/^<span>|<\/span>$/g, "")}</span>
       ${buy ? `<span class="v-buy">Köpt som ${esc(buy.age)}-åring${buy.shirt !== p.shirtNo ? ` · bar nummer <b>${esc(buy.shirt)}</b>` : ""}</span>` : ""}
